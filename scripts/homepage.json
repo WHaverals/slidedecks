@@ -26,5 +26,10 @@
 	"2026-06-poetic-canon": {
 		"date": "2026-06-18",
 		"cover": { "src": "figures/gray-elegy-opening.png", "position": "50% 50%" }
+	},
+	"2027-01-not-flawless": {
+	"event": "Computational Humanities Research (CHR 2027)",
+	"meta": "Manchester, January 2027",
+	"date": "2027-01-06"
 	}
 }
