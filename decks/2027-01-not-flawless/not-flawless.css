@@ -5,12 +5,12 @@
  * same tokens: title 54, display-m 38, display-s 30, lead 29, verse 24, body 23,
  * exhibit 20, label 18, note 15 (nothing smaller).
  *
- * Colour has one meaning. The accent (azurite, a mineral blue) marks a departure
+ * Colour has one meaning. The accent (carmine, a clear red) marks a departure
  * from the page: the machine's word where the page has another. It is shaded
  * when the departure is a real word, as in the paper's figures. Nothing else on
- * a slide is blue: bold text, list numbers and links stay in ink. (Until
- * 2026-12-10 the accent was kermes crimson; red on the cream base read as
- * Claude's own palette.)
+ * a slide is red: bold text, list numbers and links stay in ink. (December 2026:
+ * the first accent, a muted kermes crimson, read as Claude's own palette; a blue
+ * was tried and dropped.)
  *
  * Type roles. Words someone wrote and that we show (the page, a transcription,
  * a reference line, a quotation, a question to the room) are set in Alegreya.
@@ -20,18 +20,18 @@
 
 /* ---------- palette ---------- */
 
-/* Azurite: the copper-carbonate blue that medieval painters ground for their
-   blues beside ultramarine. Deck-local; distinct from the theme's lapis and
-   archive blues; promote it to theme/source/wouter.scss if another deck wants it. */
-body[data-palette='azurite'] {
-	--w-accent: #255f99;
-	--w-accent-light: #9dbfe0;
+/* Carmine: the clear, cool red of cochineal lake, a corrector's red rather
+   than the muted brick of the Claude palette. Deck-local; promote it to
+   theme/source/wouter.scss if another deck wants it. */
+body[data-palette='carmine'] {
+	--w-accent: #c8102e;
+	--w-accent-light: #f19aa7;
 }
 
 :root {
-	--nf-dep: #255f99;
-	--nf-dep-soft: #dbe6f2;
-	--nf-dep-faint: rgba(37, 95, 153, 0.06);
+	--nf-dep: #c8102e;
+	--nf-dep-soft: #fbdde2;
+	--nf-dep-faint: rgba(200, 16, 46, 0.05);
 	--nf-ink: #1c1917;
 	--nf-grey: #57534e;
 	--nf-faint: #8a837b;

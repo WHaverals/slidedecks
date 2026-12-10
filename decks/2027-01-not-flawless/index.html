@@ -27,8 +27,8 @@
 			if (/print-pdf|nomotion/i.test(window.location.search)) document.documentElement.classList.add('nf-still');
 		</script>
 	</head>
-	<!-- Accent palette: azurite (deck-local, defined in not-flawless.css). The accent marks a departure from the page and nothing else. -->
-	<body data-palette="azurite">
+	<!-- Accent palette: carmine (deck-local, defined in not-flawless.css). The accent marks a departure from the page and nothing else. -->
+	<body data-palette="carmine">
 		<div class="reveal">
 			<div class="slides">
 				<!-- ============ TITLE ============ -->
@@ -145,13 +145,13 @@
 					<aside class="notes">
 						<ul>
 							<li>(1 min 15) Was this one unlucky answer? We sent the same file, a byte-identical copy of the photograph, with the same prompt, fifteen times to each of nine models over one day. Each row is a round of requests, top to bottom in time.</li>
-							<li>How to read it: blue marks a departure from the page, shaded when the departure is a real word; the empty box is an answer that left the heading out. The times are the start of each round.</li>
+							<li>How to read it: red marks a departure from the page, shaded when the departure is a real word; the empty box is an answer that left the heading out. The times are the start of each round.</li>
 							<li>Let the grid fill. Most cells say vinegar.</li>
 							<li>[click] <mark>gpt-5.5 wrote vineyard in seven of fifteen answers. gpt-5-mini did it three times, gemini-3.1-pro once.</mark> The image never changed. The reading is not fixed by the pixels; a single run is a sample.</li>
-							<li>The blue words without shading are gpt-4o-mini misspelling the word: vineger, viNegar, and once a vinegar with a Cyrillic &#1072;. That one looks right, and a search for vinegar will not find it.</li>
+							<li>The red words without shading are gpt-4o-mini misspelling the word: vineger, viNegar, and once a vinegar with a Cyrillic &#1072;. That one looks right, and a search for vinegar will not find it.</li>
 							<li>So the error is not a one-off. It also tells us what to record: which model, which version, which date, which run. We come back to that at the end.</li>
 							<li><em>Reference</em></li>
-							<li>The blue unshaded words in the gpt-4o-mini column are &ldquo;vineger&rdquo; (seven times) and &ldquo;viNegar&rdquo; (once). The crimson &ldquo;vinegar&rdquo; at 14:05 is spelled with a Cyrillic &#1072; (U+0430). It looks identical, and a search for vinegar will not find it.</li>
+							<li>The red unshaded words in the gpt-4o-mini column are &ldquo;vineger&rdquo; (seven times) and &ldquo;viNegar&rdquo; (once). The red &ldquo;vinegar&rdquo; at 14:05 is spelled with a Cyrillic &#1072; (U+0430). It looks identical, and a search for vinegar will not find it.</li>
 							<li>gpt-5-mini left the heading out once (11:56). Its three vineyards all came in the last three rounds, between 20:32 and 20:50.</li>
 							<li>Source: results/transcriptions/20260715_114924/transcriptions.csv, the level_00 rows (135 answers, all byte-identical copies of img/fig1_vinegar.jpg).</li>
 							<li>Our run log (EXPERIMENTS.md, 20 July) records gpt-5-mini as 0 of 15 flips; the raw answers show 3. The paper does not quote either number.</li>
@@ -692,7 +692,7 @@
 								<li>[click] <mark>Between 4 and 15 percent of all their lines look clean and still contain an invisible substitution.</mark> For GPT-4o, 15 lines in every hundred. Those are the lines no one has a reason to check.</li>
 								<li>Under one percent for Tesseract and Kraken, and the reason is not accuracy: almost nothing they produce looks clean at all.</li>
 								<li><em>Reference</em></li>
-								<li>Squares are rounded shares of each system&rsquo;s scored lines (largest remainders), so Tesseract&rsquo;s single blue square stands for 47 of 9,460 lines (0.5%).</li>
+								<li>Squares are rounded shares of each system&rsquo;s scored lines (largest remainders), so Tesseract&rsquo;s single red square stands for 47 of 9,460 lines (0.5%).</li>
 								<li>PyLaia rows are the test split.</li>
 							</ul>
 						</aside>

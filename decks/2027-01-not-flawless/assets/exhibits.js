@@ -52,8 +52,8 @@
 		hair: 'rgba(28, 25, 23, 0.16)',
 		bar: '#c4bcb1',
 		// the accent comes from the stylesheet (--nf-dep), so the deck has one source for it
-		dep: cssVar('--nf-dep', '#255f99'),
-		depSoft: cssVar('--nf-dep-soft', '#dbe6f2'),
+		dep: cssVar('--nf-dep', '#c8102e'),
+		depSoft: cssVar('--nf-dep-soft', '#fbdde2'),
 	};
 
 	function go(sel, delay, duration) {
