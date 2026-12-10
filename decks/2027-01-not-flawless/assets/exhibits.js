@@ -47,10 +47,10 @@
 
 	const C = {
 		ink: '#1c1917',
-		grey: '#57534e',
-		faint: '#8a837b',
-		hair: 'rgba(28, 25, 23, 0.16)',
-		bar: '#c4bcb1',
+		grey: cssVar('--nf-grey', '#55595e'),
+		faint: cssVar('--nf-faint', '#8a8f95'),
+		hair: cssVar('--nf-hair', 'rgba(20, 22, 26, 0.15)'),
+		bar: cssVar('--nf-bar', '#c5cad0'),
 		// the accent comes from the stylesheet (--nf-dep), so the deck has one source for it
 		dep: cssVar('--nf-dep', '#c8102e'),
 		depSoft: cssVar('--nf-dep-soft', '#fbdde2'),

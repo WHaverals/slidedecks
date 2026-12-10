@@ -3,7 +3,7 @@
   Homepage cover for Not flawless, but good enough (960 x 720): the title slide's still state.
   "Not flawless" in ink, a text cursor, and the rest of the title as a pale ghost completion,
   the way autocomplete offers the end of a sentence. Set in the deck's face (Alegreya)
-  and colours, in three lines (Not flawless, / but good / enough), the type sized to fill the card.
+  on the section slides' Aston green, in three lines (Not flawless, / but good / enough), the type sized to fill the card.
   No motion: the cover is the slide's final state. Rendered by scripts/build-home-covers.mjs.
 -->
 <html lang="en">
@@ -14,8 +14,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500&display=block">
 <style>
-  /* a deeper warm paper than the homepage's #faf8f5, so the card reads as a card */
-  html, body { margin: 0; padding: 0; background: #ece5d9; }
+  /* Aston green, as on the deck's section slides; it also sets the card apart from the homepage's paper */
+  html, body { margin: 0; padding: 0; background: #3f6e5c; }
   .card {
     position: relative;
     box-sizing: border-box;
@@ -36,18 +36,18 @@
     font-size: 150px;
     line-height: 1.02;
     letter-spacing: -0.035em;
-    color: #1c1917;
+    color: #ffffff;
     white-space: nowrap;
   }
-  .ghost { color: rgba(28, 25, 23, 0.3); }
+  .ghost { color: rgba(255, 255, 255, 0.42); }
   .caret {
     display: inline-block;
     width: 0.045em;
     height: 0.74em;
     margin-left: 0.07em;
     vertical-align: -0.04em;
-    background: #1c1917;
-    opacity: 0.8;
+    background: #ffffff;
+    opacity: 0.85;
   }
 </style>
 </head>

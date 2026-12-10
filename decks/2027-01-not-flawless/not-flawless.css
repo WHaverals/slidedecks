@@ -18,7 +18,12 @@
  * Sans 3.
  */
 
-/* ---------- palette ---------- */
+/* ---------- palette ----------
+   This deck leaves the shared warm base (cream paper, brown section slides,
+   stone greys), which read as Claude's palette: content slides are white, the
+   greys are cool, and the section slides are Aston green (#3f6e5c, set in
+   index.html as data-background-color). Deck-local only; theme/wouter.css is
+   unchanged. */
 
 /* Carmine: the clear, cool red of cochineal lake, a corrector's red rather
    than the muted brick of the Claude palette. Deck-local; promote it to
@@ -33,13 +38,15 @@ body[data-palette='carmine'] {
 	--nf-dep-soft: #fbdde2;
 	--nf-dep-faint: rgba(200, 16, 46, 0.05);
 	--nf-ink: #1c1917;
-	--nf-grey: #57534e;
-	--nf-faint: #8a837b;
-	--nf-hair: rgba(28, 25, 23, 0.16);
-	--nf-card: #f3eee5;
-	--nf-card-edge: rgba(28, 25, 23, 0.1);
-	--nf-fault: #cfc8be;
-	--nf-dark: #2a2420;
+	--r-background-color: #ffffff;
+	--nf-grey: #55595e;
+	--nf-faint: #8a8f95;
+	--nf-hair: rgba(20, 22, 26, 0.15);
+	--nf-card: #f1f3f4;
+	--nf-card-edge: rgba(20, 22, 26, 0.1);
+	--nf-fault: #d2d6da;
+	--nf-bar: #c5cad0;
+	--nf-section: #3f6e5c;
 	--nf-serif: 'Alegreya', Georgia, serif;
 	--nf-sans: 'Source Sans 3', 'Source Sans Pro', sans-serif;
 }
@@ -174,7 +181,7 @@ body[data-palette='carmine'] {
 	width: 41.6%;
 	height: 9.3%;
 	border-radius: 3px;
-	box-shadow: 0 0 0 2000px rgba(250, 248, 245, 0.62);
+	box-shadow: 0 0 0 2000px rgba(255, 255, 255, 0.62);
 	opacity: 0;
 	transition: opacity 0.8s ease;
 }
@@ -194,7 +201,7 @@ body[data-palette='carmine'] {
 	width: 86.4%;
 	height: 20.4%;
 	border-radius: 3px;
-	box-shadow: 0 0 0 2000px rgba(250, 248, 245, 0.55);
+	box-shadow: 0 0 0 2000px rgba(255, 255, 255, 0.55);
 }
 
 /* ---------- the request: prompt and answer ---------- */
@@ -1052,7 +1059,7 @@ html:not(.nf-still) .reveal .kinds[data-beat='6'] tbody tr:nth-child(-n + 5) {
 	top: 11px;
 	height: 22px;
 	width: 78.13%;
-	background: #c4bcb1;
+	background: var(--nf-bar);
 	border-radius: 0 2px 2px 0;
 }
 .reveal .lm__ci {
@@ -1382,6 +1389,7 @@ html:not(.nf-still) .reveal ol.ten[data-beat='3'] li:nth-child(9) {
 
 .reveal .slides section.section-slide h2 {
 	font-style: normal;
+	color: #ffffff;
 }
 
 /* ---------- closing ---------- */
@@ -1533,7 +1541,7 @@ body .reveal .slides section.closing-slide .closing-slide__eyebrow {
 	background: var(--nf-faint);
 }
 body .reveal .slides section.section-slide .section-slide__number {
-	color: rgba(240, 235, 227, 0.62) !important;
+	color: rgba(255, 255, 255, 0.72) !important;
 }
 .reveal .kind__img {
 	display: block;
