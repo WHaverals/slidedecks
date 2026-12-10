@@ -1420,74 +1420,69 @@ html:not(.nf-still) .reveal ol.ten[data-beat='3'] li:nth-child(9) {
 	color: var(--nf-ink);
 }
 
-/* ---------- title slide: a margin that edits itself ----------
-   A column of real word pairs (assets/title-margin.js). Only the letters that
-   differ change: the page's letters lift off, the model's settle in, crimson for
-   a moment, then grey like the rest. */
+/* ---------- title slide: the title completes itself ----------
+   The slide opens on "Not flawless" and a text cursor; the rest of the title,
+   ", but good enough", fades in once in pale grey, as autocomplete offers the end
+   of a sentence. The ghost words are real text in the h1, so the homepage and
+   screen readers read the whole title. The cursor blinks softly while the slide
+   is showing. Print and ?nomotion: both shown, still. */
 
-.reveal .slides section.title-slide .title-margin {
-	position: absolute;
-	top: 138px;
-	right: 52px;
-	width: 156px;
-	margin: 0;
-	font-family: var(--nf-serif);
-	font-size: var(--t-exhibit);
-	line-height: 1.5;
-	color: var(--nf-faint);
-	text-align: left;
-}
-.reveal .title-margin .tm__w {
-	display: block;
+body .reveal .slides section.title-slide .title-slide__presentation {
+	max-width: none;
 	white-space: nowrap;
 }
-.reveal .title-margin .tm__mid {
-	display: inline-grid;
-	justify-items: start;
-	vertical-align: baseline;
-	transition: width 0.9s ease 0.2s;
+.reveal .title-slide .tt-caret {
+	display: inline-block;
+	width: 0.045em;
+	height: 0.74em;
+	margin-left: 0.07em;
+	vertical-align: -0.04em;
+	background: var(--nf-ink);
+	opacity: 0.8;
 }
-.reveal .title-margin .tm__a,
-.reveal .title-margin .tm__b {
-	grid-area: 1 / 1;
-	white-space: pre;
-}
-/* the page's letters: back in after a beat, out at once */
-.reveal .title-margin .tm__a {
-	transition:
-		opacity 0.9s ease 0.35s,
-		filter 0.9s ease 0.35s;
-}
-.reveal .title-margin .is-model .tm__a {
+.reveal .title-slide .tt-ghost {
+	color: rgba(28, 25, 23, 0.3);
 	opacity: 0;
-	filter: blur(2px);
-	transition:
-		opacity 0.8s ease,
-		filter 0.8s ease;
 }
-/* the model's letters: in after a beat, out at once; crimson fades to grey */
-.reveal .title-margin .tm__b {
-	opacity: 0;
-	filter: blur(2px);
-	transition:
-		opacity 0.8s ease,
-		filter 0.8s ease,
-		color 2.4s ease;
+.reveal .slides section.title-slide.present .tt-caret {
+	animation: tt-blink 1.4s ease-in-out infinite;
 }
-.reveal .title-margin .is-model .tm__b {
+.reveal .slides section.title-slide.present .tt-ghost {
+	animation: tt-ghost 1.8s ease 3.5s forwards;
+}
+@keyframes tt-blink {
+	0%,
+	40% {
+		opacity: 0.8;
+	}
+	55%,
+	85% {
+		opacity: 0;
+	}
+	100% {
+		opacity: 0.8;
+	}
+}
+@keyframes tt-ghost {
+	to {
+		opacity: 1;
+	}
+}
+html.nf-still .reveal .title-slide .tt-ghost {
 	opacity: 1;
-	filter: none;
-	transition:
-		opacity 0.9s ease 0.35s,
-		filter 0.9s ease 0.35s,
-		color 2.4s ease;
+	animation: none !important;
 }
-.reveal .title-margin .is-fresh .tm__b {
-	color: var(--nf-dep);
-	transition:
-		opacity 0.9s ease 0.35s,
-		filter 0.9s ease 0.35s,
-		color 0s;
+html.nf-still .reveal .title-slide .tt-caret {
+	animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+	.reveal .title-slide .tt-ghost {
+		opacity: 1;
+		animation: none !important;
+	}
+	.reveal .title-slide .tt-caret {
+		animation: none !important;
+	}
 }
 
 /* ---------- motion off: print and ?nomotion ---------- */
@@ -1498,7 +1493,6 @@ html.nf-still .reveal .fifteen .fifteen__tally,
 html.nf-still .reveal .cascade td,
 html.nf-still .reveal .clean__grid i,
 html.nf-still .reveal .page-photo__spot,
-html.nf-still .reveal .title-margin *,
 html.nf-still .reveal .kind,
 html.nf-still .reveal .lm *,
 html.nf-still .reveal ol.ten li,
