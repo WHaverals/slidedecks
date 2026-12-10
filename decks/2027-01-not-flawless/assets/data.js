@@ -60,4 +60,24 @@ window.NF_DATA = {
 
 	// "The parable of the ___": the auditor's log-probabilities for the two words (natural log)
 	delta: { context: 'The parable of the', page: 'vinegar', machine: 'vineyard', lpPage: -10.9154, lpMachine: -3.7508 },
+
+	// The title slide's margin: invisible substitutions from our IAM runs, each a one- or
+	// two-letter change toward the more expected word (delta > 0). page = the reference word,
+	// model = what a vision-language model wrote; n = how often VLMs made exactly this change;
+	// eg = one instance (model, IAM row index, delta). Source: zenodo_v2/data_scored/substitutions.csv,
+	// rows with error_type SEMANTIC.
+	margin: [
+		{ page: 'dearer', model: 'clearer', n: 6, eg: ['Qwen3-VL', 1914, 4.59] },
+		{ page: 'neighbourhood', model: 'neighborhood', n: 5, eg: ['Qwen3-VL', 6388, 3.82] },
+		{ page: 'taper', model: 'paper', n: 10, eg: ['Chandra', 4044, 5.55] },
+		{ page: 'tommorow', model: 'tomorrow', n: 3, eg: ['Claude Opus 4.6', 9, 4.33] },
+		{ page: 'slackness', model: 'blackness', n: 3, eg: ['Qwen3-VL', 436, 5.9] },
+		{ page: 'parsons', model: 'persons', n: 5, eg: ['Qwen3-VL', 8844, 5.77] },
+		{ page: 'colour', model: 'color', n: 8, eg: ['Qwen3-VL', 3445, 5.44] },
+		{ page: 'crooks', model: 'books', n: 3, eg: ['Chandra', 3611, 5.71] },
+		{ page: 'millenium', model: 'millennium', n: 4, eg: ['Qwen3-VL', 1953, 3.3] },
+		{ page: 'bustle', model: 'hustle', n: 5, eg: ['Chandra', 9042, 3.67] },
+		{ page: 'recognise', model: 'recognize', n: 3, eg: ['Qwen3-VL', 4092, 2.13] },
+		{ page: 'glaring', model: 'glowing', n: 3, eg: ['Chandra', 2915, 2.33] },
+	],
 };

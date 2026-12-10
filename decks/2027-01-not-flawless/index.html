@@ -33,6 +33,7 @@
 			<div class="slides">
 				<!-- ============ TITLE ============ -->
 				<section class="title-slide">
+					<div class="title-margin" id="title-margin" aria-hidden="true"></div>
 					<div class="title-slide__main">
 						<p class="title-slide__eyebrow">
 							<span class="title-slide__event">Computational Humanities Research, Manchester</span>
@@ -71,6 +72,8 @@
 							<li>This is joint work with Andy Janco at Princeton University Library. Thank him by name.</li>
 							<li>The talk in one sentence: <mark>vision-language models make far fewer transcription errors, and the errors they still make look like correct transcription</mark>. We built a way to measure that, and we want to end on what it means for the people who publish and use these transcriptions.</li>
 							<li>Begin with the book.</li>
+							<li><em>Reference</em></li>
+							<li>The words in the right margin change one at a time while this slide is up. Every change is a real invisible substitution from our IAM runs: the reference word, and what a vision-language model wrote, one or two letters apart, always toward the more expected word. Dearer became clearer in all six VLMs; taper became paper ten times. Pay it off on the lean chart. Source: zenodo_v2/data_scored/substitutions.csv; the pairs are in assets/data.js (margin).</li>
 						</ul>
 					</aside>
 				</section>
@@ -598,6 +601,7 @@
 								<li>[click] Tesseract and Kraken: 6 to 8 percent. Neither has a language model, so <mark>this is how often character noise happens to land on the word the context predicts</mark>. It is the baseline.</li>
 								<li>[click] PyLaia: 12 percent, and 14 with its language model switched on.</li>
 								<li>[click] <mark>The six vision-language models: 41 to 54 percent.</mark> Their errors are far fewer, and close to half of the invisible ones move the text toward the word a language model finds more probable.</li>
+								<li>Optional: the words that changed in the margin of the title slide, taper to paper, dearer to clearer, were all changed by models in our runs, each toward the more expected word.</li>
 								<li>The count of errors alone misses this difference. One recognizer lets us switch its language model on and off.</li>
 								<li><em>Reference</em></li>
 								<li>The invisible rate itself, per 1,000 words, is highest for Tesseract and Kraken (246.5 and 163.2): mostly short debris that a permissive dictionary accepts, such as he, He, Me or te for the. Their share leaning toward the expected word is low for the same reason. Full table: press Down.</li>
@@ -990,5 +994,6 @@
 		</script>
 		<script src="assets/data.js"></script>
 		<script src="assets/exhibits.js"></script>
+		<script src="assets/title-margin.js"></script>
 	</body>
 </html>

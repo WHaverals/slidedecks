@@ -1420,6 +1420,76 @@ html:not(.nf-still) .reveal ol.ten[data-beat='3'] li:nth-child(9) {
 	color: var(--nf-ink);
 }
 
+/* ---------- title slide: a margin that edits itself ----------
+   A column of real word pairs (assets/title-margin.js). Only the letters that
+   differ change: the page's letters lift off, the model's settle in, crimson for
+   a moment, then grey like the rest. */
+
+.reveal .slides section.title-slide .title-margin {
+	position: absolute;
+	top: 138px;
+	right: 52px;
+	width: 156px;
+	margin: 0;
+	font-family: var(--nf-serif);
+	font-size: var(--t-exhibit);
+	line-height: 1.5;
+	color: var(--nf-faint);
+	text-align: left;
+}
+.reveal .title-margin .tm__w {
+	display: block;
+	white-space: nowrap;
+}
+.reveal .title-margin .tm__mid {
+	display: inline-grid;
+	justify-items: start;
+	vertical-align: baseline;
+	transition: width 0.9s ease 0.2s;
+}
+.reveal .title-margin .tm__a,
+.reveal .title-margin .tm__b {
+	grid-area: 1 / 1;
+	white-space: pre;
+}
+/* the page's letters: back in after a beat, out at once */
+.reveal .title-margin .tm__a {
+	transition:
+		opacity 0.9s ease 0.35s,
+		filter 0.9s ease 0.35s;
+}
+.reveal .title-margin .is-model .tm__a {
+	opacity: 0;
+	filter: blur(2px);
+	transition:
+		opacity 0.8s ease,
+		filter 0.8s ease;
+}
+/* the model's letters: in after a beat, out at once; crimson fades to grey */
+.reveal .title-margin .tm__b {
+	opacity: 0;
+	filter: blur(2px);
+	transition:
+		opacity 0.8s ease,
+		filter 0.8s ease,
+		color 2.4s ease;
+}
+.reveal .title-margin .is-model .tm__b {
+	opacity: 1;
+	filter: none;
+	transition:
+		opacity 0.9s ease 0.35s,
+		filter 0.9s ease 0.35s,
+		color 2.4s ease;
+}
+.reveal .title-margin .is-fresh .tm__b {
+	color: var(--nf-dep);
+	transition:
+		opacity 0.9s ease 0.35s,
+		filter 0.9s ease 0.35s,
+		color 0s;
+}
+
 /* ---------- motion off: print and ?nomotion ---------- */
 
 html.nf-still .reveal .beat-lines .beat-line,
@@ -1428,6 +1498,7 @@ html.nf-still .reveal .fifteen .fifteen__tally,
 html.nf-still .reveal .cascade td,
 html.nf-still .reveal .clean__grid i,
 html.nf-still .reveal .page-photo__spot,
+html.nf-still .reveal .title-margin *,
 html.nf-still .reveal .kind,
 html.nf-still .reveal .lm *,
 html.nf-still .reveal ol.ten li,
