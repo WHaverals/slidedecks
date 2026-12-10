@@ -1,0 +1,73 @@
+<!doctype html>
+<!--
+  Homepage cover for Not flawless, but good enough (960 x 720): the title slide's still state.
+  "Not flawless" in ink, a text cursor, and the rest of the title as a pale ghost completion,
+  the way autocomplete offers the end of a sentence. Set in the deck's face (Alegreya)
+  and colours, in three lines (Not flawless, / but good / enough), the type sized to fill the card.
+  No motion: the cover is the slide's final state. Rendered by scripts/build-home-covers.mjs.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Not flawless, but good enough</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500&display=block">
+<style>
+  /* a deeper warm paper than the homepage's #faf8f5, so the card reads as a card */
+  html, body { margin: 0; padding: 0; background: #ece5d9; }
+  .card {
+    position: relative;
+    box-sizing: border-box;
+    width: 960px;
+    height: 720px;
+    padding: 0 72px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+  }
+  h1 {
+    display: inline-block;
+    align-self: flex-start;
+    margin: 0;
+    font-family: 'Alegreya', Georgia, serif;
+    font-weight: 500;
+    font-size: 150px;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    color: #1c1917;
+    white-space: nowrap;
+  }
+  .ghost { color: rgba(28, 25, 23, 0.3); }
+  .caret {
+    display: inline-block;
+    width: 0.045em;
+    height: 0.74em;
+    margin-left: 0.07em;
+    vertical-align: -0.04em;
+    background: #1c1917;
+    opacity: 0.8;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1 id="t">Not flawless<span class="caret" aria-hidden="true"></span><span class="ghost">,<br>but good<br>enough</span></h1>
+</div>
+<script>
+  // size the type so the widest line fills the card's measure and the block fits its height
+  document.fonts.ready.then(() => {
+    const h1 = document.getElementById('t');
+    const card = document.querySelector('.card');
+    const measure = card.clientWidth - 144;
+    const room = card.clientHeight - 120;
+    let size = 150;
+    h1.style.fontSize = size + 'px';
+    size *= Math.min(measure / h1.offsetWidth, room / h1.offsetHeight);
+    h1.style.fontSize = Math.floor(size) + 'px';
+    document.body.dataset.ready = '1';
+  });
+</script>
+</body>
+</html>

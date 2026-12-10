@@ -31,6 +31,6 @@
 		"event": "Computational Humanities Research (CHR 2027)",
 		"meta": "Manchester, January 2027",
 		"date": "2027-01-06",
-		"cover": { "src": "figures/cover-second-impression.jpg" }
+		"cover": { "html": "scripts/covers/not-flawless.html" }
 	}
 }

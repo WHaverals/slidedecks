@@ -40,14 +40,20 @@
 		'clean-slide': 2,
 	};
 
+	function cssVar(name, fallback) {
+		const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+		return v || fallback;
+	}
+
 	const C = {
 		ink: '#1c1917',
 		grey: '#57534e',
 		faint: '#8a837b',
 		hair: 'rgba(28, 25, 23, 0.16)',
 		bar: '#c4bcb1',
-		dep: '#a8232e',
-		depSoft: '#f7dcd8',
+		// the accent comes from the stylesheet (--nf-dep), so the deck has one source for it
+		dep: cssVar('--nf-dep', '#255f99'),
+		depSoft: cssVar('--nf-dep-soft', '#dbe6f2'),
 	};
 
 	function go(sel, delay, duration) {

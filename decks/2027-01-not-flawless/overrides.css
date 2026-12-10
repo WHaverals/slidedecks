@@ -15,11 +15,11 @@
  *   5. Quotes and the title-slide subtitle
  *   6. PDF export
  *
- * Heading serif here: Ibarra Real Nova, a revival of the type in which
- * Joaquin Ibarra printed the 1780 Quixote: an eighteenth-century book face
- * for a talk that opens on a 1717 Bible, and one that sets the long s. Other approved choices:
- * Alegreya, Spectral, Libre Caslon Text, Old Standard TT, Cardo. To switch,
- * change the Google Fonts link in index.html and the font-family rules below.
+ * Heading serif here: Alegreya, the template's default (Ibarra Real Nova until
+ * December 2026; it read too close to the serif of Claude's own interface).
+ * Other approved choices: Spectral, Libre Caslon Text, Old Standard TT, Ibarra
+ * Real Nova, Cardo. To switch, change the Google Fonts link in index.html, the
+ * font-family rules below, and --nf-serif in not-flawless.css.
  *
  * If colour carries meaning in a deck (two sides of a study, say), also
  * neutralize the theme's accent-coloured bold: .reveal strong { color: inherit; }
@@ -27,12 +27,12 @@
 
 /* ---------- 1. Heading serif, and the kit that is switched off ---------- */
 
-/* Headings: Ibarra Real Nova replaces the theme's Fraunces */
+/* Headings: Alegreya replaces the theme's Fraunces */
 :root {
-	--r-heading-font: 'Ibarra Real Nova', Georgia, serif;
+	--r-heading-font: 'Alegreya', Georgia, serif;
 }
 .reveal .floating-frag {
-	font-family: 'Ibarra Real Nova', Georgia, serif;
+	font-family: 'Alegreya', Georgia, serif;
 }
 
 /* Emphasis keeps the surrounding face: no serif accent words in running text */
