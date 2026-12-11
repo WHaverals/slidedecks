@@ -78,17 +78,17 @@
 
 	const fifteen = { built: false, timers: [], played: false };
 
-	// API names, with a break allowed after a hyphen so the column heads wrap
+	// product names on screen (the API names are in the notes); they break at spaces
 	const MODEL_LABEL = {
-		'gpt-5.5': 'gpt-5.5',
-		'gpt-5-mini': 'gpt-5-<wbr>mini',
-		'gpt-4o-mini': 'gpt-4o-<wbr>mini',
-		'gemini-3.1-pro': 'gemini-<wbr>3.1-pro',
-		'gemini-3.5-flash': 'gemini-<wbr>3.5-flash',
-		'claude-opus-4.7': 'claude-<wbr>opus-4.7',
-		'claude-haiku-4.5': 'claude-<wbr>haiku-4.5',
-		'mistral-medium': 'mistral-<wbr>medium',
-		'Llama-4-Scout': 'Llama-4-<wbr>Scout',
+		'gpt-5.5': 'GPT-5.5',
+		'gpt-5-mini': 'GPT-5 mini',
+		'gpt-4o-mini': 'GPT-4o mini',
+		'gemini-3.1-pro': 'Gemini 3.1 Pro',
+		'gemini-3.5-flash': 'Gemini 3.5 Flash',
+		'claude-opus-4.7': 'Claude Opus 4.7',
+		'claude-haiku-4.5': 'Claude Haiku 4.5',
+		'mistral-medium': 'Mistral Medium',
+		'Llama-4-Scout': 'Llama 4 Scout',
 	};
 
 	function cellHtml(w) {
@@ -105,7 +105,7 @@
 		box.appendChild(el('div', 'fifteen__head', ''));
 		F.models.forEach((m) => box.appendChild(el('div', 'fifteen__head', MODEL_LABEL[m] || m)));
 		F.rounds.forEach((r, i) => {
-			const t = el('div', 'fifteen__time', r.t);
+			const t = el('div', 'fifteen__time', ''); // rows run in time order; the times are in the notes
 			t.dataset.row = i;
 			box.appendChild(t);
 			r.w.forEach((w) => {
@@ -175,7 +175,7 @@
 		const host = document.getElementById('delta-axis');
 		if (!host) return;
 		const W = 880;
-		const H = 250;
+		const H = 214;
 		const svg = d3.select(host).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('width', W).attr('height', H);
 		const x = d3.scaleLinear().domain([-6, -1]).range([50, 830]);
 		const y0 = 178;
@@ -189,11 +189,6 @@
 			svg.append('line').attr('x1', x(t)).attr('x2', x(t)).attr('y1', y0 - 5).attr('y2', y0 + 5).attr('stroke', C.grey);
 			svg.append('text').attr('x', x(t)).attr('y', y0 + 28).attr('text-anchor', 'middle').attr('class', 'chart-tick').text(tickLabel[t]);
 		});
-		svg.append('text')
-			.attr('x', 50)
-			.attr('y', y0 + 60)
-			.attr('class', 'chart-hint')
-			.text('The auditor’s probability for each word as the next word of the line, on a log scale. Further right is more expected.');
 
 		const lpPage = D.delta.lpPage / Math.LN10;
 		const lpMach = D.delta.lpMachine / Math.LN10;
@@ -221,7 +216,7 @@
 		const pageOneIn = Math.round(oneIn(D.delta.lpPage) / 1000) * 1000;
 		const machOneIn = Math.round(oneIn(D.delta.lpMachine));
 		delta.page = marker(lpPage, D.delta.page, `the page: about 1 in ${d3.format(',')(pageOneIn)}`, false, 'delta-page');
-		delta.mach = marker(lpMach, D.delta.machine, `gpt-5.5: about 1 in ${machOneIn}`, true, 'delta-mach');
+		delta.mach = marker(lpMach, D.delta.machine, `GPT-5.5: about 1 in ${machOneIn}`, true, 'delta-mach');
 
 		const dv = D.delta.lpMachine - D.delta.lpPage;
 		const ratio = Math.round(Math.exp(dv) / 100) * 100;
@@ -371,7 +366,9 @@
 				grid.appendChild(i);
 			}
 			fig.appendChild(grid);
-			const cap = el('figcaption', '', r.sys + '<span class="clean__pct">' + r.cbw.toFixed(1) + '%</span>');
+			// the model behind Kraken is named on the slides before; here the short name keeps every caption on one line
+			const name = r.sys.replace(/ \(McCATMuS\)$/, '');
+			const cap = el('figcaption', '', name + '<span class="clean__pct">' + r.cbw.toFixed(1) + '%</span>');
 			fig.appendChild(cap);
 			host.appendChild(fig);
 		}

@@ -360,7 +360,7 @@ body[data-palette='carmine'] {
 	align-self: end;
 	padding: 0 0 6px;
 	font-family: var(--nf-sans);
-	font-size: var(--t-note);
+	font-size: var(--t-label);
 	font-weight: 600;
 	line-height: 1.15;
 	text-align: center;
@@ -400,7 +400,7 @@ body[data-palette='carmine'] {
 	font-variant-numeric: tabular-nums;
 }
 .reveal .fifteen__tally--hit {
-	color: var(--nf-dep);
+	color: var(--nf-ink); /* a count of departures, not a departure: ink */
 	font-weight: 600;
 }
 .reveal .fifteen__tally-head {
@@ -927,7 +927,18 @@ html:not(.nf-still) .reveal .tw.is-read .tw__step:not(.tw__step--last) {
 	color: var(--nf-grey);
 }
 
-/* ---------- error rates count keystrokes ----------
+/* ---------- captions on main slides ----------
+   The definition of a measure, the n and the intervals are read during the
+   talk, so a main slide's caption sits at label size; backups keep the note
+   size. A source line under a picture stays small. */
+.reveal .slides section.frame:not(.backup-slide) .foot {
+	font-size: var(--t-label);
+}
+.reveal .slides section.frame:not(.backup-slide) .foot.systems__src {
+	font-size: var(--t-note);
+}
+
+/* ---------- error rates count edits ----------
    Each pair set letter by letter in equal cells, page over transcription, so
    the two edits line up with what they change; the numbers count them. */
 
@@ -998,6 +1009,10 @@ html:not(.nf-still) .reveal .tw.is-read .tw__step:not(.tw__step--last) {
 	font-size: var(--t-lead);
 	color: var(--nf-ink);
 }
+/* the claim under the two rows, at the size of the deck's other claim lines */
+.reveal .slides section p.edits__claim {
+	font-size: var(--t-verse);
+}
 .reveal .slides section .edits__who {
 	margin: 4px 0 0;
 	font-family: var(--nf-sans);
@@ -1048,15 +1063,15 @@ html:not(.nf-still) .reveal .tw.is-read .tw__step:not(.tw__step--last) {
 .reveal .slides section table.kinds .kind__def {
 	display: block;
 	font-family: var(--nf-sans);
-	font-size: var(--t-note);
+	font-size: var(--t-label);
 	line-height: 1.3;
 	color: var(--nf-grey);
 }
 .reveal .slides section table.kinds .kind__sys {
 	margin-right: 10px;
 	font-family: var(--nf-sans);
-	font-size: var(--t-note);
-	color: var(--nf-faint);
+	font-size: var(--t-label);
+	color: var(--nf-grey);
 }
 .reveal .slides section table.kinds .kind__read {
 	font-family: var(--nf-serif);
@@ -1098,7 +1113,7 @@ html:not(.nf-still) .reveal .kinds[data-beat='6'] tbody tr:nth-child(-n + 5) {
 	border: 0;
 	border-bottom: 1px solid var(--nf-hair);
 	font-family: var(--nf-sans);
-	font-size: var(--t-note);
+	font-size: var(--t-label);
 	font-weight: 600;
 	text-align: left;
 	color: var(--nf-grey);
@@ -1116,22 +1131,26 @@ html:not(.nf-still) .reveal .kinds[data-beat='6'] tbody tr:nth-child(-n + 5) {
 }
 .reveal .cascade td.cascade__sys {
 	font-family: var(--nf-sans);
-	font-size: var(--t-note);
+	font-size: var(--t-label);
 	color: var(--nf-grey);
 }
 .reveal .cascade td.cascade__tag {
 	font-family: var(--nf-sans);
-	font-size: var(--t-note);
+	font-size: var(--t-label);
 	color: var(--nf-grey);
 	opacity: 0;
 	width: 230px;
 }
 .reveal .cascade tr.is-out td.cascade__w,
 .reveal .cascade tr.is-out td.cascade__sys {
-	opacity: 0.3;
+	opacity: 0.45;
 }
 .reveal .cascade tr.is-out td.cascade__tag {
 	opacity: 1;
+}
+/* a set-aside row fades to grey: faded carmine reads as pink */
+.reveal .cascade tr.is-out .dep {
+	color: var(--nf-grey);
 }
 .reveal .cascade tr .dep--word {
 	background: transparent;
@@ -1230,10 +1249,15 @@ html:not(.nf-still) .reveal .kinds[data-beat='6'] tbody tr:nth-child(-n + 5) {
 }
 
 /* the easiest case: the line, one sentence on IAM, then the ladder at full width */
+.reveal .slides section p.systems__src {
+	margin: 4px 0 14px;
+	font-size: var(--t-note);
+	color: var(--nf-grey);
+}
 .reveal .slides section p.systems__iam {
 	max-width: 860px;
 	margin: 0 0 24px;
-	font-size: var(--t-body);
+	font-size: var(--t-verse); /* the size of the other claim lines */
 	line-height: 1.42;
 }
 .reveal .ladder--wide {
@@ -1252,9 +1276,11 @@ html:not(.nf-still) .reveal .kinds[data-beat='6'] tbody tr:nth-child(-n + 5) {
 }
 .reveal .slides section .ladder--wide .ladder__rung h3 {
 	margin: 0;
+	font-size: var(--t-exhibit);
+	color: var(--nf-ink); /* the variable leads the row */
 }
 .reveal .slides section .ladder--wide .ladder__rung p {
-	font-size: var(--t-body);
+	font-size: var(--t-exhibit);
 }
 
 /* ---------- one line, ten readings ---------- */
@@ -1390,13 +1416,13 @@ html:not(.nf-still) .reveal .kinds[data-beat='6'] tbody tr:nth-child(-n + 5) {
 .reveal .slides section .clean__sys figcaption {
 	margin: 8px 0 0;
 	font-family: var(--nf-sans);
-	font-size: var(--t-note);
+	font-size: var(--t-label);
 	line-height: 1.3;
 	color: var(--nf-ink);
 }
 .reveal .clean__pct {
 	display: block;
-	color: var(--nf-dep);
+	color: var(--nf-ink); /* a share of lines, not a departure: ink */
 	font-weight: 600;
 	opacity: 0;
 	transition: opacity 0.5s ease;
@@ -1406,11 +1432,12 @@ html:not(.nf-still) .reveal .kinds[data-beat='6'] tbody tr:nth-child(-n + 5) {
 }
 .reveal .clean__key {
 	display: flex;
-	gap: 26px;
+	gap: 6px 26px;
 	margin: 22px 0 0;
 	font-family: var(--nf-sans);
-	font-size: var(--t-note);
+	font-size: var(--t-label);
 	color: var(--nf-grey);
+	flex-wrap: wrap;
 }
 .reveal .clean__key span {
 	display: inline-flex;
@@ -1467,7 +1494,7 @@ html:not(.nf-still) .reveal .kinds[data-beat='6'] tbody tr:nth-child(-n + 5) {
 }
 .reveal .lm__sys {
 	font-family: var(--nf-sans);
-	font-size: var(--t-exhibit);
+	font-size: var(--t-label);
 	color: var(--nf-ink);
 	text-align: right;
 }
@@ -1537,7 +1564,7 @@ html:not(.nf-still) .reveal .kinds[data-beat='6'] tbody tr:nth-child(-n + 5) {
 	position: relative;
 	height: 24px;
 	font-family: var(--nf-sans);
-	font-size: var(--t-note);
+	font-size: var(--t-label);
 	color: var(--nf-grey);
 }
 .reveal .lm__axis span {
@@ -1661,6 +1688,7 @@ html:not(.nf-still) .reveal .kinds[data-beat='6'] tbody tr:nth-child(-n + 5) {
 	font-family: var(--nf-serif);
 	font-size: var(--t-display-m);
 	line-height: 1.3;
+	text-wrap: balance; /* no single word on the second line */
 }
 .reveal .slides section .remark__credit {
 	margin: 16px 0 44px;
@@ -1754,12 +1782,12 @@ html:not(.nf-still) .reveal ol.ten[data-beat='3'] li:nth-child(9) {
 	row-gap: 3px;
 	align-items: baseline;
 }
-.reveal .names__grid span:nth-child(odd) {
+.reveal .names__grid > span:nth-child(odd) {
 	font-family: var(--nf-sans);
 	font-size: var(--t-label);
 	color: var(--nf-grey);
 }
-.reveal .names__grid span:nth-child(even) {
+.reveal .names__grid > span:nth-child(even) {
 	font-family: var(--nf-serif);
 	font-size: var(--t-verse);
 }
