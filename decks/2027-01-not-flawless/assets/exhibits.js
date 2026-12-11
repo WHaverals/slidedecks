@@ -5,6 +5,9 @@
  * fragments. A slide's hidden <span class="fragment" data-beat="n"> markers set
  * its beat; each exhibit draws the state for that beat. Data: assets/data.js.
  *
+ *   #reading-slide  Tesseract's letters appear as a window passes along the line;
+ *                   gpt-5.5's words follow on beat 1, each with lines from the
+ *                   whole image and a bracket under the earlier words (CSS timing)
  *   #request-slide  vinegar becomes vineyard in the photograph on beat 1 (CSS,
  *                   keyed to data-beat on the .request block)
  *   #kinds-slide    the six kinds, one card per beat; beat 6 brings the last forward
@@ -29,6 +32,7 @@
 		window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 	const FINAL = {
+		'reading-slide': 2,
 		'request-slide': 1,
 		'kinds-slide': 6,
 		'lm-slide': 2,
@@ -53,7 +57,7 @@
 		bar: cssVar('--nf-bar', '#c5cad0'),
 		// the accent comes from the stylesheet (--nf-dep), so the deck has one source for it
 		dep: cssVar('--nf-dep', '#c8102e'),
-		depSoft: cssVar('--nf-dep-soft', '#fbdde2'),
+		depSoft: cssVar('--nf-dep-soft', '#fdf3c4'),
 	};
 
 	function go(sel, delay, duration) {
@@ -378,6 +382,84 @@
 		if (host) host.dataset.beat = String(beat);
 	}
 
+	/* ---------------- from the image to the text ---------------- */
+
+	const reading = { built: false };
+	const READ_LAST = 4; // vineyard is the fifth word; the full stop comes with it
+
+	function buildReading(again) {
+		const slide = document.getElementById('reading-slide');
+		const box = slide && slide.querySelector('.tw__write');
+		if (!box || (reading.built && !again)) return;
+		const words = Array.from(box.querySelectorAll('.tw__words > span'));
+		const W = box.offsetWidth;
+		const H = box.offsetHeight;
+		if (!W || !words.length) return; // a hidden slide measures zero; the visit builds it
+		reading.built = true;
+		const pos = words.map((w) => ({
+			left: w.offsetLeft,
+			right: w.offsetLeft + w.offsetWidth,
+			x: w.offsetLeft + w.offsetWidth / 2,
+			top: w.offsetTop,
+			bottom: w.offsetTop + w.offsetHeight,
+		}));
+		words.forEach((w, i) => w.style.setProperty('--i', Math.min(i, READ_LAST)));
+		const svg = d3.select(box).select('svg.tw__links').attr('width', W).attr('height', H).attr('viewBox', `0 0 ${W} ${H}`);
+		svg.selectAll('*').remove();
+		svg.append('defs')
+			.append('marker')
+			.attr('id', 'tw-head')
+			.attr('viewBox', '0 0 8 8')
+			.attr('refX', 6.5)
+			.attr('refY', 4)
+			.attr('markerWidth', 7)
+			.attr('markerHeight', 7)
+			.attr('orient', 'auto')
+			.append('path')
+			.attr('class', 'tw__head')
+			.attr('d', 'M0,1 L7,4 L0,7 Z');
+		// one line from each column of squares the image is cut into (CSS .tw__grid: 25 columns)
+		const COLS = 25;
+		const xs = d3.range(COLS).map((k) => ((k + 0.5) / COLS) * W);
+		const yb = Math.max(...pos.map((p) => p.bottom)) + 7; // the bracket under the words so far
+		// one step per word up to vineyard: lines from the whole image, a bracket under the words so far
+		for (let i = 0; i <= READ_LAST; i++) {
+			const p = pos[i];
+			const g = svg.append('g').attr('class', 'tw__step' + (i === READ_LAST ? ' tw__step--last' : ''));
+			g.node().style.setProperty('--i', i);
+			g.append('g')
+				.attr('class', 'tw__fan')
+				.selectAll('line')
+				.data(xs)
+				.join('line')
+				.attr('x1', (d) => d)
+				.attr('y1', 1)
+				.attr('x2', p.x)
+				.attr('y2', p.top + 4);
+			if (i === 0) continue;
+			const x0 = pos[0].left + 1;
+			const x1 = pos[i - 1].right - 1;
+			g.append('path').attr('class', 'tw__brace').attr('d', `M${x0},${yb - 5} V${yb} H${x1} V${yb - 5}`);
+			g.append('path')
+				.attr('class', 'tw__arrow')
+				.attr('d', `M${x1},${yb} C${x1 + 6},${yb + 16} ${p.x},${yb + 18} ${p.x},${p.bottom + 2}`) // a scoop from the bracket up into the word
+				.attr('marker-end', 'url(#tw-head)');
+			// under a bracket as short as "The" the label would run into the arrow
+			if (i >= 2) g.append('text').attr('class', 'tw__label').attr('x', x0).attr('y', yb + 19).text('the words so far');
+		}
+	}
+
+	// on each visit at beat 0 the window passes along the line again
+	function readingEnter(s) {
+		const tw = s && s.querySelector('.tw');
+		if (!tw) return;
+		buildReading();
+		tw.classList.remove('is-reading', 'is-read');
+		if (still) return;
+		void tw.offsetWidth;
+		tw.classList.add(currentBeat(s) > 0 ? 'is-read' : 'is-reading');
+	}
+
 	/* ---------------- wiring ---------------- */
 
 	function currentBeat(slide) {
@@ -418,6 +500,8 @@
 		buildClean();
 
 		if (isPrint) {
+			buildReading();
+			document.fonts.ready.then(() => buildReading(true));
 			Object.keys(FINAL).forEach((id) => applySlide(document.getElementById(id), FINAL[id]));
 			fifteenShowAll();
 			return;
@@ -430,6 +514,7 @@
 			fifteenStop();
 			const s = e.currentSlide;
 			applySlide(s, currentBeat(s));
+			if (s && s.id === 'reading-slide') readingEnter(s);
 			if (s && s.id === 'fifteen-slide') fifteenPlay();
 		});
 		Reveal.on('fragmentshown', (e) => {
@@ -443,6 +528,11 @@
 
 		const s = Reveal.getCurrentSlide();
 		applySlide(s, currentBeat(s));
+		// the words are measured, so wait for the fonts before drawing into them
+		document.fonts.ready.then(() => {
+			if (s && s.id === 'reading-slide') readingEnter(s);
+			else buildReading();
+		});
 		if (s && s.id === 'fifteen-slide') fifteenPlay();
 	}
 

@@ -35,7 +35,7 @@ body[data-palette='carmine'] {
 
 :root {
 	--nf-dep: #c8102e;
-	--nf-dep-soft: #fbdde2;
+	--nf-dep-soft: #fdf3c4; /* a pale highlighter yellow; the first pink wash read as Claude's */
 	--nf-dep-faint: rgba(200, 16, 46, 0.05);
 	--nf-ink: #1c1917;
 	--r-background-color: #ffffff;
@@ -286,8 +286,10 @@ body[data-palette='carmine'] {
 	width: 28.65%;
 	height: 38.02%;
 	border-radius: 4px;
-	background: var(--nf-dep-soft);
-	mix-blend-mode: multiply;
+	/* on the grey photograph a multiplied pale yellow turns khaki; a colour blend
+	   tints the paper yellow at its own lightness, like a marker on the page */
+	background: #f2d96f;
+	mix-blend-mode: color;
 	opacity: 0;
 	transition: opacity 0.3s ease;
 }
@@ -427,80 +429,241 @@ body[data-palette='carmine'] {
 	opacity: 1;
 }
 
-/* ---------- two ways of reading ----------
-   Two columns that read downward: the line, the steps, what comes out. The
-   outputs sit level at the foot of each column, and the claim gets its own
-   space below. */
+/* ---------- from the image to the text ----------
+   One photograph, two readings. Above it, Tesseract's letters, each set over
+   the printed letter it was read from, appear as a narrow window passes along
+   the line. Below it, on beat 1, gpt-5.5 writes its line one word at a time:
+   lines from the whole lower edge of the image and arcs from the earlier
+   words run into each new word (drawn in exhibits.js). A legend column on
+   the left names each layer. */
 
-.reveal .reading {
+.reveal .tw {
 	display: grid;
-	grid-template-columns: 1fr 1fr;
-	column-gap: 52px;
-	width: 900px;
+	grid-template-columns: 250px 600px;
+	column-gap: 30px;
+	width: 880px;
+	align-items: center;
 }
-.reveal .reading__col {
-	display: flex;
-	flex-direction: column;
-	align-items: flex-start;
-}
-.reveal .slides section .reading__who {
-	margin: 0 0 10px;
+.reveal .slides section .tw__who {
+	margin: 0;
 	font-family: var(--nf-sans);
 	font-size: var(--t-label);
 	line-height: 1.3;
 	color: var(--nf-grey);
 }
-.reveal .slides section .reading__who strong {
+.reveal .slides section .tw__who p {
+	margin: 0;
+	font-size: var(--t-label);
+	line-height: 1.3;
+}
+.reveal .slides section .tw__sys strong {
 	display: block;
 	font-size: var(--t-exhibit);
 	font-weight: 600;
 	color: var(--nf-ink);
 }
-.reveal .slides section .reading__img {
+.reveal .slides section .tw__who p.tw__does {
+	margin-top: 8px;
+	color: var(--nf-ink);
+}
+.reveal .tw__who--rec {
+	grid-area: 1 / 1;
+	align-self: end;
+	padding-bottom: 14px;
+}
+.reveal .tw__who--page {
+	grid-area: 2 / 1;
+}
+.reveal .tw__who--vlm {
+	grid-area: 3 / 1;
+	align-self: start;
+	padding-top: 22px;
+}
+
+/* Tesseract's letters, each over its printed letter, a hairline between */
+.reveal .tw__gloss {
+	grid-area: 1 / 2;
+	align-self: stretch;
+	position: relative;
+	min-height: 66px;
+}
+.reveal .tw__gloss span {
+	position: absolute;
+	bottom: 22px;
+	left: calc(var(--x) * 1%);
+	transform: translateX(-50%);
+	font-family: var(--nf-serif);
+	font-size: var(--t-display-s);
+	line-height: 1;
+	color: var(--nf-ink);
+}
+.reveal .tw__gloss span.dep {
+	color: var(--nf-dep);
+}
+.reveal .tw__gloss span::after {
+	content: '';
+	position: absolute;
+	left: 50%;
+	top: calc(100% + 6px);
+	height: 12px;
+	border-left: 1px solid var(--nf-faint);
+}
+
+.reveal .tw__page {
+	grid-area: 2 / 2;
+	position: relative;
+}
+.reveal .slides section .tw__page img {
 	display: block;
 	width: 100%;
+	max-width: none;
+	max-height: none;
 	height: auto;
 	margin: 0;
 	border: 0;
 	box-shadow: none;
 	border-radius: 3px;
 }
-.reveal .reading__step {
-	box-sizing: border-box;
-	max-width: 100%;
-	padding: 3px 0;
-	font-family: var(--nf-sans);
-	font-size: var(--t-exhibit);
-	line-height: 1.3;
-	color: var(--nf-ink);
+/* the recognizer's window, a narrow slice that passes along the line once */
+.reveal .tw__window {
+	position: absolute;
+	top: -3px;
+	bottom: -3px;
+	left: 4%;
+	width: 4.2%;
+	transform: translateX(-50%);
+	border: 1.5px solid rgba(28, 25, 23, 0.6);
+	border-radius: 3px;
+	opacity: 0;
+	pointer-events: none;
 }
-.reveal .reading__arrow {
-	flex: none;
-	width: 12px;
-	height: 16px;
-	margin: 4px 0 4px 2px;
+
+/* gpt-5.5's line, with the lines and arcs drawn into it */
+.reveal .tw__write {
+	grid-area: 3 / 2;
+	position: relative;
+	align-self: start;
 }
-.reveal .reading__arrow path {
-	fill: none;
-	stroke: var(--nf-faint);
-	stroke-width: 1.6;
+.reveal .tw__links {
+	position: absolute;
+	left: 0;
+	top: 0;
+	overflow: visible;
 }
-.reveal .reading__end {
-	margin-top: auto;
-}
-.reveal .slides section .reading__out {
-	margin: 2px 0 0;
+.reveal .slides section .tw__words {
+	position: relative;
+	margin: 0;
+	padding: 66px 0 44px 4.6%;
 	font-family: var(--nf-serif);
 	font-size: var(--t-display-s);
 	line-height: 1.2;
+	color: var(--nf-ink);
 }
-.reveal .slides section .reading__out .lbl {
-	display: block;
-	margin: 0 0 2px;
-	font-size: var(--t-label);
+.reveal .tw__fan line {
+	stroke: var(--nf-faint);
+	stroke-width: 1;
+	stroke-opacity: 0.5;
 }
-.reveal .slides section p.reading__claim {
+.reveal .tw__brace,
+.reveal .tw__arrow {
+	fill: none;
+	stroke: var(--nf-grey);
+	stroke-width: 1.3;
+}
+.reveal .tw__head {
+	fill: var(--nf-grey);
+}
+.reveal .tw__label {
+	font-family: var(--nf-sans);
+	font-size: var(--t-note);
+	fill: var(--nf-grey);
+}
+/* on beat 1 the photograph is cut into squares, the pieces a vision-language
+   model takes in; 25 columns and 4 rows, matched by the lines in exhibits.js */
+.reveal .tw__grid {
+	position: absolute;
+	inset: 0;
+	border-radius: 3px;
+	background-image: linear-gradient(to right, rgba(255, 255, 255, 0.75) 1px, transparent 1px),
+		linear-gradient(to bottom, rgba(255, 255, 255, 0.75) 1px, transparent 1px);
+	background-size: 4% 25%;
+	opacity: 0;
+	transition: opacity 0.5s ease;
+	pointer-events: none;
+}
+.reveal .tw:not([data-beat='0']) .tw__grid {
+	opacity: 1;
+}
+
+.reveal .slides section p.tw__claim {
 	margin: 30px 0 0;
+	text-wrap: balance;
+	transition: opacity 0.5s ease;
+}
+.reveal .tw__claim[data-beat='0'],
+.reveal .tw__claim[data-beat='1'] {
+	opacity: 0;
+}
+
+/* beat 0 shows the recognizer only */
+.reveal .tw .tw__who--vlm,
+.reveal .tw .tw__write {
+	transition: opacity 0.4s ease;
+}
+.reveal .tw[data-beat='0'] .tw__who--vlm,
+.reveal .tw[data-beat='0'] .tw__write {
+	opacity: 0;
+}
+/* still and print: every step but the last (vineyard) is hidden */
+.reveal .tw__step:not(.tw__step--last) {
+	opacity: 0;
+}
+
+/* motion: the window passes along the line and each letter appears as it
+   passes; on beat 1 the words follow one another, 0.6 s apart */
+@keyframes tw-in {
+	from { opacity: 0; }
+	to { opacity: 1; }
+}
+@keyframes tw-flash {
+	0% { opacity: 0; }
+	20% { opacity: 1; }
+	75% { opacity: 1; }
+	100% { opacity: 0; }
+}
+@keyframes tw-scan {
+	0% { left: 4%; opacity: 0; }
+	6% { opacity: 1; }
+	92% { opacity: 1; }
+	100% { left: 96%; opacity: 0; }
+}
+html:not(.nf-still) .reveal .tw__gloss span,
+html:not(.nf-still) .reveal .tw__words > span,
+html:not(.nf-still) .reveal .tw__step--last {
+	opacity: 0;
+}
+html:not(.nf-still) .reveal .tw.is-read .tw__gloss span {
+	opacity: 1;
+}
+html:not(.nf-still) .reveal .tw.is-reading .tw__window {
+	animation: tw-scan 3s linear forwards;
+}
+html:not(.nf-still) .reveal .tw.is-reading .tw__gloss span {
+	animation: tw-in 0.2s ease forwards;
+	animation-delay: calc((var(--x) - 4) * 0.0326s);
+}
+html:not(.nf-still) .reveal .tw:not([data-beat='0']) .tw__words > span {
+	animation: tw-in 0.3s ease forwards;
+	animation-delay: calc(0.6s + var(--i) * 0.6s);
+}
+html:not(.nf-still) .reveal .tw:not([data-beat='0']) .tw__step {
+	opacity: 0;
+	animation: tw-flash 0.6s ease forwards;
+	animation-delay: calc(0.6s + var(--i) * 0.6s);
+}
+html:not(.nf-still) .reveal .tw:not([data-beat='0']) .tw__step--last {
+	animation: tw-in 0.4s ease forwards;
+	animation-delay: calc(0.6s + var(--i) * 0.6s);
 }
 
 /* ---------- error rates count keystrokes ----------
