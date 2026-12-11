@@ -18,6 +18,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
+import { deckAssets } from './stamp-assets.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -333,6 +334,16 @@ for (const c of css) {
 	if (c.parsed !== c.source) {
 		fails++;
 		console.log(`\ncss   FAIL  ${c.file}: the browser kept ${c.parsed} of ${c.source} rules (a stray declaration dropped one)`);
+	}
+}
+// a deck's own CSS and JS carry a fingerprint, so no browser pairs a cached old file with new slides
+for (const a of deckAssets(deckDir).found) {
+	if (!a.have) {
+		checks++;
+		console.log(`\nstamp CHECK ${a.ref} has no ?v= fingerprint: npm run stamp -- ${path.relative(root, deckDir)}`);
+	} else if (a.have !== a.want) {
+		fails++;
+		console.log(`\nstamp FAIL  ${a.ref}?v=${a.have} is out of date (the file is now ${a.want}): npm run stamp -- ${path.relative(root, deckDir)}`);
 	}
 }
 if (consoleErrors.length) {

@@ -15,6 +15,7 @@
     "export:ppa-ribbon": "node scripts/export-ppa-pages-ribbon.mjs",
     "start": "node scripts/start.mjs",
     "check": "node scripts/check-deck.mjs",
+    "stamp": "node scripts/stamp-assets.mjs",
     "postinstall": "npm run sync-reveal"
   },
   "keywords": [
