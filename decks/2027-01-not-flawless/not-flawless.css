@@ -430,66 +430,60 @@ body[data-palette='carmine'] {
 }
 
 /* ---------- from the image to the text ----------
-   One photograph, two readings. Above it, Tesseract's letters, each set over
-   the printed letter it was read from, appear as a narrow window passes along
-   the line. Below it, on beat 1, gpt-5.5 writes its line one word at a time:
-   lines from the whole lower edge of the image and arcs from the earlier
-   words run into each new word (drawn in exhibits.js). A legend column on
-   the left names each layer. */
+   One photograph in the middle, read two ways, each in its own lane of one
+   card, named at the lane's outer edge in the sans so the names stay apart
+   from the readings in the serif. Beat 1, the recognizer: two passes over the
+   whole line, one each way; then a letter or nothing for each narrow slice;
+   then the slices merge into letters at their places. Beat 2, the model's
+   input: the photograph in squares, each square a vector, and the vectors
+   carried into the row the language model reads, after our instruction.
+   Beat 3: the model writes into that row piece by piece, each piece from the
+   whole row so far (bracket and turn). Lines and vectors are drawn in
+   exhibits.js. */
 
 .reveal .tw {
-	display: grid;
-	grid-template-columns: 250px 600px;
-	column-gap: 30px;
-	width: 880px;
-	align-items: center;
+	display: flex;
+	flex-direction: column;
+	width: 880px; /* the deck's widest measure: on a 1920 x 1080 screen the photograph is about 1,300 px wide */
+	margin: 0 auto;
 }
-.reveal .slides section .tw__who {
+/* the two lanes and the photograph between them make one card */
+.reveal .tw__lane {
+	background: var(--nf-card);
+	box-shadow: inset 0 0 0 1px var(--nf-card-edge); /* an edge that takes no width, so the lanes keep the photograph's */
+	transition: opacity 0.4s ease;
+}
+.reveal .tw__lane--rec {
+	padding-top: 14px;
+}
+.reveal .tw__lane--vlm {
+	padding-bottom: 14px;
+}
+/* the name, a dash, and what it does in grey, on one line */
+.reveal .slides section p.tw__head {
+	max-width: none;
 	margin: 0;
+	padding: 0 18px;
 	font-family: var(--nf-sans);
 	font-size: var(--t-label);
 	line-height: 1.3;
 	color: var(--nf-grey);
+	white-space: nowrap;
 }
-.reveal .slides section .tw__who p {
-	margin: 0;
-	font-size: var(--t-label);
-	line-height: 1.3;
-}
-.reveal .slides section .tw__sys strong {
-	display: block;
-	font-size: var(--t-exhibit);
+.reveal .slides section p.tw__head strong {
+	font-size: var(--t-body);
 	font-weight: 600;
 	color: var(--nf-ink);
 }
-.reveal .slides section .tw__who p.tw__does {
-	margin-top: 8px;
-	color: var(--nf-ink);
-}
-.reveal .tw__who--rec {
-	grid-area: 1 / 1;
-	align-self: end;
-	padding-bottom: 14px;
-}
-.reveal .tw__who--page {
-	grid-area: 2 / 1;
-}
-.reveal .tw__who--vlm {
-	grid-area: 3 / 1;
-	align-self: start;
-	padding-top: 22px;
-}
 
-/* Tesseract's letters, each over its printed letter, a hairline between */
+/* the recognizer's letters, each over the slices it was read from */
 .reveal .tw__gloss {
-	grid-area: 1 / 2;
-	align-self: stretch;
 	position: relative;
-	min-height: 66px;
+	height: 44px;
 }
 .reveal .tw__gloss span {
 	position: absolute;
-	bottom: 22px;
+	bottom: 3px;
 	left: calc(var(--x) * 1%);
 	transform: translateX(-50%);
 	font-family: var(--nf-serif);
@@ -500,17 +494,40 @@ body[data-palette='carmine'] {
 .reveal .tw__gloss span.dep {
 	color: var(--nf-dep);
 }
-.reveal .tw__gloss span::after {
-	content: '';
-	position: absolute;
-	left: 50%;
-	top: calc(100% + 6px);
-	height: 12px;
-	border-left: 1px solid var(--nf-faint);
+/* under the letters: the slice outputs, the two passes, the slices themselves */
+.reveal .tw__ctc {
+	display: block;
+	overflow: visible;
+}
+.reveal .tw__ctc text {
+	font-family: var(--nf-serif);
+	font-size: var(--t-label);
+	fill: var(--nf-grey);
+	text-anchor: middle;
+}
+.reveal .tw__ctc text.dep {
+	fill: var(--nf-dep);
+}
+.reveal .tw__blank,
+.reveal .tw__merge {
+	stroke: var(--nf-faint);
+	stroke-width: 1;
+	fill: none;
+}
+.reveal .tw__pass {
+	stroke: var(--nf-grey);
+	stroke-width: 1.2;
+	fill: none;
+}
+.reveal .tw__pass-head {
+	fill: var(--nf-grey);
+}
+.reveal .tw__slice {
+	stroke: var(--nf-faint);
+	stroke-width: 1;
 }
 
 .reveal .tw__page {
-	grid-area: 2 / 2;
 	position: relative;
 }
 .reveal .slides section .tw__page img {
@@ -522,68 +539,13 @@ body[data-palette='carmine'] {
 	margin: 0;
 	border: 0;
 	box-shadow: none;
-	border-radius: 3px;
+	border-radius: 0;
 }
-/* the recognizer's window, a narrow slice that passes along the line once */
-.reveal .tw__window {
-	position: absolute;
-	top: -3px;
-	bottom: -3px;
-	left: 4%;
-	width: 4.2%;
-	transform: translateX(-50%);
-	border: 1.5px solid rgba(28, 25, 23, 0.6);
-	border-radius: 3px;
-	opacity: 0;
-	pointer-events: none;
-}
-
-/* gpt-5.5's line, with the lines and arcs drawn into it */
-.reveal .tw__write {
-	grid-area: 3 / 2;
-	position: relative;
-	align-self: start;
-}
-.reveal .tw__links {
-	position: absolute;
-	left: 0;
-	top: 0;
-	overflow: visible;
-}
-.reveal .slides section .tw__words {
-	position: relative;
-	margin: 0;
-	padding: 66px 0 44px 4.6%;
-	font-family: var(--nf-serif);
-	font-size: var(--t-display-s);
-	line-height: 1.2;
-	color: var(--nf-ink);
-}
-.reveal .tw__fan line {
-	stroke: var(--nf-faint);
-	stroke-width: 1;
-	stroke-opacity: 0.5;
-}
-.reveal .tw__brace,
-.reveal .tw__arrow {
-	fill: none;
-	stroke: var(--nf-grey);
-	stroke-width: 1.3;
-}
-.reveal .tw__head {
-	fill: var(--nf-grey);
-}
-.reveal .tw__label {
-	font-family: var(--nf-sans);
-	font-size: var(--t-note);
-	fill: var(--nf-grey);
-}
-/* on beat 1 the photograph is cut into squares, the pieces a vision-language
-   model takes in; 25 columns and 4 rows, matched by the lines in exhibits.js */
+/* the squares a vision-language model takes in: 25 columns and 4 rows,
+   matched by the vectors in exhibits.js */
 .reveal .tw__grid {
 	position: absolute;
 	inset: 0;
-	border-radius: 3px;
 	background-image: linear-gradient(to right, rgba(255, 255, 255, 0.75) 1px, transparent 1px),
 		linear-gradient(to bottom, rgba(255, 255, 255, 0.75) 1px, transparent 1px);
 	background-size: 4% 25%;
@@ -591,36 +553,132 @@ body[data-palette='carmine'] {
 	transition: opacity 0.5s ease;
 	pointer-events: none;
 }
-.reveal .tw:not([data-beat='0']) .tw__grid {
+
+/* the model's lane: vectors under the squares, carried into one row of pieces */
+.reveal .tw__write {
+	position: relative;
+	height: 142px;
+}
+.reveal .tw__links {
+	position: absolute;
+	left: 0;
+	top: 0;
+	overflow: visible;
+}
+.reveal .tw__drop {
+	stroke: var(--nf-faint);
+	stroke-width: 1;
+}
+/* a vector: five cells in one thin frame, so it reads as one object */
+.reveal .tw__vec-frame {
+	fill: none;
+	stroke: rgba(20, 22, 26, 0.45);
+	stroke-width: 1;
+}
+.reveal .tw__proj path {
+	fill: none;
+	stroke: var(--nf-faint);
+	stroke-width: 1;
+	stroke-opacity: 0.55;
+}
+.reveal .tw__funnel {
+	fill: rgba(20, 22, 26, 0.04);
+}
+.reveal .tw__brace {
+	fill: none;
+	stroke: var(--nf-grey);
+	stroke-width: 1.3;
+}
+.reveal .tw__head-mark {
+	fill: var(--nf-grey);
+}
+.reveal .slides section p.tw__row {
+	position: absolute;
+	top: 80px;
+	left: 0;
+	right: 0;
+	max-width: none;
+	margin: 0;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 16px;
+	font-family: var(--nf-serif);
+	font-size: var(--t-exhibit);
+	line-height: 1.15;
+	color: var(--nf-ink);
+}
+.reveal .tw__sec,
+.reveal .tw__wd {
+	display: inline-flex;
+	align-items: center;
+}
+.reveal .tw__sec {
+	gap: 6px;
+}
+/* a piece is a box; the pieces of one word touch */
+.reveal .tok {
+	display: inline-block;
+	box-sizing: border-box;
+	height: 30px;
+	padding: 4px 5px 0;
+	background: #ffffff;
+	border: 1px solid rgba(20, 22, 26, 0.2);
+	white-space: nowrap;
+}
+.reveal .tok + .tok {
+	margin-left: -1px;
+}
+/* our instruction, the prompt: pieces like the others, set back in a darker grey */
+.reveal .tok--ins {
+	color: var(--nf-grey);
+	background: #dfe3e7;
+	border-color: rgba(20, 22, 26, 0.14);
+}
+.reveal .tok--dep {
+	color: var(--nf-dep);
+	background: var(--nf-dep-soft);
+}
+/* an image piece: a vector, drawn as five cells (greys set in exhibits.js) */
+.reveal .tok--img {
+	display: inline-flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 0;
+	width: 16px;
+	padding: 0 4px;
+}
+.reveal .tok--img i {
+	display: block;
+	height: 4px;
+	background: var(--nf-bar);
+}
+.reveal .tw__more {
+	color: var(--nf-faint);
+}
+
+/* the build: the page alone; the recognizer's lane; the model's input; its writing */
+.reveal .tw[data-beat='0'] .tw__lane,
+.reveal .tw[data-beat='1'] .tw__lane--vlm {
+	opacity: 0;
+}
+.reveal .tw[data-beat='2'] .tw__grid,
+.reveal .tw[data-beat='3'] .tw__grid {
 	opacity: 1;
 }
-
-.reveal .slides section p.tw__claim {
-	margin: 30px 0 0;
-	text-wrap: balance;
-	transition: opacity 0.5s ease;
-}
-.reveal .tw__claim[data-beat='0'],
-.reveal .tw__claim[data-beat='1'] {
+.reveal .tw:not([data-beat='3']) .tok--out,
+.reveal .tw:not([data-beat='3']) .tw__step {
 	opacity: 0;
 }
-
-/* beat 0 shows the recognizer only */
-.reveal .tw .tw__who--vlm,
-.reveal .tw .tw__write {
-	transition: opacity 0.4s ease;
-}
-.reveal .tw[data-beat='0'] .tw__who--vlm,
-.reveal .tw[data-beat='0'] .tw__write {
-	opacity: 0;
-}
-/* still and print: every step but the last (vineyard) is hidden */
+/* still and print: only the last step's bracket (into yard) */
 .reveal .tw__step:not(.tw__step--last) {
 	opacity: 0;
 }
 
-/* motion: the window passes along the line and each letter appears as it
-   passes; on beat 1 the words follow one another, 0.6 s apart */
+/* motion. Beat 1: the passes draw across the line, one each way, then the
+   slice outputs, then the letters. Beat 2: the vectors, the lines into the
+   row, the image pieces. Beat 3: one piece every 0.55 s, each with its
+   bracket. Entering past beat 0 (.is-read) shows the end states at once. */
 @keyframes tw-in {
 	from { opacity: 0; }
 	to { opacity: 1; }
@@ -631,39 +689,242 @@ body[data-palette='carmine'] {
 	75% { opacity: 1; }
 	100% { opacity: 0; }
 }
-@keyframes tw-scan {
-	0% { left: 4%; opacity: 0; }
-	6% { opacity: 1; }
-	92% { opacity: 1; }
-	100% { left: 96%; opacity: 0; }
+@keyframes tw-draw {
+	from { stroke-dashoffset: var(--len); }
+	to { stroke-dashoffset: 0; }
 }
 html:not(.nf-still) .reveal .tw__gloss span,
-html:not(.nf-still) .reveal .tw__words > span,
+html:not(.nf-still) .reveal .tw__ctc .tw__outs,
+html:not(.nf-still) .reveal .tw__ctc .tw__merges,
+html:not(.nf-still) .reveal .tw__pass-head,
+html:not(.nf-still) .reveal .tw__links .tw__vecs,
+html:not(.nf-still) .reveal .tw__links .tw__proj,
+html:not(.nf-still) .reveal .tw__links .tw__funnel,
+html:not(.nf-still) .reveal .tw .tw__sec--img,
 html:not(.nf-still) .reveal .tw__step--last {
 	opacity: 0;
 }
-html:not(.nf-still) .reveal .tw.is-read .tw__gloss span {
+html:not(.nf-still) .reveal .tw__pass {
+	stroke-dasharray: var(--len);
+	stroke-dashoffset: var(--len);
+}
+html:not(.nf-still) .reveal .tw:not([data-beat='0']) .tw__pass {
+	animation: tw-draw 1.1s ease-in-out forwards;
+	animation-delay: var(--d);
+}
+html:not(.nf-still) .reveal .tw:not([data-beat='0']) .tw__pass-head {
+	animation: tw-in 0.2s ease forwards;
+	animation-delay: var(--d);
+}
+html:not(.nf-still) .reveal .tw:not([data-beat='0']) .tw__ctc .tw__outs {
+	animation: tw-in 0.4s ease forwards 2.8s;
+}
+html:not(.nf-still) .reveal .tw:not([data-beat='0']) .tw__ctc .tw__merges,
+html:not(.nf-still) .reveal .tw:not([data-beat='0']) .tw__gloss span {
+	animation: tw-in 0.4s ease forwards 3.5s;
+}
+html:not(.nf-still) .reveal .tw[data-beat='2'] .tw__links .tw__vecs,
+html:not(.nf-still) .reveal .tw[data-beat='3'] .tw__links .tw__vecs {
+	animation: tw-in 0.4s ease forwards 0.7s;
+}
+html:not(.nf-still) .reveal .tw[data-beat='2'] .tw__links .tw__proj,
+html:not(.nf-still) .reveal .tw[data-beat='3'] .tw__links .tw__proj,
+html:not(.nf-still) .reveal .tw[data-beat='2'] .tw__links .tw__funnel,
+html:not(.nf-still) .reveal .tw[data-beat='3'] .tw__links .tw__funnel {
+	animation: tw-in 0.6s ease forwards 1.4s;
+}
+html:not(.nf-still) .reveal .tw[data-beat='2'] .tw__sec--img,
+html:not(.nf-still) .reveal .tw[data-beat='3'] .tw__sec--img {
+	animation: tw-in 0.4s ease forwards 2.1s;
+}
+html:not(.nf-still) .reveal .tw[data-beat='3'] .tok--out {
+	opacity: 0;
+	animation: tw-in 0.3s ease forwards;
+	animation-delay: calc(0.5s + var(--i) * 0.55s);
+}
+html:not(.nf-still) .reveal .tw[data-beat='3'] .tw__step {
+	opacity: 0;
+	animation: tw-flash 0.55s ease forwards;
+	animation-delay: calc(0.3s + var(--i) * 0.55s);
+}
+html:not(.nf-still) .reveal .tw[data-beat='3'] .tw__step--last {
+	animation: tw-in 0.4s ease forwards;
+	animation-delay: calc(0.3s + var(--i) * 0.55s);
+}
+html:not(.nf-still) .reveal .tw.is-read .tw__pass {
+	animation: none;
+	stroke-dashoffset: 0;
+}
+html:not(.nf-still) .reveal .tw.is-read .tw__gloss span,
+html:not(.nf-still) .reveal .tw.is-read .tw__ctc .tw__outs,
+html:not(.nf-still) .reveal .tw.is-read .tw__ctc .tw__merges,
+html:not(.nf-still) .reveal .tw.is-read .tw__pass-head,
+html:not(.nf-still) .reveal .tw.is-read .tw__links .tw__vecs,
+html:not(.nf-still) .reveal .tw.is-read .tw__links .tw__proj,
+html:not(.nf-still) .reveal .tw.is-read .tw__links .tw__funnel,
+html:not(.nf-still) .reveal .tw.is-read .tw__sec--img {
+	animation: none;
 	opacity: 1;
 }
-html:not(.nf-still) .reveal .tw.is-reading .tw__window {
-	animation: tw-scan 3s linear forwards;
+html:not(.nf-still) .reveal .tw.is-read[data-beat='3'] .tok--out,
+html:not(.nf-still) .reveal .tw.is-read[data-beat='3'] .tw__step--last {
+	animation: none;
+	opacity: 1;
 }
-html:not(.nf-still) .reveal .tw.is-reading .tw__gloss span {
-	animation: tw-in 0.2s ease forwards;
-	animation-delay: calc((var(--x) - 4) * 0.0326s);
-}
-html:not(.nf-still) .reveal .tw:not([data-beat='0']) .tw__words > span {
-	animation: tw-in 0.3s ease forwards;
-	animation-delay: calc(0.6s + var(--i) * 0.6s);
-}
-html:not(.nf-still) .reveal .tw:not([data-beat='0']) .tw__step {
+html:not(.nf-still) .reveal .tw.is-read .tw__step:not(.tw__step--last) {
+	animation: none;
 	opacity: 0;
-	animation: tw-flash 0.6s ease forwards;
-	animation-delay: calc(0.6s + var(--i) * 0.6s);
 }
-html:not(.nf-still) .reveal .tw:not([data-beat='0']) .tw__step--last {
-	animation: tw-in 0.4s ease forwards;
-	animation-delay: calc(0.6s + var(--i) * 0.6s);
+
+/* ---------- the two readings, step by step (backups under slide 6) ----------
+   The main figure's card, one lane each, with a column of plain labels on the
+   left and the drawing on the right; drawn in exhibits.js. */
+
+.reveal .twb {
+	display: grid;
+	grid-template-columns: 206px 620px;
+	column-gap: 26px;
+	row-gap: 8px;
+	box-sizing: border-box;
+	width: 880px;
+	margin: 0 auto;
+	padding: 16px 14px 16px 14px;
+	background: var(--nf-card);
+	box-shadow: inset 0 0 0 1px var(--nf-card-edge);
+}
+.reveal .twb--rec {
+	grid-template-rows: 98px 46px 69px 46px 66px;
+}
+.reveal .twb--vlm {
+	grid-template-rows: 98px 70px 92px 92px;
+}
+.reveal .slides section p.twb__lbl {
+	grid-column: 1;
+	align-self: center;
+	max-width: none;
+	margin: 0;
+	font-family: var(--nf-sans);
+	font-size: var(--t-label);
+	line-height: 1.28;
+	color: var(--nf-grey);
+}
+.reveal .twb__photo {
+	grid-column: 2;
+	position: relative;
+	align-self: center;
+}
+.reveal .slides section .twb__photo img {
+	display: block;
+	width: 620px;
+	height: auto;
+	max-width: none;
+	max-height: none;
+	margin: 0;
+	border: 0;
+	box-shadow: none;
+}
+/* the recognizer's input as it sees it: 36 pixels high, enlarged without smoothing */
+.reveal .slides section .twb__photo img.twb__px {
+	height: 97.5px;
+	image-rendering: pixelated;
+}
+.reveal .twb__photo .tw__grid {
+	opacity: 1;
+}
+.reveal .twb__cuts {
+	position: absolute;
+	inset: 0;
+	overflow: visible;
+}
+.reveal .twb__cut {
+	stroke: rgba(255, 255, 255, 0.7);
+	stroke-width: 1;
+}
+.reveal .twb__art {
+	grid-column: 2;
+	display: block;
+	width: 620px;
+	height: 100%;
+	overflow: visible;
+}
+.reveal .twb__flow {
+	grid-column: 2;
+	position: relative;
+}
+.reveal .twb__flow .twb__art {
+	position: absolute;
+	inset: 0;
+}
+.reveal .twb__pass {
+	fill: none;
+	stroke: var(--nf-grey);
+	stroke-width: 1.2;
+}
+.reveal .twb__pass-head {
+	fill: var(--nf-grey);
+}
+.reveal .twb__art text {
+	font-family: var(--nf-serif);
+	text-anchor: middle;
+	fill: var(--nf-grey);
+}
+.reveal .twb__outs text {
+	font-size: var(--t-note);
+}
+.reveal .twb__letters text {
+	font-size: var(--t-display-s);
+	fill: var(--nf-ink);
+}
+.reveal .twb__art text.dep {
+	fill: var(--nf-dep);
+}
+.reveal .twb__cell {
+	fill: none;
+	stroke: var(--nf-faint);
+	stroke-width: 1;
+}
+.reveal .twb__band {
+	fill: rgba(20, 22, 26, 0.05);
+}
+/* the model's row, and what came next */
+.reveal .slides section p.twb__row,
+.reveal .twb__alt {
+	position: absolute;
+	max-width: none;
+	margin: 0;
+	display: flex;
+	align-items: center;
+	font-family: var(--nf-serif);
+	font-size: var(--t-label);
+	line-height: 1.15;
+	color: var(--nf-ink);
+	white-space: nowrap;
+}
+.reveal .slides section p.twb__row {
+	left: 0;
+	gap: 12px;
+}
+.reveal .twb .tw__sec {
+	gap: 5px;
+}
+.reveal .twb .tok {
+	height: 27px;
+	padding: 3px 4px 0;
+}
+.reveal .twb .tok--img {
+	width: 14px;
+	padding: 0 3px;
+}
+.reveal .twb .tok--img i {
+	height: 3.6px;
+}
+.reveal .twb__alt {
+	gap: 30px;
+}
+.reveal .twb__n {
+	font-family: var(--nf-sans);
+	font-size: var(--t-label);
+	color: var(--nf-grey);
 }
 
 /* ---------- error rates count keystrokes ----------

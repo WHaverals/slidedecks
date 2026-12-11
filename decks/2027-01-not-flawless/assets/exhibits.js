@@ -5,9 +5,11 @@
  * fragments. A slide's hidden <span class="fragment" data-beat="n"> markers set
  * its beat; each exhibit draws the state for that beat. Data: assets/data.js.
  *
- *   #reading-slide  Tesseract's letters appear as a window passes along the line;
- *                   gpt-5.5's words follow on beat 1, each with lines from the
- *                   whole image and a bracket under the earlier words (CSS timing)
+ *   #reading-slide  beat 1: two passes over the line, then a letter or nothing per
+ *                   slice, merged into the recognizer's letters; beat 2: the squares,
+ *                   each a vector, carried into the model's row after the instruction;
+ *                   beat 3: the model's pieces, one at a time, each with a bracket
+ *                   under the whole row so far (CSS timing)
  *   #request-slide  vinegar becomes vineyard in the photograph on beat 1 (CSS,
  *                   keyed to data-beat on the .request block)
  *   #kinds-slide    the six kinds, one card per beat; beat 6 brings the last forward
@@ -32,7 +34,7 @@
 		window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 	const FINAL = {
-		'reading-slide': 2,
+		'reading-slide': 3,
 		'request-slide': 1,
 		'kinds-slide': 6,
 		'lm-slide': 2,
@@ -385,25 +387,98 @@
 	/* ---------------- from the image to the text ---------------- */
 
 	const reading = { built: false };
-	const READ_LAST = 4; // vineyard is the fifth word; the full stop comes with it
+	const READ_LAST = 6; // the seventh piece, yard; the full stop comes with it
+	const SLICES = 64; // the recognizer's slices across the line (a schematic: real ones are narrower)
+	const COLS = 25; // the model's squares: 25 columns and 4 rows (CSS .tw__grid)
+	const CTC_H = 60; // height of the drawing under the recognizer's letters
+
+	// a fixed grey for cell j of vector k, so every build draws the same vectors
+	function vecShade(k, j) {
+		const greys = ['#d2d6da', '#a3a8ae', '#6f747a', '#c5cad0', '#8a8f95'];
+		return greys[(k * 7 + j * 3 + ((k * j) % 5)) % greys.length];
+	}
 
 	function buildReading(again) {
 		const slide = document.getElementById('reading-slide');
 		const box = slide && slide.querySelector('.tw__write');
 		if (!box || (reading.built && !again)) return;
-		const words = Array.from(box.querySelectorAll('.tw__words > span'));
 		const W = box.offsetWidth;
-		const H = box.offsetHeight;
-		if (!W || !words.length) return; // a hidden slide measures zero; the visit builds it
+		if (!W) return; // a hidden slide measures zero; the visit builds it
 		reading.built = true;
-		const pos = words.map((w) => ({
-			left: w.offsetLeft,
-			right: w.offsetLeft + w.offsetWidth,
-			x: w.offsetLeft + w.offsetWidth / 2,
-			top: w.offsetTop,
-			bottom: w.offsetTop + w.offsetHeight,
-		}));
-		words.forEach((w, i) => w.style.setProperty('--i', Math.min(i, READ_LAST)));
+		drawSlices(slide, W);
+		drawModel(slide, box, W);
+	}
+
+	// the recognizer: under its letters, a letter or nothing for each slice (two slices for a wide
+	// letter, merged), two passes over the whole line, one each way, and the slices themselves
+	function drawSlices(slide, W) {
+		const svg = d3.select(slide).select('svg.tw__ctc').attr('width', W).attr('height', CTC_H).attr('viewBox', `0 0 ${W} ${CTC_H}`);
+		svg.selectAll('*').remove();
+		const w = W / SLICES;
+		const yText = 27;
+		const outs = new Array(SLICES).fill(null);
+		const merges = [];
+		slide.querySelectorAll('.tw__gloss span').forEach((el) => {
+			const x = (parseFloat(el.style.getPropertyValue('--x')) / 100) * W;
+			const k = Math.min(SLICES - 1, Math.floor(x / w));
+			const ks = el.hasAttribute('data-rep') ? [k, k + 1] : [k];
+			ks.forEach((kk) => {
+				outs[kk] = { ch: el.textContent, dep: el.classList.contains('dep') };
+				merges.push({ from: (kk + 0.5) * w, to: x });
+			});
+		});
+		svg.append('g')
+			.attr('class', 'tw__merges')
+			.selectAll('path')
+			.data(merges)
+			.join('path')
+			.attr('class', 'tw__merge')
+			.attr('d', (m) => `M${m.to},2 L${m.from},${yText - 15}`);
+		const g = svg.append('g').attr('class', 'tw__outs');
+		outs.forEach((o, k) => {
+			const cx = (k + 0.5) * w;
+			if (o) g.append('text').attr('class', o.dep ? 'dep' : null).attr('x', cx).attr('y', yText).text(o.ch);
+			else g.append('line').attr('class', 'tw__blank').attr('x1', cx - 2.5).attr('x2', cx + 2.5).attr('y1', yText - 5).attr('y2', yText - 5);
+		});
+		// the passes: forwards, then backwards, each the length of the line
+		const passes = [
+			{ y: 37, x0: 6, x1: W - 6, d: 0.3 },
+			{ y: 45, x0: W - 6, x1: 6, d: 1.5 },
+		];
+		passes.forEach((q) => {
+			const len = Math.abs(q.x1 - q.x0);
+			const dir = Math.sign(q.x1 - q.x0);
+			svg.append('path')
+				.attr('class', 'tw__pass')
+				.attr('d', `M${q.x0},${q.y} H${q.x1}`)
+				.style('--len', len)
+				.style('--d', `${q.d}s`);
+			svg.append('path')
+				.attr('class', 'tw__pass-head')
+				.attr('d', `M${q.x1 + dir},${q.y} L${q.x1 - dir * 7},${q.y - 3.5} L${q.x1 - dir * 7},${q.y + 3.5} Z`)
+				.style('--d', `${q.d + 1.05}s`);
+		});
+		svg.append('g')
+			.selectAll('line')
+			.data(d3.range(SLICES + 1))
+			.join('line')
+			.attr('class', 'tw__slice')
+			.attr('x1', (k) => k * w)
+			.attr('x2', (k) => k * w)
+			.attr('y1', CTC_H - 7)
+			.attr('y2', CTC_H);
+	}
+
+	// the model: each square a vector, the vectors carried into the row the language model reads
+	// (after our instruction), and for each piece it writes, a bracket under the whole row so far
+	function drawModel(slide, box, W) {
+		const H = box.offsetHeight;
+		const row = box.querySelector('.tw__row');
+		const rel = (el) => {
+			const left = row.offsetLeft + el.offsetLeft;
+			const top = row.offsetTop + el.offsetTop;
+			return { left, right: left + el.offsetWidth, x: left + el.offsetWidth / 2, top, bottom: top + el.offsetHeight };
+		};
 		const svg = d3.select(box).select('svg.tw__links').attr('width', W).attr('height', H).attr('viewBox', `0 0 ${W} ${H}`);
 		svg.selectAll('*').remove();
 		svg.append('defs')
@@ -412,52 +487,252 @@
 			.attr('viewBox', '0 0 8 8')
 			.attr('refX', 6.5)
 			.attr('refY', 4)
-			.attr('markerWidth', 7)
-			.attr('markerHeight', 7)
+			.attr('markerWidth', 6)
+			.attr('markerHeight', 6)
 			.attr('orient', 'auto')
 			.append('path')
-			.attr('class', 'tw__head')
+			.attr('class', 'tw__head-mark')
 			.attr('d', 'M0,1 L7,4 L0,7 Z');
-		// one line from each column of squares the image is cut into (CSS .tw__grid: 25 columns)
-		const COLS = 25;
 		const xs = d3.range(COLS).map((k) => ((k + 0.5) / COLS) * W);
-		const yb = Math.max(...pos.map((p) => p.bottom)) + 7; // the bracket under the words so far
-		// one step per word up to vineyard: lines from the whole image, a bracket under the words so far
+		const yV = 9; // top of the vectors
+		const CELL = 5;
+		const CELLS = 5;
+		const VW = 8; // a vector's width
+		const yV1 = yV + CELL * CELLS;
+		const imgs = Array.from(row.querySelectorAll('.tok--img'));
+		imgs.forEach((t, n) => t.querySelectorAll('i').forEach((c, j) => (c.style.background = vecShade(n * 4 + 3, j))));
+		const run = { left: rel(imgs[0]).left, right: rel(imgs[imgs.length - 1]).right, top: rel(imgs[0]).top };
+		// the projector's lines first, under the vectors they leave from
+		const yP = yV1 + 2;
+		const yT = run.top - 1;
+		svg.append('path')
+			.attr('class', 'tw__funnel')
+			.attr('d', `M${xs[0] - VW / 2},${yP} L${xs[COLS - 1] + VW / 2},${yP} L${run.right},${yT} L${run.left},${yT} Z`);
+		svg.append('g')
+			.attr('class', 'tw__proj')
+			.selectAll('path')
+			.data(xs)
+			.join('path')
+			.attr('d', (x, k) => {
+				const xt = run.left + 3 + (k / (COLS - 1)) * (run.right - run.left - 6);
+				const ym = (yP + yT) / 2;
+				return `M${x},${yP} C${x},${ym} ${xt},${ym} ${xt},${yT}`;
+			});
+		const vecs = svg.append('g').attr('class', 'tw__vecs');
+		xs.forEach((x, k) => {
+			vecs.append('line').attr('class', 'tw__drop').attr('x1', x).attr('x2', x).attr('y1', 1).attr('y2', yV);
+			for (let j = 0; j < CELLS; j++) {
+				vecs.append('rect')
+					.attr('x', x - VW / 2)
+					.attr('y', yV + j * CELL)
+					.attr('width', VW)
+					.attr('height', CELL)
+					.attr('fill', vecShade(k, j));
+			}
+			vecs.append('rect')
+				.attr('class', 'tw__vec-frame')
+				.attr('x', x - VW / 2 - 0.5)
+				.attr('y', yV - 0.5)
+				.attr('width', VW + 1)
+				.attr('height', CELL * CELLS + 1);
+		});
+		// the writing: one step per piece, a bracket under everything so far that turns up into it
+		const pieces = Array.from(row.querySelectorAll('.tok--out'));
+		pieces.forEach((t) => t.style.setProperty('--i', t.dataset.step));
+		const first = rel(row.querySelector('.tok'));
+		const yb = Math.max(...pieces.map((t) => rel(t).bottom)) + 14;
+		const r = 8;
 		for (let i = 0; i <= READ_LAST; i++) {
-			const p = pos[i];
+			const p = rel(pieces.find((t) => +t.dataset.step === i));
 			const g = svg.append('g').attr('class', 'tw__step' + (i === READ_LAST ? ' tw__step--last' : ''));
 			g.node().style.setProperty('--i', i);
-			g.append('g')
-				.attr('class', 'tw__fan')
-				.selectAll('line')
-				.data(xs)
-				.join('line')
-				.attr('x1', (d) => d)
-				.attr('y1', 1)
-				.attr('x2', p.x)
-				.attr('y2', p.top + 4);
-			if (i === 0) continue;
-			const x0 = pos[0].left + 1;
-			const x1 = pos[i - 1].right - 1;
-			g.append('path').attr('class', 'tw__brace').attr('d', `M${x0},${yb - 5} V${yb} H${x1} V${yb - 5}`);
 			g.append('path')
-				.attr('class', 'tw__arrow')
-				.attr('d', `M${x1},${yb} C${x1 + 6},${yb + 16} ${p.x},${yb + 18} ${p.x},${p.bottom + 2}`) // a scoop from the bracket up into the word
+				.attr('class', 'tw__brace')
+				.attr('d', `M${first.left + 1},${yb - 5} V${yb} H${p.x - r} Q${p.x},${yb} ${p.x},${yb - r} V${p.bottom + 2}`)
 				.attr('marker-end', 'url(#tw-head)');
-			// under a bracket as short as "The" the label would run into the arrow
-			if (i >= 2) g.append('text').attr('class', 'tw__label').attr('x', x0).attr('y', yb + 19).text('the words so far');
 		}
 	}
 
-	// on each visit at beat 0 the window passes along the line again
+	/* the two backups under slide 6: each reading step by step, in the main figure's language */
+
+	const backups = { rec: false, vlm: false };
+	const BW = 620; // the drawing column of a backup
+
+	// the recognizer: the line at 36 px, cut into 3 px slices (76 over this strip); a vector per
+	// slice; LSTM chains forwards and backwards; a letter or nothing per slice; the merged letters
+	function buildRecBackup(again) {
+		const slide = document.getElementById('reading-rec-slide');
+		if (!slide || (backups.rec && !again)) return;
+		backups.rec = true;
+		const N = 76;
+		const w = BW / N;
+		const cx = (k) => (k + 0.5) * w;
+		const ph = slide.querySelector('.twb__photo');
+		const cuts = d3.select(ph).select('svg.twb__cuts').attr('viewBox', `0 0 ${BW} 97.5`).attr('preserveAspectRatio', 'none');
+		cuts.selectAll('*').remove();
+		cuts.selectAll('line')
+			.data(d3.range(1, N))
+			.join('line')
+			.attr('class', 'twb__cut')
+			.attr('x1', (k) => k * w)
+			.attr('x2', (k) => k * w)
+			.attr('y1', 0)
+			.attr('y2', 97.5);
+		const H = 46 + 8 + 69 + 8 + 46 + 8 + 66;
+		const svg = d3.select(slide).select('svg.twb__art').attr('viewBox', `0 0 ${BW} ${H}`);
+		svg.selectAll('*').remove();
+		// a vector for each slice
+		const vy = 10;
+		for (let k = 0; k < N; k++) {
+			for (let j = 0; j < 5; j++) {
+				svg.append('rect').attr('x', cx(k) - 2.5).attr('y', vy + j * 5).attr('width', 5).attr('height', 5).attr('fill', vecShade(k, j));
+			}
+			svg.append('rect').attr('class', 'tw__vec-frame').attr('x', cx(k) - 3).attr('y', vy - 0.5).attr('width', 6).attr('height', 26);
+		}
+		// LSTM chains: one state per slice, forwards above, backwards below
+		[
+			{ y: 76, dir: 1 },
+			{ y: 101, dir: -1 },
+		].forEach((c) => {
+			const x0 = c.dir > 0 ? cx(0) : cx(N - 1);
+			const x1 = c.dir > 0 ? cx(N - 1) + 9 : cx(0) - 9;
+			svg.append('path').attr('class', 'twb__pass').attr('d', `M${x0},${c.y} H${x1}`);
+			svg.append('path')
+				.attr('class', 'twb__pass-head')
+				.attr('d', `M${x1 + c.dir},${c.y} L${x1 - c.dir * 7},${c.y - 3.5} L${x1 - c.dir * 7},${c.y + 3.5} Z`);
+			svg.append('g')
+				.selectAll('circle')
+				.data(d3.range(N))
+				.join('circle')
+				.attr('class', 'twb__cell')
+				.attr('cx', cx)
+				.attr('cy', c.y)
+				.attr('r', 2)
+				.style('fill', '#f1f3f4');
+		});
+		// a letter or nothing for each slice, then the merge into letters at their places
+		const letters = Array.from(document.querySelectorAll('#reading-slide .tw__gloss span')).map((el) => ({
+			ch: el.textContent,
+			x: (parseFloat(el.style.getPropertyValue('--x')) / 100) * BW,
+			dep: el.classList.contains('dep'),
+			rep: el.hasAttribute('data-rep'),
+		}));
+		const outs = new Array(N).fill(null);
+		const merges = [];
+		letters.forEach((l) => {
+			const k = Math.min(N - 1, Math.floor(l.x / w));
+			(l.rep ? [k, k + 1] : [k]).forEach((kk) => {
+				outs[kk] = l;
+				merges.push({ from: cx(kk), to: l.x });
+			});
+		});
+		const yOut = 160;
+		const g = svg.append('g').attr('class', 'twb__outs');
+		outs.forEach((o, k) => {
+			if (o) g.append('text').attr('class', o.dep ? 'dep' : null).attr('x', cx(k)).attr('y', yOut).text(o.ch);
+			else g.append('line').attr('class', 'tw__blank').attr('x1', cx(k) - 2).attr('x2', cx(k) + 2).attr('y1', yOut - 5).attr('y2', yOut - 5);
+		});
+		svg.append('g')
+			.selectAll('path')
+			.data(merges)
+			.join('path')
+			.attr('class', 'tw__merge')
+			.attr('d', (m) => `M${m.from},${yOut + 6} L${m.to},${yOut + 40}`);
+		svg.append('g')
+			.attr('class', 'twb__letters')
+			.selectAll('text')
+			.data(letters)
+			.join('text')
+			.attr('class', (l) => (l.dep ? 'dep' : null))
+			.attr('x', (l) => l.x)
+			.attr('y', yOut + 72)
+			.text((l) => l.ch);
+	}
+
+	// the model: squares; a vector each, made with all squares in view; the projector into the row
+	// after our instruction; and what gpt-5.5 wrote next, in fifteen requests with this image
+	function buildVlmBackup(again) {
+		const slide = document.getElementById('reading-vlm-slide');
+		const flow = slide && slide.querySelector('.twb__flow');
+		if (!flow || (backups.vlm && !again)) return;
+		const H = flow.offsetHeight;
+		if (!H) return; // hidden: the visit builds it
+		backups.vlm = true;
+		const row = flow.querySelector('.twb__row');
+		row.style.top = `${78 + 92 - 31}px`;
+		const rel = (el) => {
+			const left = el.offsetLeft + (el.offsetParent === row ? row.offsetLeft : 0);
+			const top = el.offsetTop + (el.offsetParent === row ? row.offsetTop : 0);
+			return { left, right: left + el.offsetWidth, top, bottom: top + el.offsetHeight, mid: top + el.offsetHeight / 2 };
+		};
+		const imgs = Array.from(row.querySelectorAll('.tok--img'));
+		imgs.forEach((t, n) => t.querySelectorAll('i').forEach((c, j) => (c.style.background = vecShade(n * 4 + 3, j))));
+		const the = rel(row.querySelector('.twb__last .tok'));
+		const svg = d3.select(flow).select('svg.twb__art').attr('viewBox', `0 0 ${BW} ${H}`);
+		svg.selectAll('*').remove();
+		svg.append('defs')
+			.append('marker')
+			.attr('id', 'twb-head')
+			.attr('viewBox', '0 0 8 8')
+			.attr('refX', 6.5)
+			.attr('refY', 4)
+			.attr('markerWidth', 6)
+			.attr('markerHeight', 6)
+			.attr('orient', 'auto')
+			.append('path')
+			.attr('class', 'tw__head-mark')
+			.attr('d', 'M0,1 L7,4 L0,7 Z');
+		const COLS_B = 25;
+		const xs = d3.range(COLS_B).map((k) => ((k + 0.5) / COLS_B) * BW);
+		const vy = 20;
+		// the encoder: every vector made in one pass over all the squares
+		svg.append('rect').attr('class', 'twb__band').attr('x', 0).attr('y', vy - 9).attr('width', BW).attr('height', 43);
+		xs.forEach((x, k) => {
+			svg.append('line').attr('class', 'tw__drop').attr('x1', x).attr('x2', x).attr('y1', -8).attr('y2', vy - 9);
+			for (let j = 0; j < 5; j++) {
+				svg.append('rect').attr('x', x - 4).attr('y', vy + j * 5).attr('width', 8).attr('height', 5).attr('fill', vecShade(k, j));
+			}
+			svg.append('rect').attr('class', 'tw__vec-frame').attr('x', x - 4.5).attr('y', vy - 0.5).attr('width', 9).attr('height', 26);
+		});
+		// the projector: into the image pieces of the row
+		const run = { left: rel(imgs[0]).left, right: rel(imgs[imgs.length - 1]).right, top: rel(imgs[0]).top };
+		const yP = vy + 34 + 2;
+		const yT = run.top - 1;
+		svg.append('path')
+			.attr('class', 'tw__funnel')
+			.attr('d', `M0,${yP} L${BW},${yP} L${run.right},${yT} L${run.left},${yT} Z`);
+		svg.append('g')
+			.attr('class', 'tw__proj')
+			.selectAll('path')
+			.data(xs)
+			.join('path')
+			.attr('d', (x, k) => {
+				const xt = run.left + 2 + (k / (COLS_B - 1)) * (run.right - run.left - 4);
+				const ym = (yP + yT) / 2;
+				return `M${x},${yP} C${x},${ym} ${xt},${ym} ${xt},${yT}`;
+			});
+		// what came next: each continuation starts where the row stops, with its count before it
+		const alts = Array.from(flow.querySelectorAll('.twb__alt'));
+		const tops = [178 + 14, 178 + 14 + 27 + 16];
+		alts.forEach((a, n) => {
+			a.style.top = `${tops[n]}px`;
+			const first = a.querySelector('.tok');
+			a.style.left = `${the.right + 10 - first.offsetLeft}px`; // the count sits left of the drop, the pieces right of it
+			const y = tops[n] + first.offsetHeight / 2;
+			const xs0 = the.right - 5;
+			svg.append('path')
+				.attr('class', 'tw__brace')
+				.attr('d', `M${xs0},${the.bottom + 1} V${y - 6} Q${xs0},${y} ${xs0 + 6},${y} H${a.offsetLeft + first.offsetLeft - 3}`)
+				.attr('marker-end', 'url(#twb-head)');
+		});
+	}
+
+	// entering the slide past beat 0 shows the end states at once; back at beat 0 they play again
 	function readingEnter(s) {
 		const tw = s && s.querySelector('.tw');
 		if (!tw) return;
 		buildReading();
-		tw.classList.remove('is-reading', 'is-read');
-		if (still) return;
-		void tw.offsetWidth;
-		tw.classList.add(currentBeat(s) > 0 ? 'is-read' : 'is-reading');
+		tw.classList.toggle('is-read', currentBeat(s) > 0);
 	}
 
 	/* ---------------- wiring ---------------- */
@@ -490,6 +765,9 @@
 			case 'clean-slide':
 				cleanApply(beat);
 				break;
+			case 'reading-slide':
+				if (beat === 0) slide.querySelector('.tw').classList.remove('is-read');
+				break;
 		}
 	}
 
@@ -501,7 +779,12 @@
 
 		if (isPrint) {
 			buildReading();
-			document.fonts.ready.then(() => buildReading(true));
+			buildRecBackup();
+			document.fonts.ready.then(() => {
+				buildReading(true);
+				buildRecBackup(true);
+				buildVlmBackup(true);
+			});
 			Object.keys(FINAL).forEach((id) => applySlide(document.getElementById(id), FINAL[id]));
 			fifteenShowAll();
 			return;
@@ -515,6 +798,8 @@
 			const s = e.currentSlide;
 			applySlide(s, currentBeat(s));
 			if (s && s.id === 'reading-slide') readingEnter(s);
+			if (s && s.id === 'reading-rec-slide') buildRecBackup();
+			if (s && s.id === 'reading-vlm-slide') buildVlmBackup();
 			if (s && s.id === 'fifteen-slide') fifteenPlay();
 		});
 		Reveal.on('fragmentshown', (e) => {
@@ -532,6 +817,8 @@
 		document.fonts.ready.then(() => {
 			if (s && s.id === 'reading-slide') readingEnter(s);
 			else buildReading();
+			buildRecBackup();
+			if (s && s.id === 'reading-vlm-slide') buildVlmBackup();
 		});
 		if (s && s.id === 'fifteen-slide') fifteenPlay();
 	}

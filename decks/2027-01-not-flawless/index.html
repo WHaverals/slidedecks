@@ -170,49 +170,129 @@
 					</aside>
 				</section>
 
-				<section class="frame" id="reading-slide">
-					<h2>From the image to the text</h2>
-					<span class="fragment" data-beat="1" aria-hidden="true"></span>
-					<span class="fragment" data-beat="2" aria-hidden="true"></span>
-					<div class="tw" data-beats>
-						<div class="tw__who tw__who--rec">
-							<p class="tw__sys"><strong>Tesseract</strong>a conventional recognizer, like Kraken and PyLaia</p>
-							<p class="tw__does">Reads the line letter by letter, from left to right.</p>
+				<section>
+					<section class="frame" id="reading-slide">
+						<h2>From the image to the text</h2>
+						<span class="fragment" data-beat="1" aria-hidden="true"></span>
+						<span class="fragment" data-beat="2" aria-hidden="true"></span>
+						<span class="fragment" data-beat="3" aria-hidden="true"></span>
+						<div class="tw" data-beats>
+							<div class="tw__lane tw__lane--rec">
+								<p class="tw__head"><strong>A conventional recognizer</strong> &ndash; reads the whole line, then names each letter at its place</p>
+								<div class="tw__gloss" role="img" aria-label="A conventional recognizer&rsquo;s reading: it passes over the whole line in both directions, names a letter or nothing for each narrow slice, and merges these into letters set over the printed letters: Tbe parable of the vinegar.">
+									<span data-rep style="--x: 9.3">T</span><span class="dep" style="--x: 14.0">b</span><span style="--x: 17.5">e</span><span data-rep style="--x: 22.1">p</span><span style="--x: 26.6">a</span><span style="--x: 30.5">r</span><span style="--x: 34.4">a</span><span style="--x: 38.5">b</span><span style="--x: 41.3">l</span><span style="--x: 44.1">e</span><span style="--x: 49.6">o</span><span style="--x: 53.3">f</span><span style="--x: 57.7">t</span><span data-rep style="--x: 61.0">h</span><span style="--x: 64.6">e</span><span style="--x: 70.5">v</span><span style="--x: 73.8">i</span><span style="--x: 76.9">n</span><span style="--x: 80.1">e</span><span data-rep style="--x: 83.3">g</span><span style="--x: 87.3">a</span><span style="--x: 91.1">r</span><span style="--x: 93.7">.</span>
+								</div>
+								<svg class="tw__ctc" aria-hidden="true"></svg>
+							</div>
+							<div class="tw__page">
+								<img src="figures/vinegar-headline.jpg" alt="The heading as printed in 1717: The parable of the vinegar." />
+								<i class="tw__grid" aria-hidden="true"></i>
+							</div>
+							<div class="tw__lane tw__lane--vlm">
+								<div class="tw__write">
+									<svg class="tw__links" aria-hidden="true"></svg>
+									<p class="tw__row" role="img" aria-label="A vision-language model&rsquo;s input and output as pieces: our instruction, Pro, duce, a, diplomatic and the rest; the image, as vectors in the same row; then the pieces it wrote, one at a time: The, par, able, of, the, vine, yard, full stop.">
+										<span class="tw__sec tw__sec--ins">
+											<span class="tw__wd"><span class="tok tok--ins">Pro</span><span class="tok tok--ins">duce</span></span>
+											<span class="tw__wd"><span class="tok tok--ins">a</span></span>
+											<span class="tw__wd"><span class="tok tok--ins">diplomatic</span></span>
+											<span class="tw__more">&hellip;</span>
+										</span>
+										<span class="tw__sec tw__sec--img">
+											<span class="tw__wd"><span class="tok tok--img"><i></i><i></i><i></i><i></i><i></i></span><span class="tok tok--img"><i></i><i></i><i></i><i></i><i></i></span><span class="tok tok--img"><i></i><i></i><i></i><i></i><i></i></span><span class="tok tok--img"><i></i><i></i><i></i><i></i><i></i></span><span class="tok tok--img"><i></i><i></i><i></i><i></i><i></i></span><span class="tok tok--img"><i></i><i></i><i></i><i></i><i></i></span></span>
+											<span class="tw__more">&hellip;</span>
+										</span>
+										<span class="tw__sec tw__sec--out">
+											<span class="tw__wd"><span class="tok tok--out" data-step="0">The</span></span>
+											<span class="tw__wd"><span class="tok tok--out" data-step="1">par</span><span class="tok tok--out" data-step="2">able</span></span>
+											<span class="tw__wd"><span class="tok tok--out" data-step="3">of</span></span>
+											<span class="tw__wd"><span class="tok tok--out" data-step="4">the</span></span>
+											<span class="tw__wd"><span class="tok tok--out tok--dep" data-step="5">vine</span><span class="tok tok--out tok--dep" data-step="6">yard</span><span class="tok tok--out" data-step="6">.</span></span>
+										</span>
+									</p>
+								</div>
+								<p class="tw__head"><strong>A vision-language model</strong> &ndash; writes piece by piece, from the whole image and its own text so far</p>
+							</div>
 						</div>
-						<div class="tw__gloss" role="img" aria-label="Tesseract&rsquo;s reading, each letter set over the printed letter it was read from: Tbe parable of the vinegar.">
-							<span style="--x: 9.3">T</span><span class="dep" style="--x: 14.0">b</span><span style="--x: 17.5">e</span><span style="--x: 22.1">p</span><span style="--x: 26.6">a</span><span style="--x: 30.5">r</span><span style="--x: 34.4">a</span><span style="--x: 38.5">b</span><span style="--x: 41.3">l</span><span style="--x: 44.1">e</span><span style="--x: 49.6">o</span><span style="--x: 53.3">f</span><span style="--x: 57.7">t</span><span style="--x: 61.0">h</span><span style="--x: 64.6">e</span><span style="--x: 70.5">v</span><span style="--x: 73.8">i</span><span style="--x: 76.9">n</span><span style="--x: 80.1">e</span><span style="--x: 83.3">g</span><span style="--x: 87.3">a</span><span style="--x: 91.1">r</span><span style="--x: 93.7">.</span>
+						<aside class="notes">
+							<ul>
+								<li>(1 min 15) For a long time, automatic transcription in our field meant dedicated recognizers, trained per script or per collection, in recent years inside Transkribus and eScriptorium. Here is the heading from the 1717 page again.</li>
+								<li>[click] A conventional recognizer, here Tesseract (Kraken and PyLaia work the same way), takes in the whole line: its network passes over it forwards and backwards. Then it names a letter, or nothing, for each narrow slice along the line. Where two slices name the same letter they merge, and the blanks drop out. Every letter of its output stands where it was read. <mark>Tesseract read the h of The as a b, and wrote Tbe.</mark></li>
+								<li>Some of these recognizers also weigh their candidates against language: Tesseract against a word list while it decodes, and PyLaia, if we switch it on, against a small model of letter sequences. We come back to that. That part can adjust what the recognizer proposes. It does not write the text. When the image fails, these systems fail toward noise. We know that &ldquo;dirty OCR&rdquo; and have learned to measure it and work around it.</li>
+								<li>[click] A vision-language model, here gpt-5.5, starts from our instruction: the grey pieces at the left of the row. The prompt is cut into pieces like any other text, Pro, duce, a, diplomatic, and the model reads every one of them.</li>
+								<li>Then it cuts the image into small squares. A vision encoder turns each square into a vector, a list of numbers: these are the small framed strips under the squares, their shades standing in for the numbers. A small projector, the lines that gather the strips into the row, translates each vector into the language model&rsquo;s own input. In the row, the image now sits as pieces beside the words of our instruction, as if it were text.</li>
+								<li>[click] Then the language model writes the transcription one piece at a time, a word or part of a word. For each piece it reads the whole row: the instruction, the image, and everything it has written so far. The heading comes out as The, par-able, of, the, vine-yard.</li>
+								<li>These models can tell roughly where things are on the page, but nothing requires a written piece to come from one place on the line, and the answer gives no positions to check. After &ldquo;The parable of the vine&rdquo;, yard is the expected piece, and gpt-5.5 wrote vineyard.</li>
+								<li>Where the image is clear and the wording common, the two sources agree, and the results are excellent. <mark>Where the image is faint or the wording rare, the expected word increasingly wins.</mark> Historical collections sit in that second case: spelling before standardization, unfamiliar names and numbers, and the features we study most are the ones a modern language model finds improbable.</li>
+								<li><em>Reference</em></li>
+								<li>The readings are real: the letters above the page are Tesseract&rsquo;s, from the paper&rsquo;s Figure 1 (Tesseract 5.5.2, LSTM, English, on the full detail of the page), set over the printed letters at positions measured from the photograph, which Tesseract&rsquo;s own character boxes match; the line below is gpt-5.5&rsquo;s.</li>
+								<li>The slices and their outputs are drawn for illustration from those positions. Tesseract scales the line to 36 pixels high and names a character, or nothing, for every 3 pixels across, about as many slices as drawn here (Down: both readings step by step). Tesseract&rsquo;s English model runs LSTM layers forwards, backwards and forwards again along the line; Kraken and PyLaia use stacked bidirectional LSTMs. Tesseract ships a word list with that model and consults it during decoding.</li>
+								<li>The squares, vectors and lines are a schematic of what each piece is conditioned on. A model makes one vector per square (drawn here one per column of squares), the row shows only a few of them, and the lines are not measured attention. Open models such as Qwen2.5-VL and Llama 4 work this way; some (Llama 3.2 Vision) take the image in through cross-attention instead, and gpt-5.5&rsquo;s design is not public.</li>
+								<li>The pieces are cut as GPT-4&rsquo;s tokenizer (cl100k) cuts them: The, par-able, of, the, vine-yard, full stop; vinegar would be one piece. We have not checked gpt-5.5&rsquo;s own tokenizer. The instruction is the one on the request slide, sent before the image, as drawn. The row leaves out the system message that comes first and the markers that separate our turn from the model&rsquo;s; the model reads those as well.</li>
+								<li>Benchmarks now report that VLMs match or beat dedicated systems on historical documents (Humphries et al. 2025; Crosilla et al. 2025), and some describe handwritten text recognition as solved at &ldquo;expert human levels&rdquo; (Humphries, in a Substack post).</li>
+								<li>TrOCR (Li et al.) already sits in between: a pretrained image encoder with a pretrained text decoder.</li>
+							</ul>
+						</aside>
+					</section>
+
+					<section class="frame backup-slide" id="reading-rec-slide">
+						<h2>How a recognizer reads a line</h2>
+						<div class="twb twb--rec" role="img" aria-label="A conventional recognizer step by step: the heading scaled to 36 pixels high and cut into slices 3 pixels wide; a vector for each slice; LSTM layers running along the line forwards and backwards; a letter or nothing for each slice; repeats merged and blanks dropped, giving Tbe parable of the vinegar.">
+							<p class="twb__lbl" style="grid-row: 1">The line, scaled to 36 pixels high and cut into slices 3 pixels wide</p>
+							<div class="twb__photo" style="grid-row: 1"><img class="twb__px" src="figures/vinegar-headline-36.png" alt="" /><svg class="twb__cuts" aria-hidden="true"></svg></div>
+							<p class="twb__lbl" style="grid-row: 2">Convolutional layers make a vector for each slice</p>
+							<p class="twb__lbl" style="grid-row: 3">LSTM layers run along the whole line, forwards and backwards</p>
+							<p class="twb__lbl" style="grid-row: 4">For each slice, a letter or nothing</p>
+							<p class="twb__lbl" style="grid-row: 5">Repeats merge and the blanks drop out</p>
+							<svg class="twb__art" style="grid-row: 2 / 6" aria-hidden="true"></svg>
 						</div>
-						<p class="tw__who tw__who--page">The page</p>
-						<div class="tw__page">
-							<img src="figures/vinegar-headline.jpg" alt="The heading as printed in 1717: The parable of the vinegar." />
-							<i class="tw__grid" aria-hidden="true"></i>
-							<i class="tw__window" aria-hidden="true"></i>
+						<p class="foot">Tesseract 5, English model, on the heading of the 1717 page. The letters are its reading; the slice outputs are drawn for illustration at their places. Kraken and PyLaia work the same way, with stacked bidirectional LSTMs. Tesseract weighs a word list while it decodes; PyLaia can add a model of letter sequences.</p>
+						<aside class="notes">
+							<ul>
+								<li>For questions: the recognizer from the previous slide, step by step, with Tesseract as the example.</li>
+								<li>Tesseract scales the line to 36 pixels high; this is that image, enlarged. Its network names a character, or nothing, for every 3 pixels across: about 76 slices over this strip.</li>
+								<li>Convolutional layers make a vector for each slice. LSTM layers then run along the line, forwards and backwards (Tesseract: forwards, backwards, forwards again), so the vector of every slice carries the whole line.</li>
+								<li>For each slice the network scores every character and the blank, and the likeliest wins. Repeats merge and the blanks drop out; this is CTC decoding, and each letter keeps its place. Tesseract&rsquo;s word list weighs the candidates during that decoding; here it let Tbe stand.</li>
+								<li>Kraken and PyLaia belong to the same family: convolutional layers, then stacked bidirectional LSTMs, then CTC. PyLaia can add a model of letter sequences.</li>
+								<li><em>Reference</em></li>
+								<li>Tesseract&rsquo;s English network, from its model file: [1,36,0,1 Ct3,3,16 Mp3,3 Lfys48 Lfx96 Lrx96 Lfx192 O1c1]. Input 36 pixels high; a 3 by 3 convolution; pooling by 3, hence one output for every 3 pixels; an LSTM down each column; then LSTMs forwards, backwards and forwards along the line.</li>
+								<li>The image here is the photograph scaled to 36 pixels high. Tesseract scales its own crop of the text line, so its slices over the heading number about 60.</li>
+							</ul>
+						</aside>
+					</section>
+
+					<section class="frame backup-slide" id="reading-vlm-slide">
+						<h2>How a vision-language model writes</h2>
+						<div class="twb twb--vlm" role="img" aria-label="A vision-language model step by step: the image cut into squares; a vision encoder turns each square into a vector; a projector puts the vectors into the language model&rsquo;s input, after our instruction; the model writes the next piece. Given this image fifteen times, gpt-5.5 went on with vine, yard seven times and vinegar eight times.">
+							<p class="twb__lbl" style="grid-row: 1">The image, cut into squares</p>
+							<div class="twb__photo" style="grid-row: 1"><img src="figures/vinegar-headline.jpg" alt="" /><i class="tw__grid" aria-hidden="true"></i></div>
+							<p class="twb__lbl" style="grid-row: 2">A vision encoder turns each square into a vector, with all the squares in view</p>
+							<p class="twb__lbl" style="grid-row: 3">A projector puts the vectors into the language model&rsquo;s input, after our instruction</p>
+							<p class="twb__lbl" style="grid-row: 4">The model writes the next piece. Fifteen times, gpt-5.5 went on:</p>
+							<div class="twb__flow" style="grid-row: 2 / 5">
+								<svg class="twb__art" aria-hidden="true"></svg>
+								<p class="twb__row">
+									<span class="tw__sec tw__sec--ins"><span class="tw__wd"><span class="tok tok--ins">Pro</span><span class="tok tok--ins">duce</span></span><span class="tw__wd"><span class="tok tok--ins">a</span></span><span class="tw__wd"><span class="tok tok--ins">diplomatic</span></span><span class="tw__more">&hellip;</span></span>
+									<span class="tw__sec tw__sec--img"><span class="tw__wd"><span class="tok tok--img"><i></i><i></i><i></i><i></i><i></i></span><span class="tok tok--img"><i></i><i></i><i></i><i></i><i></i></span><span class="tok tok--img"><i></i><i></i><i></i><i></i><i></i></span><span class="tok tok--img"><i></i><i></i><i></i><i></i><i></i></span><span class="tok tok--img"><i></i><i></i><i></i><i></i><i></i></span></span><span class="tw__more">&hellip;</span></span>
+									<span class="tw__sec tw__sec--out"><span class="tw__wd"><span class="tok tok--out">The</span></span><span class="tw__wd"><span class="tok tok--out">par</span><span class="tok tok--out">able</span></span><span class="tw__wd"><span class="tok tok--out">of</span></span><span class="tw__wd twb__last"><span class="tok tok--out">the</span></span></span>
+								</p>
+								<div class="twb__alt twb__alt--a"><span class="twb__n">7 of 15</span><span class="tw__wd"><span class="tok tok--out tok--dep">vine</span><span class="tok tok--out tok--dep">yard</span><span class="tok tok--out">.</span></span></div>
+								<div class="twb__alt twb__alt--b"><span class="twb__n">8 of 15</span><span class="tw__wd"><span class="tok tok--out">vinegar</span><span class="tok tok--out">.</span></span></div>
+							</div>
 						</div>
-						<div class="tw__who tw__who--vlm">
-							<p class="tw__sys"><strong>gpt-5.5</strong>a vision-language model, like Gemini, Claude, Qwen and Chandra</p>
-							<p class="tw__does">Writes the text piece by piece, from the whole image and the words so far.</p>
-						</div>
-						<div class="tw__write">
-							<svg class="tw__links" aria-hidden="true"></svg>
-							<p class="tw__words"><span>The</span> <span>parable</span> <span>of</span> <span>the</span> <span class="dep dep--word">vineyard</span><span>.</span></p>
-						</div>
-					</div>
-					<p class="lead tw__claim" data-beats>Where the image is faint or the word is rare, the expected word tends to win.</p>
-					<aside class="notes">
-						<ul>
-							<li>(1 min 15) For twenty years, automatic transcription in our field meant dedicated recognizers, trained per script or per collection, inside Transkribus and eScriptorium.</li>
-							<li>Tesseract, Kraken and PyLaia read a line from left to right. A neural network moves along the image in narrow slices and names a letter, or nothing, for each slice; the letters it names are the text. So every letter of the output stands over the place it was read from. <mark>Tesseract read the h of The as a b, and wrote Tbe.</mark></li>
-							<li>Some of these recognizers check their letters against language at the end: Tesseract against a word list, and PyLaia, if we switch it on, against a small model of letter sequences. We come back to that. That part can adjust what the recognizer proposes. It does not write the text. When the image fails, these systems fail toward noise. We know that &ldquo;dirty OCR&rdquo; and have learned to measure it and work around it.</li>
-							<li>[click] A vision-language model cuts the image into small squares and hands them, as one long input, to a large language model trained on web-scale text. That model writes the transcription one piece at a time, a word or part of a word, and for each piece it consults the whole image and everything it has written so far.</li>
-							<li>Nothing ties a written word to a place on the line. After &ldquo;The parable of the&rdquo;, the words so far point to vineyard, and gpt-5.5 wrote vineyard.</li>
-							<li>[click] Where the image is clear and the wording common, the two sources agree, and the results are excellent. <mark>Where the image is faint or the wording rare, the expected word increasingly wins.</mark> Historical collections sit in that second case: spelling before standardization, unfamiliar names and numbers, and the features we study most are the ones a modern language model finds improbable.</li>
-							<li><em>Reference</em></li>
-							<li>The Tesseract line is from the paper&rsquo;s Figure 1 (Tesseract 5.5.2, LSTM, English, on the full detail of the page). Its letters stand over the printed letters, at positions measured from the photograph.</li>
-							<li>The squares, the lines into each word and the bracket are a schematic of what each piece is conditioned on, the image and the earlier words. Real models cut the image into smaller squares, and the lines are not measured attention.</li>
-							<li>Benchmarks now report that VLMs match or beat dedicated systems on historical documents (Humphries et al. 2025; Crosilla et al. 2025), and some describe handwritten text recognition as solved at &ldquo;expert human levels&rdquo; (Humphries, in a Substack post).</li>
-							<li>TrOCR (Li et al.) already sits in between: a pretrained image encoder with a pretrained text decoder.</li>
-						</ul>
-					</aside>
+						<p class="foot">Open models such as Qwen2.5-VL and Llama 4 work this way; gpt-5.5&rsquo;s design is not public. A system message comes before our instruction. Our request counted 3,583 input pieces, fewer than a hundred of them text. Pieces as GPT-4&rsquo;s tokenizer cuts them: vinegar is one piece, vineyard two.</p>
+						<aside class="notes">
+							<ul>
+								<li>For questions: the model from the previous slide, step by step, the way open models such as Qwen2.5-VL and Llama 4 do it. gpt-5.5&rsquo;s design is not public.</li>
+								<li>The image is cut into squares. A vision encoder, itself a transformer, turns each square into a vector, a list of numbers, while looking at all the squares together.</li>
+								<li>A projector, a small network, maps each vector into the language model&rsquo;s input. The image then sits in one row with the system message and our instruction. Our request counted 3,583 input pieces; fewer than a hundred of them were text, the rest were the image.</li>
+								<li>The language model scores every possible next piece, and one is picked. After &ldquo;The parable of the&rdquo;, cut as GPT-4&rsquo;s tokenizer cuts it, vinegar is a single piece and vineyard is two, vine and yard. Given this same image fifteen times, gpt-5.5 wrote vinegar eight times and vineyard seven.</li>
+								<li>Some designs (Llama 3.2 Vision) take the image in through cross-attention instead of the row; the instruction and the answer still share one row.</li>
+								<li><em>Reference</em></li>
+								<li>Counts from the fifteen-request run (level 0, clean image): 8 readings with vinegar, 7 with vineyard. The 3,583 input pieces are the API&rsquo;s count for system message, instruction and image together; the two texts come to 75 pieces in GPT-4&rsquo;s tokenizer.</li>
+							</ul>
+						</aside>
+					</section>
 				</section>
 
 				<section class="frame">
