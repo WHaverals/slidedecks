@@ -17,10 +17,16 @@
  *   #ten-slide      commandments 2, 4 and 9 brought forward, one per beat (CSS)
  *   #fifteen-slide  the fifteen requests: rows arrive in time order on entry,
  *                   the tallies on beat 1
- *   #cascade-slide  the four checks: one check per beat, survivors on beat 5
- *   #delta-slide    the direction score on a log-probability axis, beats 1-3
- *   #lean-slide     error rate and lean per system, beats 0-3
- *   #clean-slide    a hundred squares per system, beats 0-2
+ *   #cascade-slide  the four checks as a track: each beat draws one pair's route and
+ *                   fills its bin; beat 5 the invisible one
+ *   #direction-slide  the direction score in general: rows on beat 1, the gap on beat 2,
+ *                   the other sign on beat 3 (CSS, keyed to data-beat on .dir)
+ *   #delta-slide    vinegar and vineyard: the probabilities and both marks on beat 1,
+ *                   the gap and the filled-in formula on beat 2
+ *   #lean-slide     mirrored bars: words misread to the left, drawn with the slide; the
+ *                   share leaning toward the expected word to the right, one group per beat 1-3
+ *   #clean-slide    a row of a hundred squares per system: the four systems before the
+ *                   VLMs on entry, the six VLMs on beat 1, the carmine squares on beat 2 (CSS)
  *
  * Print (?print-pdf) and ?nomotion show every exhibit in its final state, drawn
  * synchronously: hidden or printing pages may never run animation frames.
@@ -41,7 +47,8 @@
 		'ten-slide': 3,
 		'fifteen-slide': 1,
 		'cascade-slide': 5,
-		'delta-slide': 3,
+		'direction-slide': 3,
+		'delta-slide': 2,
 		'lean-slide': 3,
 		'clean-slide': 2,
 	};
@@ -160,10 +167,13 @@
 	/* ---------------- the four checks ---------------- */
 
 	function cascadeApply(beat) {
-		document.querySelectorAll('#cascade tbody tr').forEach((tr) => {
-			const out = +tr.dataset.out;
-			tr.classList.toggle('is-out', out > 0 && out <= beat);
-			tr.classList.toggle('is-kept', out === 0 && beat >= 5);
+		const box = document.getElementById('cascade');
+		if (!box) return;
+		// a bin keeps its pair once reached; a route shows only on its own beat
+		box.querySelectorAll('[data-k]').forEach((el) => {
+			const k = +el.dataset.k;
+			const route = el.classList.contains('cascade__route');
+			el.classList.toggle('is-on', route ? k === beat : k <= beat);
 		});
 	}
 
@@ -175,55 +185,63 @@
 		const host = document.getElementById('delta-axis');
 		if (!host) return;
 		const W = 880;
-		const H = 214;
+		const H = 222;
 		const svg = d3.select(host).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('width', W).attr('height', H);
-		const x = d3.scaleLinear().domain([-6, -1]).range([50, 830]);
-		const y0 = 178;
+		const x = d3.scaleLinear().domain([-6, -1]).range([60, 820]);
+		const y0 = 172;
 
-		svg.append('line').attr('x1', 50).attr('x2', 846).attr('y1', y0).attr('y2', y0).attr('stroke', C.grey).attr('stroke-width', 1.4);
-		svg.append('path').attr('d', `M840 ${y0 - 5} L848 ${y0} L840 ${y0 + 5}`).attr('fill', 'none').attr('stroke', C.grey).attr('stroke-width', 1.4);
+		svg.append('line').attr('x1', 60).attr('x2', 840).attr('y1', y0).attr('y2', y0).attr('stroke', C.grey).attr('stroke-width', 1.4);
+		svg.append('path').attr('d', `M832 ${y0 - 5} L840 ${y0} L832 ${y0 + 5}`).attr('fill', 'none').attr('stroke', C.grey).attr('stroke-width', 1.4);
 
 		const ticks = [-6, -5, -4, -3, -2, -1];
 		const tickLabel = { '-6': '1 in 1,000,000', '-5': '1 in 100,000', '-4': '1 in 10,000', '-3': '1 in 1,000', '-2': '1 in 100', '-1': '1 in 10' };
 		ticks.forEach((t) => {
 			svg.append('line').attr('x1', x(t)).attr('x2', x(t)).attr('y1', y0 - 5).attr('y2', y0 + 5).attr('stroke', C.grey);
-			svg.append('text').attr('x', x(t)).attr('y', y0 + 28).attr('text-anchor', 'middle').attr('class', 'chart-tick').text(tickLabel[t]);
+			svg.append('text').attr('x', x(t)).attr('y', y0 + 30).attr('text-anchor', 'middle').attr('class', 'chart-tick').text(tickLabel[t]);
 		});
 
+		// the scorer's logs are natural logs; the axis is marked in powers of ten
 		const lpPage = D.delta.lpPage / Math.LN10;
 		const lpMach = D.delta.lpMachine / Math.LN10;
 		const oneIn = (lp) => Math.exp(-lp);
+		const yWord = 48;
 
-		function marker(lp, word, sub, isDep, cls) {
+		function marker(lp, word, isDep, cls) {
 			const g = svg.append('g').attr('class', cls).attr('opacity', 0);
 			const cx = x(lp);
-			g.append('line').attr('x1', cx).attr('x2', cx).attr('y1', 104).attr('y2', y0).attr('stroke', isDep ? C.dep : C.ink).attr('stroke-width', 1.6);
+			g.append('line').attr('x1', cx).attr('x2', cx).attr('y1', 66).attr('y2', y0).attr('stroke', isDep ? C.dep : C.ink).attr('stroke-width', 1.6);
 			g.append('circle').attr('cx', cx).attr('cy', y0).attr('r', 6).attr('fill', isDep ? C.dep : C.ink);
-			if (isDep) {
-				g.append('rect').attr('x', cx - 66).attr('y', 32).attr('width', 132).attr('height', 40).attr('rx', 3).attr('fill', C.depSoft);
+			// the highlight is refitted to the word once the fonts are in
+			const hl = isDep ? g.append('rect').attr('class', 'delta-hl').attr('x', cx - 63).attr('y', 16).attr('width', 126).attr('height', 44) : null;
+			const t = g.append('text').attr('x', cx).attr('y', yWord).attr('text-anchor', 'middle').attr('class', 'delta-word').attr('fill', isDep ? C.dep : C.ink).text(word);
+			if (hl) {
+				document.fonts.ready.then(() => {
+					const b = t.node().getBBox();
+					if (b.width) hl.attr('x', b.x - 10).attr('y', b.y - 2).attr('width', b.width + 20).attr('height', b.height + 4);
+				});
 			}
-			g.append('text')
-				.attr('x', cx)
-				.attr('y', 62)
-				.attr('text-anchor', 'middle')
-				.attr('class', 'delta-word')
-				.attr('fill', isDep ? C.dep : C.ink)
-				.text(word);
-			g.append('text').attr('x', cx).attr('y', 94).attr('text-anchor', 'middle').attr('class', 'chart-tick').text(sub);
 			return g;
 		}
 
-		const pageOneIn = Math.round(oneIn(D.delta.lpPage) / 1000) * 1000;
-		const machOneIn = Math.round(oneIn(D.delta.lpMachine));
-		delta.page = marker(lpPage, D.delta.page, `the page: about 1 in ${d3.format(',')(pageOneIn)}`, false, 'delta-page');
-		delta.mach = marker(lpMach, D.delta.machine, `GPT-5.5: about 1 in ${machOneIn}`, true, 'delta-mach');
+		delta.page = marker(lpPage, D.delta.page, false, 'delta-page');
+		delta.mach = marker(lpMach, D.delta.machine, true, 'delta-mach');
 
+		// the rows and the formula take their numbers from the data too
+		const fmt = d3.format(',');
 		const dv = D.delta.lpMachine - D.delta.lpPage;
 		const ratio = Math.round(Math.exp(dv) / 100) * 100;
+		const put = (id, text) => {
+			const e = document.getElementById(id);
+			if (e) e.textContent = text;
+		};
+		put('delta-p-page', `about 1 in ${fmt(Math.round(oneIn(D.delta.lpPage) / 1000) * 1000)}`);
+		put('delta-p-machine', `about 1 in ${Math.round(oneIn(D.delta.lpMachine))}`);
+		put('delta-value', `+${dv.toFixed(2)}`);
+
 		const gb = svg.append('g').attr('opacity', 0);
-		const xa = x(lpPage) + 10;
-		const xb = x(lpMach) - 10;
-		const yb = 138;
+		const xa = x(lpPage) + 12;
+		const xb = x(lpMach) - 12;
+		const yb = 134;
 		gb.append('path')
 			.attr('d', `M${xa} ${yb - 7} L${xa} ${yb} L${xb} ${yb} L${xb} ${yb - 7}`)
 			.attr('fill', 'none')
@@ -231,38 +249,37 @@
 			.attr('stroke-width', 1.6);
 		gb.append('text')
 			.attr('x', (xa + xb) / 2)
-			.attr('y', yb - 14)
+			.attr('y', yb - 13)
 			.attr('text-anchor', 'middle')
 			.attr('class', 'chart-value delta-gap')
-			.text(`Δ = +${dv.toFixed(2)}: about ${d3.format(',')(ratio)} times as probable`);
+			.text(`Δ = +${dv.toFixed(2)}: about ${fmt(ratio)} times as probable`);
 		delta.gap = gb;
 		delta.built = true;
 	}
 
+	// the rows' probabilities and the formula follow data-beat on .delta (CSS)
 	function deltaApply(beat) {
 		if (!delta.built) return;
 		go(delta.page, 0, 450).attr('opacity', beat >= 1 ? 1 : 0);
-		go(delta.mach, 0, 450).attr('opacity', beat >= 2 ? 1 : 0);
-		go(delta.gap, 0, 450).attr('opacity', beat >= 3 ? 1 : 0);
-		const f = document.getElementById('delta-formula');
-		if (f) f.style.opacity = beat >= 3 ? 1 : 0;
+		go(delta.mach, 0, 450).attr('opacity', beat >= 1 ? 1 : 0);
+		go(delta.gap, 0, 450).attr('opacity', beat >= 2 ? 1 : 0);
 	}
 
-	/* ---------------- where the substitutions lean ---------------- */
+	/* ---------------- where the substitutions lean ----------------
+	   Mirrored bars, names in the middle, both sides from 0 to 100. Words misread grow to
+	   the left and are drawn with the slide; the share of invisible substitutions that lean
+	   toward the expected word grows to the right, one group per beat. */
 
 	const lean = { built: false };
 
 	function buildLean() {
 		const host = document.getElementById('lean-chart');
-		if (!host) return;
-		const W = 900;
-		const H = 420;
-		const svg = d3.select(host).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('width', W).attr('height', H);
+		if (!host || lean.built) return;
 		const rows = D.table1;
-
-		const rowH = 31;
-		const gap = 14;
-		const top = 52;
+		const W = 960;
+		const rowH = 38;
+		const gap = 22;
+		const top = 70;
 		let yy = top;
 		const ys = rows.map((r, i) => {
 			if (i > 0 && r.fam !== rows[i - 1].fam) yy += gap;
@@ -270,62 +287,52 @@
 			yy += rowH;
 			return v;
 		});
-		const bottom = yy + 6;
+		const bottom = yy;
+		const H = bottom + 34;
+		const svg = d3.select(host).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('width', W).attr('height', H);
 
-		const xb0 = 196;
-		const xb = d3.scaleLinear().domain([0, 100]).range([xb0, xb0 + 200]);
-		const xd = d3.scaleLinear().domain([0, 60]).range([492, 860]);
+		// the right-hand 100 ends at x 865, clear of Reveal's arrows on a 4:3 screen
+		const L0 = 365; // zero of the left side
+		const R0 = 565; // zero of the right side
+		const xw = d3.scaleLinear().domain([0, 100]).range([L0, L0 - 300]);
+		const xl = d3.scaleLinear().domain([0, 100]).range([R0, R0 + 300]);
+		const shareFill = '#6a6f75'; // darker than the error-rate bars, lighter than ink
 
-		// column heads
-		svg.append('text').attr('x', xb0).attr('y', 22).attr('class', 'chart-head').text('Words misread (WER, %)');
-		svg.append('text').attr('x', xd(0)).attr('y', 22).attr('class', 'chart-head').text('Leaning toward the expected word (%)');
-
-		// gridlines for the lean column
-		[0, 20, 40, 60].forEach((t) => {
-			svg.append('line').attr('x1', xd(t)).attr('x2', xd(t)).attr('y1', top - 8).attr('y2', bottom).attr('stroke', C.hair);
-			svg.append('text').attr('x', xd(t)).attr('y', bottom + 22).attr('text-anchor', 'middle').attr('class', 'chart-tick').text(t);
+		const text = (x, y, cls, s, anchor) =>
+			svg.append('text').attr('x', x).attr('y', y).attr('class', cls).attr('text-anchor', anchor || 'start').text(s);
+		text(L0, 50, 'lean__head', 'Words misread (WER, %)', 'end');
+		text(R0, 26, 'lean__head', 'Invisible substitutions that lean');
+		text(R0, 50, 'lean__head', 'toward the expected word (%)');
+		[xw, xl].forEach((x) => {
+			svg.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', top - 4).attr('y2', bottom + 2).attr('stroke', C.hair);
+			[0, 50, 100].forEach((t) => text(x(t), bottom + 28, 'chart-tick', t, 'middle'));
 		});
-		svg.append('line').attr('x1', xb(0)).attr('x2', xb(0)).attr('y1', top - 8).attr('y2', bottom).attr('stroke', C.hair);
 
-		lean.bars = [];
-		lean.dots = [];
-		rows.forEach((r, i) => {
+		const k = { conv: 0, laia: 0, vlm: 0 };
+		lean.rows = rows.map((r, i) => {
 			const y = ys[i];
-			svg.append('text').attr('x', xb0 - 14).attr('y', y + 6).attr('text-anchor', 'end').attr('class', 'chart-tick chart-tick--sys').text(r.sys);
-
-			const bar = svg.append('rect').attr('x', xb(0)).attr('y', y - 9).attr('height', 18).attr('width', 0).attr('rx', 2).attr('fill', C.bar);
-			const bl = svg
-				.append('text')
-				.attr('x', xb(r.wer) + 8)
-				.attr('y', y + 6)
-				.attr('class', 'chart-value chart-value--dim')
-				.attr('opacity', 0)
-				.text(r.wer.toFixed(1));
-			lean.bars.push({ bar, bl, r });
-
+			text((L0 + R0) / 2, y + 7, 'lean__sys', r.sys, 'middle');
+			svg.append('rect').attr('x', xw(r.wer)).attr('y', y - 8).attr('height', 16).attr('width', L0 - xw(r.wer)).attr('fill', C.bar);
+			text(xw(r.wer) - 8, y + 6, 'chart-value chart-value--dim', r.wer.toFixed(1), 'end');
+			const bar = svg.append('rect').attr('x', R0).attr('y', y - 8).attr('height', 16).attr('width', 0).attr('fill', shareFill);
 			const g = svg.append('g').attr('opacity', 0);
-			g.append('line').attr('x1', xd(r.meLo)).attr('x2', xd(r.meHi)).attr('y1', y).attr('y2', y).attr('stroke', C.ink).attr('stroke-width', 1.8);
-			g.append('line').attr('x1', xd(r.meLo)).attr('x2', xd(r.meLo)).attr('y1', y - 5).attr('y2', y + 5).attr('stroke', C.ink).attr('stroke-width', 1.4);
-			g.append('line').attr('x1', xd(r.meHi)).attr('x2', xd(r.meHi)).attr('y1', y - 5).attr('y2', y + 5).attr('stroke', C.ink).attr('stroke-width', 1.4);
-			g.append('circle').attr('cx', xd(r.me)).attr('cy', y).attr('r', 6.5).attr('fill', C.ink);
-			g.append('text')
-				.attr('x', xd(r.meHi) + 10)
-				.attr('y', y + 6)
-				.attr('class', 'chart-value')
-				.text(Math.round(r.me));
-			lean.dots.push({ g, fam: r.fam });
+			// the 95% interval: white where it crosses the bar, ink beyond it
+			g.append('line').attr('x1', xl(r.meLo)).attr('x2', xl(r.me)).attr('y1', y).attr('y2', y).attr('stroke', '#fff').attr('stroke-width', 1.6);
+			g.append('line').attr('x1', xl(r.me)).attr('x2', xl(r.meHi)).attr('y1', y).attr('y2', y).attr('stroke', C.ink).attr('stroke-width', 1.6);
+			g.append('text').attr('x', xl(r.meHi) + 10).attr('y', y + 6).attr('class', 'chart-value').text(Math.round(r.me));
+			return { fam: r.fam, k: k[r.fam]++, w: xl(r.me) - R0, bar, g };
 		});
 		lean.built = true;
 	}
 
 	function leanApply(beat) {
 		if (!lean.built) return;
-		lean.bars.forEach((b, i) => {
-			go(b.bar, i * 40, 650).attr('width', b.r.wer / 100 * 200);
-			go(b.bl, 300 + i * 40, 300).attr('opacity', 1);
-		});
 		const on = { conv: beat >= 1, laia: beat >= 2, vlm: beat >= 3 };
-		lean.dots.forEach((d, i) => go(d.g, (i % 6) * 70, 400).attr('opacity', on[d.fam] ? 1 : 0));
+		lean.rows.forEach((d) => {
+			const shown = on[d.fam];
+			go(d.bar, d.k * 70, 650).attr('width', shown ? d.w : 0);
+			go(d.g, shown ? 450 + d.k * 70 : 0, 300).attr('opacity', shown ? 1 : 0);
+		});
 	}
 
 	/* ---------------- lines that look clean ---------------- */
@@ -348,32 +355,44 @@
 		return out;
 	}
 
+	// one row per system: a hundred squares, two deep and filled column by column, so the
+	// carmine squares (looks clean, holds an invisible substitution) start at the left edge
+	// in every row and line up like bars; then the outlined (looks clean), then the grey
+	// (a visible fault). DOM only, nothing measured, so it is built at once, print included.
 	function buildClean() {
-		const host = document.getElementById('clean');
-		if (!host) return;
-		const conv = D.table1.filter((r) => r.fam !== 'vlm');
-		const vlm = D.table1.filter((r) => r.fam === 'vlm');
-		function add(r, row, col) {
-			const fig = el('figure', 'clean__sys');
-			fig.style.gridRow = row;
-			fig.style.gridColumn = col;
+		const host = document.getElementById('clean-rows');
+		if (!host || host.childElementCount) return;
+		const rows = D.table1;
+		rows.forEach((r, i) => {
+			const vlm = r.fam === 'vlm';
+			const first = vlm && i > 0 && rows[i - 1].fam !== 'vlm';
+			const row = el('div', 'clean__row' + (vlm ? ' is-vlm' : '') + (first ? ' clean__row--gap' : ''));
+			// the model behind Kraken is named on the slides before; the short name keeps the column narrow
+			row.appendChild(el('span', 'clean__name', r.sys.replace(/ \(McCATMuS\)$/, '')));
 			const grid = el('div', 'clean__grid');
-			const [wrong, ok, fault] = hundred([r.cbwN, r.clean - r.cbwN, r.lines - r.clean]);
+			const [wrong, ok] = hundred([r.cbwN, r.clean - r.cbwN, r.lines - r.clean]);
 			for (let k = 0; k < 100; k++) {
-				const i = document.createElement('i');
-				if (k < wrong) i.className = 'is-wrong';
-				else if (k >= wrong + ok) i.className = 'is-fault';
-				grid.appendChild(i);
+				const sq = document.createElement('i');
+				if (k < wrong) sq.className = 'is-wrong';
+				else if (k >= wrong + ok) sq.className = 'is-fault';
+				sq.style.setProperty('--c', k >> 1);
+				grid.appendChild(sq);
 			}
-			fig.appendChild(grid);
-			// the model behind Kraken is named on the slides before; here the short name keeps every caption on one line
-			const name = r.sys.replace(/ \(McCATMuS\)$/, '');
-			const cap = el('figcaption', '', name + '<span class="clean__pct">' + r.cbw.toFixed(1) + '%</span>');
-			fig.appendChild(cap);
-			host.appendChild(fig);
-		}
-		conv.forEach((r, i) => add(r, 1, i + 1));
-		vlm.forEach((r, i) => add(r, 2, i + 1));
+			row.appendChild(grid);
+			row.appendChild(el('span', 'clean__val', r.cbw.toFixed(1) + '%'));
+			host.appendChild(row);
+		});
+		// the axis counts lines in a hundred; a tick sits in the gap after every tenth column
+		const axis = el('div', 'clean__axis');
+		const ticks = el('div', 'clean__ticks');
+		[0, 20, 40, 60, 80, 100].forEach((t) => {
+			const s = el('span', '', String(t));
+			s.style.left = (t === 0 ? 0 : (t / 2) * 13 - (t === 100 ? 2 : 1)) + 'px';
+			ticks.appendChild(s);
+		});
+		axis.appendChild(ticks);
+		axis.appendChild(el('div', 'clean__axtitle', 'Of every 100 lines a system returned'));
+		host.appendChild(axis);
 	}
 
 	function cleanApply(beat) {
