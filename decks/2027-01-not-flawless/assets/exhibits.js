@@ -13,8 +13,10 @@
  *   #request-slide  vinegar becomes vineyard in the photograph on beat 1 (CSS,
  *                   keyed to data-beat on the .request block)
  *   #kinds-slide    the six kinds, one card per beat; beat 6 brings the last forward
- *   #lm-slide       PyLaia without, then with its language model (CSS); the line on beat 2
- *   #ten-slide      commandments 2, 4 and 9 brought forward, one per beat (CSS)
+ *   #lm-slide       PyLaia without, then with its language model (CSS): words misread on
+ *                   beat 1, invisible substitutions on beat 2, the line on beat 3
+ *   #ten-slide      commandments 2, 4 and 9 one at a time, each with its stage label,
+ *                   then all ten in ink on beat 4 (CSS)
  *   #fifteen-slide  the fifteen requests: rows arrive in time order on entry,
  *                   the tallies on beat 1
  *   #cascade-slide  the four checks as a track: each beat draws one pair's route and
@@ -24,9 +26,11 @@
  *   #delta-slide    vinegar and vineyard: the probabilities and both marks on beat 1,
  *                   the gap and the filled-in formula on beat 2
  *   #lean-slide     mirrored bars: words misread to the left, drawn with the slide; the
- *                   share leaning toward the expected word to the right, one group per beat 1-3
+ *                   right side (its head, zero and half lines) on beat 1, and the share
+ *                   leaning toward the expected word in ink, one group per beat 1-3
  *   #clean-slide    a row of a hundred squares per system: the four systems before the
- *                   VLMs on entry, the six VLMs on beat 1, the carmine squares on beat 2 (CSS)
+ *                   VLMs on entry (the VLM rows wait faint and unsplit), the six VLMs on
+ *                   beat 1, the carmine squares and the shares on beat 2 (CSS)
  *
  * Print (?print-pdf) and ?nomotion show every exhibit in its final state, drawn
  * synchronously: hidden or printing pages may never run animation frames.
@@ -43,8 +47,8 @@
 		'reading-slide': 3,
 		'request-slide': 1,
 		'kinds-slide': 6,
-		'lm-slide': 2,
-		'ten-slide': 3,
+		'lm-slide': 3,
+		'ten-slide': 4,
 		'fifteen-slide': 1,
 		'cascade-slide': 5,
 		'direction-slide': 3,
@@ -267,8 +271,10 @@
 
 	/* ---------------- where the substitutions lean ----------------
 	   Mirrored bars, names in the middle, both sides from 0 to 100. Words misread grow to
-	   the left and are drawn with the slide; the share of invisible substitutions that lean
-	   toward the expected word grows to the right, one group per beat. */
+	   the left in the recessive bar grey and are drawn with the slide. The right side (its
+	   head, the zero line and a line at half) arrives on beat 1, and the share of invisible
+	   substitutions that lean toward the expected word grows to the right in ink, one group
+	   per beat. No tick scales and no intervals: the 95% intervals are in the notes. */
 
 	const lean = { built: false };
 
@@ -278,8 +284,9 @@
 		const rows = D.table1;
 		const W = 960;
 		const rowH = 38;
-		const gap = 22;
-		const top = 70;
+		const gap = 20;
+		const top = 84;
+		const bh = 20;
 		let yy = top;
 		const ys = rows.map((r, i) => {
 			if (i > 0 && r.fam !== rows[i - 1].fam) yy += gap;
@@ -291,47 +298,53 @@
 		const H = bottom + 34;
 		const svg = d3.select(host).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('width', W).attr('height', H);
 
-		// the right-hand 100 ends at x 865, clear of Reveal's arrows on a 4:3 screen
-		const L0 = 365; // zero of the left side
-		const R0 = 565; // zero of the right side
+		// the right-hand 100 would end at x 870, clear of Reveal's arrows on a 4:3 screen
+		const L0 = 390; // zero of the left side
+		const R0 = 570; // zero of the right side
 		const xw = d3.scaleLinear().domain([0, 100]).range([L0, L0 - 300]);
 		const xl = d3.scaleLinear().domain([0, 100]).range([R0, R0 + 300]);
-		const shareFill = '#6a6f75'; // darker than the error-rate bars, lighter than ink
 
-		const text = (x, y, cls, s, anchor) =>
-			svg.append('text').attr('x', x).attr('y', y).attr('class', cls).attr('text-anchor', anchor || 'start').text(s);
-		text(L0, 50, 'lean__head', 'Words misread (WER, %)', 'end');
-		text(R0, 26, 'lean__head', 'Invisible substitutions that lean');
-		text(R0, 50, 'lean__head', 'toward the expected word (%)');
-		[xw, xl].forEach((x) => {
-			svg.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', top - 4).attr('y2', bottom + 2).attr('stroke', C.hair);
-			[0, 50, 100].forEach((t) => text(x(t), bottom + 28, 'chart-tick', t, 'middle'));
-		});
+		const text = (g, x, y, cls, s, anchor) =>
+			g.append('text').attr('x', x).attr('y', y).attr('class', cls).attr('text-anchor', anchor || 'start').text(s);
+		const vline = (g, x) => g.append('line').attr('x1', x).attr('x2', x).attr('y1', top - 6).attr('y2', bottom + 4).attr('stroke', C.hair);
+
+		// both heads on two lines at the same height, in regular weight
+		text(svg, L0, 32, 'lean__head', 'Words misread', 'end');
+		text(svg, L0, 58, 'lean__head', '(WER, %)', 'end');
+		vline(svg, L0);
+		text(svg, L0, bottom + 28, 'chart-tick', '0', 'middle');
+
+		const right = svg.append('g').attr('opacity', 0);
+		text(right, R0, 32, 'lean__head', 'Invisible substitutions that lean');
+		text(right, R0, 58, 'lean__head', 'toward the expected word (%)');
+		vline(right, R0);
+		vline(right, xl(50));
+		text(right, R0, bottom + 28, 'chart-tick', '0', 'middle');
+		text(right, xl(50), bottom + 28, 'chart-tick', 'half', 'middle');
+		lean.right = right;
 
 		const k = { conv: 0, laia: 0, vlm: 0 };
 		lean.rows = rows.map((r, i) => {
 			const y = ys[i];
-			text((L0 + R0) / 2, y + 7, 'lean__sys', r.sys, 'middle');
-			svg.append('rect').attr('x', xw(r.wer)).attr('y', y - 8).attr('height', 16).attr('width', L0 - xw(r.wer)).attr('fill', C.bar);
-			text(xw(r.wer) - 8, y + 6, 'chart-value chart-value--dim', r.wer.toFixed(1), 'end');
-			const bar = svg.append('rect').attr('x', R0).attr('y', y - 8).attr('height', 16).attr('width', 0).attr('fill', shareFill);
-			const g = svg.append('g').attr('opacity', 0);
-			// the 95% interval: white where it crosses the bar, ink beyond it
-			g.append('line').attr('x1', xl(r.meLo)).attr('x2', xl(r.me)).attr('y1', y).attr('y2', y).attr('stroke', '#fff').attr('stroke-width', 1.6);
-			g.append('line').attr('x1', xl(r.me)).attr('x2', xl(r.meHi)).attr('y1', y).attr('y2', y).attr('stroke', C.ink).attr('stroke-width', 1.6);
-			g.append('text').attr('x', xl(r.meHi) + 10).attr('y', y + 6).attr('class', 'chart-value').text(Math.round(r.me));
-			return { fam: r.fam, k: k[r.fam]++, w: xl(r.me) - R0, bar, g };
+			// the model behind Kraken is named on the slides before; the short name matches slides 18 and 22
+			text(svg, (L0 + R0) / 2, y + 7, 'lean__sys', r.sys.replace(/ \(McCATMuS\)$/, ''), 'middle');
+			svg.append('rect').attr('x', xw(r.wer)).attr('y', y - bh / 2).attr('height', bh).attr('width', L0 - xw(r.wer)).attr('fill', C.bar);
+			text(svg, xw(r.wer) - 8, y + 6, 'chart-value chart-value--dim', r.wer.toFixed(1), 'end');
+			const bar = svg.append('rect').attr('x', R0).attr('y', y - bh / 2).attr('height', bh).attr('width', 0).attr('fill', C.ink);
+			const val = text(svg, xl(r.me) + 9, y + 7, 'lean__val', Math.round(r.me)).attr('opacity', 0);
+			return { fam: r.fam, k: k[r.fam]++, w: xl(r.me) - R0, bar, val };
 		});
 		lean.built = true;
 	}
 
 	function leanApply(beat) {
 		if (!lean.built) return;
+		go(lean.right, 0, 400).attr('opacity', beat >= 1 ? 1 : 0);
 		const on = { conv: beat >= 1, laia: beat >= 2, vlm: beat >= 3 };
 		lean.rows.forEach((d) => {
 			const shown = on[d.fam];
 			go(d.bar, d.k * 70, 650).attr('width', shown ? d.w : 0);
-			go(d.g, shown ? 450 + d.k * 70 : 0, 300).attr('opacity', shown ? 1 : 0);
+			go(d.val, shown ? 450 + d.k * 70 : 0, 300).attr('opacity', shown ? 1 : 0);
 		});
 	}
 
@@ -358,7 +371,8 @@
 	// one row per system: a hundred squares, two deep and filled column by column, so the
 	// carmine squares (looks clean, holds an invisible substitution) start at the left edge
 	// in every row and line up like bars; then the outlined (looks clean), then the grey
-	// (a visible fault). DOM only, nothing measured, so it is built at once, print included.
+	// (a visible fault). The share sits between the name and the squares, next to its
+	// carmine run. DOM only, nothing measured, so it is built at once, print included.
 	function buildClean() {
 		const host = document.getElementById('clean-rows');
 		if (!host || host.childElementCount) return;
@@ -369,6 +383,7 @@
 			const row = el('div', 'clean__row' + (vlm ? ' is-vlm' : '') + (first ? ' clean__row--gap' : ''));
 			// the model behind Kraken is named on the slides before; the short name keeps the column narrow
 			row.appendChild(el('span', 'clean__name', r.sys.replace(/ \(McCATMuS\)$/, '')));
+			row.appendChild(el('span', 'clean__val', r.cbw.toFixed(1) + '%'));
 			const grid = el('div', 'clean__grid');
 			const [wrong, ok] = hundred([r.cbwN, r.clean - r.cbwN, r.lines - r.clean]);
 			for (let k = 0; k < 100; k++) {
@@ -379,15 +394,15 @@
 				grid.appendChild(sq);
 			}
 			row.appendChild(grid);
-			row.appendChild(el('span', 'clean__val', r.cbw.toFixed(1) + '%'));
 			host.appendChild(row);
 		});
 		// the axis counts lines in a hundred; a tick sits in the gap after every tenth column
+		// (12 px squares and a 2 px gap: 14 px a column)
 		const axis = el('div', 'clean__axis');
 		const ticks = el('div', 'clean__ticks');
 		[0, 20, 40, 60, 80, 100].forEach((t) => {
 			const s = el('span', '', String(t));
-			s.style.left = (t === 0 ? 0 : (t / 2) * 13 - (t === 100 ? 2 : 1)) + 'px';
+			s.style.left = (t === 0 ? 0 : (t / 2) * 14 - (t === 100 ? 2 : 1)) + 'px';
 			ticks.appendChild(s);
 		});
 		axis.appendChild(ticks);
