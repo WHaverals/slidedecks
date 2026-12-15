@@ -2709,6 +2709,40 @@ html:not(.nf-still) .reveal .ten:is([data-beat='1'], [data-beat='3']) .ten__word
 .reveal .closing-links a {
 	color: var(--nf-ink);
 }
+/* the two addresses, then, one indent in, the data and code, the code on GitHub and
+   the Python package. Each icon hangs left of its line, so the addresses start at the
+   heading's edge and the three lines under them start one icon further in. Hairline
+   icons in the deck's grey, all in one 20 px box (envelope, document and GitHub after
+   Feather, MIT); the PyPI cubes are PyPI's own mark in one colour (SVG Repo) */
+.reveal .closing-links > span {
+	position: relative;
+}
+.reveal .closing-links__gap {
+	margin-top: 10px;
+}
+.reveal .closing-links__sub {
+	margin-left: 29px;
+}
+.reveal svg.closing-links__icon {
+	position: absolute;
+	right: calc(100% + 9px);
+	top: 50%;
+	transform: translateY(-50%);
+	width: 20px;
+	height: 20px;
+	overflow: visible;
+	fill: none;
+	stroke: var(--nf-grey);
+	stroke-width: 1.5;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+.reveal svg.closing-links__icon--pypi {
+	width: 22px;
+	height: 22px;
+	fill: var(--nf-grey);
+	stroke: none;
+}
 
 /* ---------- title slide: the title completes itself ----------
    The slide opens on "Not flawless" and a text cursor; the rest of the title,
@@ -2786,10 +2820,56 @@ html.nf-still .reveal .title-slide .tt-caret {
 	}
 }
 
-/* ---------- closing: the heading in roman, not the theme's italic ---------- */
+/* ---------- closing: the heading in roman, not the theme's italic ----------
+   and it completes itself as the title does: "Thank" and the cursor, then " you!"
+   fades in in pale grey once, 1.2 s after the slide arrives, and stays (no loop) */
 
 body .reveal .slides section.closing-slide .closing-slide__heading {
 	font-style: normal;
+	white-space: nowrap;
+}
+.reveal .closing-slide .tt-caret {
+	display: inline-block;
+	width: 0.045em;
+	height: 0.74em;
+	margin-left: 0.07em;
+	vertical-align: -0.04em;
+	background: var(--nf-ink);
+	opacity: 0.8;
+}
+.reveal .closing-slide .tt-ghost {
+	color: rgba(28, 25, 23, 0.3);
+	opacity: 0;
+}
+.reveal .slides section.closing-slide.present .tt-caret {
+	animation: tt-blink 1.4s ease-in-out infinite;
+}
+.reveal .slides section.closing-slide.present .tt-ghost {
+	animation: tt-ghost-once 1.8s ease-in-out 1.2s forwards;
+}
+@keyframes tt-ghost-once {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+html.nf-still .reveal .closing-slide .tt-ghost {
+	opacity: 1;
+	animation: none !important;
+}
+html.nf-still .reveal .closing-slide .tt-caret {
+	animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+	.reveal .closing-slide .tt-ghost {
+		opacity: 1;
+		animation: none !important;
+	}
+	.reveal .closing-slide .tt-caret {
+		animation: none !important;
+	}
 }
 
 /* ---------- motion off: print and ?nomotion ---------- */
