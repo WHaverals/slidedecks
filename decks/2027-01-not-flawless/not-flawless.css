@@ -2585,10 +2585,11 @@ html:not(.nf-still) .reveal .ten:is([data-beat='1'], [data-beat='3']) .ten__word
 
 /* ---------- title slide: the title completes itself ----------
    The slide opens on "Not flawless" and a text cursor; the rest of the title,
-   ", but good enough", fades in once in pale grey, as autocomplete offers the end
-   of a sentence. The ghost words are real text in the h1, so the homepage and
-   screen readers read the whole title. The cursor blinks softly while the slide
-   is showing. Print and ?nomotion: both shown, still. */
+   ", but good enough", fades in in pale grey, as autocomplete offers the end of a
+   sentence, holds, and fades out again, in a slow loop of 10 s (first in at 3.5 s,
+   as before; 2026-12-14). The ghost words are real text in the h1, so the
+   homepage and screen readers read the whole title. The cursor blinks softly
+   while the slide is showing. Print and ?nomotion: both shown, still. */
 
 body .reveal .slides section.title-slide .title-slide__presentation {
 	max-width: none;
@@ -2611,7 +2612,7 @@ body .reveal .slides section.title-slide .title-slide__presentation {
 	animation: tt-blink 1.4s ease-in-out infinite;
 }
 .reveal .slides section.title-slide.present .tt-ghost {
-	animation: tt-ghost 1.8s ease 3.5s forwards;
+	animation: tt-ghost 10s ease-in-out 1s infinite;
 }
 @keyframes tt-blink {
 	0%,
@@ -2626,9 +2627,19 @@ body .reveal .slides section.title-slide .title-slide__presentation {
 		opacity: 0.8;
 	}
 }
+/* 0–2.5 s hidden, 2.5–4.3 s in, 4.3–8.2 s shown, 8.2–9.4 s out, then hidden */
 @keyframes tt-ghost {
-	to {
+	0%,
+	25% {
+		opacity: 0;
+	}
+	43%,
+	82% {
 		opacity: 1;
+	}
+	94%,
+	100% {
+		opacity: 0;
 	}
 }
 html.nf-still .reveal .title-slide .tt-ghost {
