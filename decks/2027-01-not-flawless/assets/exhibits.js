@@ -6,8 +6,8 @@
  * its beat; each exhibit draws the state for that beat. Data: assets/data.js.
  *
  *   #reading-slide  beat 1: two passes over the line, then a letter or nothing per
- *                   slice, merged into the recognizer's letters; beat 2: the squares,
- *                   each a vector, carried into the model's row after the instruction;
+ *                   slice, merged into the recognizer's letters; beat 2: the squares
+ *                   (13 x 2), a vector each, carried into the model's row after the instruction;
  *                   beat 3: the model's pieces, one at a time, each with a bracket
  *                   under the whole row so far (CSS timing)
  *   #request-slide  vinegar becomes vineyard in the photograph on beat 1 (CSS,
@@ -422,8 +422,8 @@
 	const reading = { built: false };
 	const READ_LAST = 6; // the seventh piece, yard; the full stop comes with it
 	const SLICES = 64; // the recognizer's slices across the line (a schematic: real ones are narrower)
-	const COLS = 25; // the model's squares: 25 columns and 4 rows (CSS .tw__grid)
-	const CTC_H = 60; // height of the drawing under the recognizer's letters
+	const COLS = 13; // the model's squares: 13 columns and 2 rows (CSS .tw .tw__grid), a vector each
+	const CTC_H = 78; // height of the drawing under the recognizer's letters
 
 	// a fixed grey for cell j of vector k, so every build draws the same vectors
 	function vecShade(k, j) {
@@ -438,7 +438,7 @@
 		const W = box.offsetWidth;
 		if (!W) return; // a hidden slide measures zero; the visit builds it
 		reading.built = true;
-		drawSlices(slide, W);
+		drawSlices(slide, slide.querySelector('.tw__gloss').offsetWidth); // over the photograph, right of the names
 		drawModel(slide, box, W);
 	}
 
@@ -448,7 +448,7 @@
 		const svg = d3.select(slide).select('svg.tw__ctc').attr('width', W).attr('height', CTC_H).attr('viewBox', `0 0 ${W} ${CTC_H}`);
 		svg.selectAll('*').remove();
 		const w = W / SLICES;
-		const yText = 27;
+		const yText = 33;
 		const outs = new Array(SLICES).fill(null);
 		const merges = [];
 		slide.querySelectorAll('.tw__gloss span').forEach((el) => {
@@ -475,8 +475,8 @@
 		});
 		// the passes: forwards, then backwards, each the length of the line
 		const passes = [
-			{ y: 37, x0: 6, x1: W - 6, d: 0.3 },
-			{ y: 45, x0: W - 6, x1: 6, d: 1.5 },
+			{ y: 50, x0: 6, x1: W - 6, d: 0.3 },
+			{ y: 60, x0: W - 6, x1: 6, d: 1.5 },
 		];
 		passes.forEach((q) => {
 			const len = Math.abs(q.x1 - q.x0);
@@ -526,12 +526,20 @@
 			.append('path')
 			.attr('class', 'tw__head-mark')
 			.attr('d', 'M0,1 L7,4 L0,7 Z');
-		const xs = d3.range(COLS).map((k) => ((k + 0.5) / COLS) * W);
-		const yV = 9; // top of the vectors
-		const CELL = 5;
+		// the columns of squares, from where the photograph sits in the drawing (right of the names)
+		const bR = box.getBoundingClientRect();
+		const sc = bR.width / box.offsetWidth || 1;
+		const iR = slide.querySelector('.tw__page img').getBoundingClientRect();
+		const X0 = (iR.left - bR.left) / sc;
+		const PW = iR.width / sc;
+		const xs = d3.range(COLS).map((k) => X0 + ((k + 0.5) / COLS) * PW);
+		const yV = 16; // top of the vectors
+		const CELL = 7;
 		const CELLS = 5;
-		const VW = 8; // a vector's width
+		const VW = 13; // a vector's width
 		const yV1 = yV + CELL * CELLS;
+		// a vector for each square: two under each column, the upper square's on the left
+		const vx = xs.flatMap((x) => [x - VW / 2 - 2, x + VW / 2 + 2]);
 		const imgs = Array.from(row.querySelectorAll('.tok--img'));
 		imgs.forEach((t, n) => t.querySelectorAll('i').forEach((c, j) => (c.style.background = vecShade(n * 4 + 3, j))));
 		const run = { left: rel(imgs[0]).left, right: rel(imgs[imgs.length - 1]).right, top: rel(imgs[0]).top };
@@ -540,20 +548,23 @@
 		const yT = run.top - 1;
 		svg.append('path')
 			.attr('class', 'tw__funnel')
-			.attr('d', `M${xs[0] - VW / 2},${yP} L${xs[COLS - 1] + VW / 2},${yP} L${run.right},${yT} L${run.left},${yT} Z`);
+			.attr('d', `M${vx[0] - VW / 2},${yP} L${vx[vx.length - 1] + VW / 2},${yP} L${run.right},${yT} L${run.left},${yT} Z`);
 		svg.append('g')
 			.attr('class', 'tw__proj')
 			.selectAll('path')
-			.data(xs)
+			.data(vx)
 			.join('path')
 			.attr('d', (x, k) => {
-				const xt = run.left + 3 + (k / (COLS - 1)) * (run.right - run.left - 6);
+				const xt = run.left + 3 + (k / (vx.length - 1)) * (run.right - run.left - 6);
 				const ym = (yP + yT) / 2;
 				return `M${x},${yP} C${x},${ym} ${xt},${ym} ${xt},${yT}`;
 			});
 		const vecs = svg.append('g').attr('class', 'tw__vecs');
-		xs.forEach((x, k) => {
-			vecs.append('line').attr('class', 'tw__drop').attr('x1', x).attr('x2', x).attr('y1', 1).attr('y2', yV);
+		// from each column of squares, a line that forks to its two vectors
+		xs.forEach((x, k) =>
+			vecs.append('path').attr('class', 'tw__drop').attr('fill', 'none').attr('d', `M${x},1 V${yV - 6} M${vx[2 * k]},${yV} V${yV - 6} H${vx[2 * k + 1]} V${yV}`)
+		);
+		vx.forEach((x, k) => {
 			for (let j = 0; j < CELLS; j++) {
 				vecs.append('rect')
 					.attr('x', x - VW / 2)
@@ -715,13 +726,18 @@
 			.append('path')
 			.attr('class', 'tw__head-mark')
 			.attr('d', 'M0,1 L7,4 L0,7 Z');
-		const COLS_B = 25;
+		const COLS_B = 13; // as on slide 6: 13 x 2 squares (CSS .tw__grid)
 		const xs = d3.range(COLS_B).map((k) => ((k + 0.5) / COLS_B) * BW);
+		// a vector for each square: two under each column, the upper square's on the left
+		const vx = xs.flatMap((x) => [x - 6, x + 6]);
 		const vy = 20;
 		// the encoder: every vector made in one pass over all the squares
 		svg.append('rect').attr('class', 'twb__band').attr('x', 0).attr('y', vy - 9).attr('width', BW).attr('height', 43);
-		xs.forEach((x, k) => {
-			svg.append('line').attr('class', 'tw__drop').attr('x1', x).attr('x2', x).attr('y1', -8).attr('y2', vy - 9);
+		// from each column of squares, a line into the encoder that forks to its two vectors
+		xs.forEach((x, k) =>
+			svg.append('path').attr('class', 'tw__drop').attr('fill', 'none').attr('d', `M${x},-8 V${vy - 15} M${vx[2 * k]},${vy - 9} V${vy - 15} H${vx[2 * k + 1]} V${vy - 9}`)
+		);
+		vx.forEach((x, k) => {
 			for (let j = 0; j < 5; j++) {
 				svg.append('rect').attr('x', x - 4).attr('y', vy + j * 5).attr('width', 8).attr('height', 5).attr('fill', vecShade(k, j));
 			}
@@ -737,10 +753,10 @@
 		svg.append('g')
 			.attr('class', 'tw__proj')
 			.selectAll('path')
-			.data(xs)
+			.data(vx)
 			.join('path')
 			.attr('d', (x, k) => {
-				const xt = run.left + 2 + (k / (COLS_B - 1)) * (run.right - run.left - 4);
+				const xt = run.left + 2 + (k / (vx.length - 1)) * (run.right - run.left - 4);
 				const ym = (yP + yT) / 2;
 				return `M${x},${yP} C${x},${ym} ${xt},${ym} ${xt},${yT}`;
 			});

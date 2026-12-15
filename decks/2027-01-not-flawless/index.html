@@ -20,7 +20,7 @@
 		<link rel="stylesheet" href="../../reveal/dist/reveal.css" />
 		<link rel="stylesheet" href="../../theme/wouter.css" />
 		<link rel="stylesheet" href="../../theme/highlight-wouter.css" />
-		<link rel="stylesheet" href="not-flawless.css?v=675ab3b4" />
+		<link rel="stylesheet" href="not-flawless.css?v=964904d1" />
 		<link rel="stylesheet" href="overrides.css?v=4a0ffaea" />
 		<script>
 			// print and ?nomotion render every build in its final state, without transitions
@@ -180,7 +180,7 @@
 						<span class="fragment" data-beat="3" aria-hidden="true"></span>
 						<div class="tw" data-beats>
 							<div class="tw__lane tw__lane--rec">
-								<p class="tw__head"><strong>A conventional recognizer</strong> &ndash; reads the whole line, then names each letter at its place</p>
+								<p class="tw__name">Conventional<br />recognizer</p>
 								<div class="tw__gloss" role="img" aria-label="A conventional recognizer&rsquo;s reading: it passes over the whole line in both directions, names a letter or nothing for each narrow slice, and merges these into letters set over the printed letters: Tbe parable of the vinegar.">
 									<span data-rep style="--x: 9.3">T</span><span class="dep" style="--x: 14.0">b</span><span style="--x: 17.5">e</span><span data-rep style="--x: 22.1">p</span><span style="--x: 26.6">a</span><span style="--x: 30.5">r</span><span style="--x: 34.4">a</span><span style="--x: 38.5">b</span><span style="--x: 41.3">l</span><span style="--x: 44.1">e</span><span style="--x: 49.6">o</span><span style="--x: 53.3">f</span><span style="--x: 57.7">t</span><span data-rep style="--x: 61.0">h</span><span style="--x: 64.6">e</span><span style="--x: 70.5">v</span><span style="--x: 73.8">i</span><span style="--x: 76.9">n</span><span style="--x: 80.1">e</span><span data-rep style="--x: 83.3">g</span><span style="--x: 87.3">a</span><span style="--x: 91.1">r</span><span style="--x: 93.7">.</span>
 								</div>
@@ -213,7 +213,7 @@
 										</span>
 									</p>
 								</div>
-								<p class="tw__head"><strong>A vision-language model</strong> &ndash; writes piece by piece, from the whole image and its own text so far</p>
+								<p class="tw__name">Vision-<br />language<br />model</p>
 							</div>
 						</div>
 						<aside class="notes">
@@ -230,8 +230,9 @@
 								<li>Vision-language models can tell roughly where things are on the page, but nothing requires a written piece to come from one place on the line, and the answer gives no positions to check.</li>
 								<li>The readings are real: the letters above the page are Tesseract&rsquo;s, from the paper&rsquo;s Figure 1 (Tesseract 5.5.2, LSTM, English, on the full detail of the page), set over the printed letters at positions measured from the photograph, which Tesseract&rsquo;s own character boxes match; the line below is gpt-5.5&rsquo;s.</li>
 								<li>The slices and their outputs are drawn for illustration from those positions. Tesseract scales the line to 36 pixels high and names a character, or nothing, for every 3 pixels across, about as many slices as drawn here (Down: both readings step by step). Tesseract&rsquo;s English model runs LSTM layers forwards, backwards and forwards again along the line; Kraken and PyLaia use stacked bidirectional LSTMs. Tesseract ships a word list with that model and consults it during decoding.</li>
-								<li>The squares, vectors and lines are a schematic of what each piece is conditioned on. A model makes one vector per square (drawn here one per column of squares), the row shows only a few of them, and the lines are not measured attention. Open models such as Qwen2.5-VL and Llama 4 work this way; some (Llama 3.2 Vision) take the image in through cross-attention instead, and gpt-5.5&rsquo;s design is not public.</li>
+								<li>The squares, vectors and lines are a schematic of what each piece is conditioned on. A model makes one vector per square, as drawn (two under each column, the upper square&rsquo;s on the left), but it cuts a line like this into far more squares; the row shows only a few of them, and the lines are not measured attention. Open models such as Qwen2.5-VL and Llama 4 work this way; some (Llama 3.2 Vision) take the image in through cross-attention instead, and gpt-5.5&rsquo;s design is not public.</li>
 								<li>The pieces are cut as GPT-4&rsquo;s tokenizer (cl100k) cuts them: The, par-able, of, the, vine-yard, full stop; vinegar would be one piece. We have not checked gpt-5.5&rsquo;s own tokenizer. The instruction is the one on the request slide, sent before the image, as drawn. The row leaves out the system message that comes first and the markers that separate our turn from the model&rsquo;s; the model reads those as well.</li>
+								<li>If asked about reasoning: gpt-5.5 reasons before it answers, so hidden reasoning pieces come between the image and The; the row leaves them out as well. In the fifteen-request run all eleven vineyards came from the four models that reason first, none from the five that answer directly.</li>
 								<li>Benchmarks now report that VLMs match or beat dedicated systems on historical documents (Humphries et al. 2025; Crosilla et al. 2025), and some describe handwritten text recognition as solved at &ldquo;expert human levels&rdquo; (Humphries, in a Substack post).</li>
 								<li>TrOCR (Li et al.) already sits in between: a pretrained image encoder with a pretrained text decoder.</li>
 							</ul>
@@ -1029,7 +1030,7 @@
 							<span class="texts__w texts__tile" role="cell"><img src="figures/texts-priests.jpg" alt="prie&#383;ts, as printed" /></span>
 							<span class="texts__w texts__tile" role="cell"><img src="figures/texts-ask.jpg" alt="ask, as printed" /></span>
 						</div>
-						<div class="texts__row texts__row--two" role="row">
+						<div class="texts__row texts__row--ref" role="row">
 							<span class="texts__lab" role="rowheader">A diplomatic<br />transcription</span>
 							<span class="texts__w" role="cell">vinegar.</span>
 							<span class="texts__w" role="cell">prie&#383;ts</span>
@@ -1041,7 +1042,7 @@
 							<span class="texts__w" role="cell">prie&#383;ts</span>
 							<span class="texts__w" role="cell"><span class="dep">a&#383;k</span></span>
 						</div>
-						<div class="texts__row texts__row--two texts__row--other texts__row--gap fragment fade-in" data-fragment-index="1" role="row">
+						<div class="texts__row texts__row--other fragment fade-in" data-fragment-index="1" role="row">
 							<span class="texts__lab" role="rowheader">A text for reading<br />and searching</span>
 							<span class="texts__w" role="cell">vinegar.</span>
 							<span class="texts__w" role="cell"><span class="dep dep--word">priests</span></span>
@@ -1268,6 +1269,6 @@
 			});
 		</script>
 		<script src="assets/data.js?v=b5b1d639"></script>
-		<script src="assets/exhibits.js?v=8ae8d098"></script>
+		<script src="assets/exhibits.js?v=a6a56eb4"></script>
 	</body>
 </html>

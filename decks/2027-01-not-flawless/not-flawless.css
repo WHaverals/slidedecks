@@ -434,56 +434,74 @@ body[data-palette='carmine'] {
 }
 
 /* ---------- from the image to the text ----------
-   One photograph in the middle, read two ways, each in its own lane of one
-   card, named at the lane's outer edge in the sans so the names stay apart
-   from the readings in the serif. Beat 1, the recognizer: two passes over the
-   whole line, one each way; then a letter or nothing for each narrow slice;
-   then the slices merge into letters at their places. Beat 2, the model's
-   input: the photograph in squares, each square a vector, and the vectors
-   carried into the row the language model reads, after our instruction.
-   Beat 3: the model writes into that row piece by piece, each piece from the
-   whole row so far (bracket and turn). Lines and vectors are drawn in
-   exhibits.js. */
+   One photograph, read two ways, each reading in its own band: the
+   recognizer above on a warm grey, the model below on a pale green, with a
+   white gutter between the bands at the photograph's midline, so the
+   photograph sits across both. Each band's name stands in a margin column on
+   the left, in the sans at lead size and in a darker tone of its band; the
+   drawings run over the photograph to its right (the "best of both" mockup
+   in DOCS/mockups/reading-v7, chosen 2026-12-15, after a Nano Banana sketch
+   round). Beat 1, the recognizer: two passes over the whole line, one each
+   way; then a letter or nothing for each narrow slice; then the slices merge
+   into letters at their places. Beat 2, the model's input: the photograph in
+   13 x 2 squares, a vector for each square (two under each column), and the
+   vectors carried into the row the language model reads, after our
+   instruction. Beat 3: the model writes into that row piece by piece, each
+   piece from the whole row so far (bracket and turn). Each band, with its
+   half beside the photograph, appears on its own beat. Lines and vectors
+   are drawn in exhibits.js. */
 
 .reveal .tw {
+	--m: 200px; /* the names' column */
+	--mr: 16px; /* the band's margin right of the photograph */
+	--gut: 12px; /* the white gutter between the bands */
 	display: flex;
 	flex-direction: column;
-	width: 880px; /* the deck's widest measure: on a 1920 x 1080 screen the photograph is about 1,300 px wide */
+	width: 920px; /* 20 px past the frame's measure on each side, inside the canvas */
 	margin: 0 auto;
 }
-/* the two lanes and the photograph between them make one card */
 .reveal .tw__lane {
-	background: var(--nf-card);
-	box-shadow: inset 0 0 0 1px var(--nf-card-edge); /* an edge that takes no width, so the lanes keep the photograph's */
+	position: relative;
 	transition: opacity 0.4s ease;
 }
 .reveal .tw__lane--rec {
-	padding-top: 14px;
+	padding: 18px var(--mr) 0 var(--m);
+	background: #ece9e4;
+	color: #5d5347;
 }
 .reveal .tw__lane--vlm {
-	padding-bottom: 14px;
+	padding: 0 0 22px;
+	background: #e4ebe7;
+	color: var(--nf-section);
 }
-/* the name, a dash, and what it does in grey, on one line */
-.reveal .slides section p.tw__head {
+/* the band's name, in its own tone (set on the band), in the margin column */
+.reveal .slides section p.tw__name {
+	position: absolute;
+	left: 0;
 	max-width: none;
 	margin: 0;
-	padding: 0 18px;
+	padding: 0 0 0 20px;
 	font-family: var(--nf-sans);
-	font-size: var(--t-label);
-	line-height: 1.3;
-	color: var(--nf-grey);
+	font-size: var(--t-lead);
+	font-weight: 400;
+	line-height: 1.12;
+	color: inherit;
 	white-space: nowrap;
 }
-.reveal .slides section p.tw__head strong {
-	font-size: var(--t-body);
-	font-weight: 600;
-	color: var(--nf-ink);
+/* centred on the whole warm area: the band and the upper half of the photograph */
+.reveal .tw__lane--rec p.tw__name {
+	top: calc(50% + 24px);
+	transform: translateY(-50%);
+}
+/* in the green above the row, beside the vectors */
+.reveal .tw__lane--vlm p.tw__name {
+	top: -14px;
 }
 
 /* the recognizer's letters, each over the slices it was read from */
 .reveal .tw__gloss {
 	position: relative;
-	height: 44px;
+	height: 46px;
 }
 .reveal .tw__gloss span {
 	position: absolute;
@@ -533,6 +551,29 @@ body[data-palette='carmine'] {
 
 .reveal .tw__page {
 	position: relative;
+	z-index: 0;
+	padding: 0 var(--mr) 0 var(--m);
+}
+/* each band's half beside the photograph, behind it, with the gutter between
+   them; each a pixel into its band, so no seam shows at any scale */
+.reveal .tw__page::before,
+.reveal .tw__page::after {
+	content: '';
+	position: absolute;
+	left: 0;
+	right: 0;
+	z-index: -1;
+	transition: opacity 0.4s ease;
+}
+.reveal .tw__page::before {
+	top: -1px;
+	bottom: calc(50% + var(--gut) / 2);
+	background: #ece9e4;
+}
+.reveal .tw__page::after {
+	top: calc(50% + var(--gut) / 2);
+	bottom: -1px;
+	background: #e4ebe7;
 }
 .reveal .slides section .tw__page img {
 	display: block;
@@ -545,23 +586,38 @@ body[data-palette='carmine'] {
 	box-shadow: none;
 	border-radius: 0;
 }
-/* the squares a vision-language model takes in: 25 columns and 4 rows,
-   matched by the vectors in exhibits.js */
+/* the squares a vision-language model takes in, on slide 6 and its backup:
+   13 columns and 2 rows, square at any width (the heading is 6.4 times as
+   wide as it is high), a vector for each square in exhibits.js. The cuts are
+   white gutters, wide enough to read as cuts from the back of a room, and
+   only between squares: the box sits half a gutter inside the photograph,
+   each tile a thirteenth (a half) of the photograph, its line at the tile's
+   start, shifted back by a gutter so every line straddles a boundary and
+   the lines on the outer edges fall outside the box. */
 .reveal .tw__grid {
+	--g: 4px;
 	position: absolute;
-	inset: 0;
-	background-image: linear-gradient(to right, rgba(255, 255, 255, 0.75) 1px, transparent 1px),
-		linear-gradient(to bottom, rgba(255, 255, 255, 0.75) 1px, transparent 1px);
-	background-size: 4% 25%;
+	inset: calc(var(--g) / 2);
+	/* white at 80%: the cut reads as a gap, and the letters still show faintly
+	   through it (solid white made the heading hard to read across the midline) */
+	background-image: linear-gradient(to right, rgba(255, 255, 255, 0.8) var(--g), transparent var(--g)),
+		linear-gradient(to bottom, rgba(255, 255, 255, 0.8) var(--g), transparent var(--g));
+	background-size: calc((100% + var(--g)) / 13) 100%, 100% calc((100% + var(--g)) / 2);
+	background-position: calc(-1 * var(--g)) 0, 0 calc(-1 * var(--g));
 	opacity: 0;
 	transition: opacity 0.5s ease;
 	pointer-events: none;
+}
+/* slide 6: over the photograph only, right of the names */
+.reveal .tw .tw__grid {
+	left: calc(var(--m) + var(--g) / 2);
+	right: calc(var(--mr) + var(--g) / 2);
 }
 
 /* the model's lane: vectors under the squares, carried into one row of pieces */
 .reveal .tw__write {
 	position: relative;
-	height: 142px;
+	height: 176px;
 }
 .reveal .tw__links {
 	position: absolute;
@@ -596,19 +652,21 @@ body[data-palette='carmine'] {
 .reveal .tw__head-mark {
 	fill: var(--nf-grey);
 }
+/* the row runs from the names' left edge to the photograph's right edge, its
+   three parts (instruction, image, writing) spread across it */
 .reveal .slides section p.tw__row {
 	position: absolute;
-	top: 80px;
-	left: 0;
-	right: 0;
+	top: 112px;
+	left: 20px;
+	right: var(--mr);
 	max-width: none;
 	margin: 0;
 	display: flex;
-	justify-content: center;
+	justify-content: space-between;
 	align-items: center;
-	gap: 16px;
+	gap: 18px;
 	font-family: var(--nf-serif);
-	font-size: var(--t-exhibit);
+	font-size: var(--t-verse);
 	line-height: 1.15;
 	color: var(--nf-ink);
 }
@@ -629,6 +687,11 @@ body[data-palette='carmine'] {
 	background: #ffffff;
 	border: 1px solid rgba(20, 22, 26, 0.2);
 	white-space: nowrap;
+}
+/* slide 6 sets its pieces a size larger than the backup's */
+.reveal .tw .tok {
+	height: 35px;
+	padding: 5px 6px 0;
 }
 .reveal .tok + .tok {
 	margin-left: -1px;
@@ -657,13 +720,23 @@ body[data-palette='carmine'] {
 	height: 4px;
 	background: var(--nf-bar);
 }
+.reveal .tw .tok--img {
+	width: 20px;
+	padding: 0 5px;
+}
+.reveal .tw .tok--img i {
+	height: 5px;
+}
 .reveal .tw__more {
 	color: var(--nf-faint);
 }
 
 /* the build: the page alone; the recognizer's lane; the model's input; its writing */
 .reveal .tw[data-beat='0'] .tw__lane,
-.reveal .tw[data-beat='1'] .tw__lane--vlm {
+.reveal .tw[data-beat='1'] .tw__lane--vlm,
+.reveal .tw[data-beat='0'] .tw__page::before,
+.reveal .tw[data-beat='0'] .tw__page::after,
+.reveal .tw[data-beat='1'] .tw__page::after {
 	opacity: 0;
 }
 .reveal .tw[data-beat='2'] .tw__grid,
@@ -2292,17 +2365,22 @@ html.nf-still .reveal .clean * {
      tile height    = 156 / 61 * 0.456 * S = 1.1662 S  (printed x = typed x)
      below the line = 42 / 156 * height    = 0.3140 S  (printed baseline on the row's)
      paper at left  = 18 / 156 * height    = 0.1346 S  (printed ink on the column's edge)
-   Labels at body size, flush right beside the words; the two long ones run
-   to two lines and sit on the words' baseline with their last line. */
+   Laid out like the herring table (2026-12-14): flush left with the title and
+   the frame's full width, row labels at lead size in ink on the left (the two
+   long ones on two lines, on the words' baseline), the words at title size
+   (--tw) in three columns sized to the widest word in each plus an equal
+   gutter of 88 px, so that ask ends on the frame's right edge, and a hairline under the diplomatic
+   transcription, the reference row, as under the herring slide's Reference.
+   The edition is the last row, so its apparatus entry hangs at the foot. */
 
 .reveal .slides section .texts {
 	display: grid;
-	grid-template-columns: 236px 190px 150px 84px;
-	column-gap: 50px;
-	justify-content: center;
+	--tw: var(--t-title);
+	grid-template-columns: 272px 295px 238px 75px;
+	width: 880px;
 	align-items: baseline;
 	font-family: var(--nf-serif);
-	font-size: var(--t-display-m);
+	font-size: var(--tw);
 	line-height: 1.15;
 	color: var(--nf-ink);
 }
@@ -2311,45 +2389,63 @@ html.nf-still .reveal .clean * {
 	grid-column: 1 / -1;
 	grid-template-columns: subgrid;
 	align-items: baseline;
-	padding: 11px 0;
+	padding: 16px 0;
 }
-.reveal .slides section .texts__row--two > * {
-	align-self: last baseline;
+.reveal .slides section .texts__row--page {
+	padding-top: 0;
+	padding-bottom: 12px;
 }
-.reveal .slides section .texts__row--gap {
-	margin-top: 22px;
+.reveal .slides section .texts__row--ref {
+	padding-bottom: 18px;
+	border-bottom: 1px solid var(--nf-hair);
+}
+.reveal .slides section .texts__row--ref + .texts__row {
+	padding-top: 22px;
 }
 .reveal .slides section .texts__lab {
-	padding-right: 4px;
-	text-align: right;
 	font-family: var(--nf-sans);
-	font-size: var(--t-body);
-	font-weight: 600;
-	line-height: 1.25;
+	font-size: var(--t-lead);
+	font-weight: 400;
+	line-height: 1.15;
 	color: var(--nf-ink);
+}
+/* every cell aligns by its last line, so the two-line labels sit on the
+   words' baseline (first- and last-baseline items would form separate groups) */
+.reveal .slides section .texts__row > * {
+	align-self: last baseline;
+}
+.reveal .slides section .texts__row--ref .texts__lab {
+	font-weight: 600;
 }
 .reveal .slides section .texts__w {
 	white-space: nowrap;
 }
-/* the edition's apparatus entry: the bracket and the page's reading */
+/* the edition's apparatus entry: the bracket and the page's reading, hung
+   under the word so that the row keeps one baseline for its label */
+.reveal .slides section .texts__w:has(.texts__app) {
+	position: relative;
+}
+.reveal .slides section .texts__row:has(.texts__app) {
+	padding-bottom: 46px;
+}
 .reveal .slides section .texts__app {
+	position: absolute;
+	left: 0;
+	top: 100%;
 	display: block;
-	margin-top: 2px;
-	font-size: var(--t-verse);
+	margin-top: 0;
+	font-size: var(--t-lead);
 	line-height: 1.2;
 	color: var(--nf-grey);
 }
-.reveal .slides section .texts__row--page {
-	padding-bottom: 17px;
-}
 .reveal .slides section .texts__tile img {
 	display: inline-block;
-	height: calc(var(--t-display-m) * 1.1662);
+	height: calc(var(--tw) * 1.1662);
 	width: auto;
 	max-width: none;
 	max-height: none;
-	margin: 0 0 0 calc(var(--t-display-m) * -0.1346);
-	vertical-align: calc(var(--t-display-m) * -0.314);
+	margin: 0 0 0 calc(var(--tw) * -0.1346);
+	vertical-align: calc(var(--tw) * -0.314);
 	border: 0;
 	box-shadow: none;
 	background: none;
