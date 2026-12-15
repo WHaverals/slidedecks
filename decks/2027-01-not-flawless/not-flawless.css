@@ -2713,7 +2713,8 @@ html:not(.nf-still) .reveal .ten:is([data-beat='1'], [data-beat='3']) .ten__word
    the Python package. Each icon hangs left of its line, so the addresses start at the
    heading's edge and the three lines under them start one icon further in. Hairline
    icons in the deck's grey, all in one 20 px box (envelope, document and GitHub after
-   Feather, MIT); the PyPI cubes are PyPI's own mark in one colour (SVG Repo) */
+   Feather, MIT); the PyPI cubes are PyPI's logo (Wikimedia Commons, PyPI-Logo-notext.svg)
+   with its colours mapped to the deck's greys: figures/pypi-logo-grey.svg */
 .reveal .closing-links > span {
 	position: relative;
 }
@@ -2723,11 +2724,13 @@ html:not(.nf-still) .reveal .ten:is([data-beat='1'], [data-beat='3']) .ten__word
 .reveal .closing-links__sub {
 	margin-left: 29px;
 }
-.reveal svg.closing-links__icon {
+.reveal .closing-links__icon {
 	position: absolute;
 	right: calc(100% + 9px);
 	top: 50%;
 	transform: translateY(-50%);
+}
+.reveal svg.closing-links__icon {
 	width: 20px;
 	height: 20px;
 	overflow: visible;
@@ -2737,11 +2740,14 @@ html:not(.nf-still) .reveal .ten:is([data-beat='1'], [data-beat='3']) .ten__word
 	stroke-linecap: round;
 	stroke-linejoin: round;
 }
-.reveal svg.closing-links__icon--pypi {
-	width: 22px;
+.reveal .slides section img.closing-links__icon--pypi {
+	width: auto;
 	height: 22px;
-	fill: var(--nf-grey);
-	stroke: none;
+	max-width: none;
+	max-height: none;
+	margin: 0;
+	border: 0;
+	box-shadow: none;
 }
 
 /* ---------- title slide: the title completes itself ----------
