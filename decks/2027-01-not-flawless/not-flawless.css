@@ -1401,56 +1401,85 @@ html:not(.nf-still) .reveal .kinds[data-beat='6'] .kind:nth-child(-n + 5) > :not
 }
 
 /* ---------- the direction score ----------
-   Two slides with one layout. #direction-slide: the formula, then the two words
-   put to the auditor after the same preceding words (rows), then the gap and
-   its sign on an axis (static svg). #delta-slide: the same rows filled in with
-   vinegar and vineyard, the axis drawn by exhibits.js, the formula with the
-   words in it. Beats: data-beat on .dir and .delta (exhibits.js). */
+   Two slides with one layout (2026-12-15, DOCS/mockups/dir-layout, "formula, diagram,
+   line"): every part at the same height on both, so clicking from one to the other
+   only changes what the parts say. #direction-slide: the formula, the two words put to
+   the auditor after the same preceding words (rows), the gap and its sign on an axis
+   (static svg). #delta-slide: the same formula with the vinegar words in it (its value
+   on the second click), the same rows filled in, the axis drawn by exhibits.js.
+   The box is the height of the frame's body (118 to 660) and its parts are placed in
+   it: formula at 138, rows 206 to 344, the axis line at 548 on both (150 px into the
+   direction svg, 172 px into the vinegar axis). Beats: data-beat on .dir and .delta
+   (exhibits.js). */
 
-.reveal .dir,
-.reveal .delta {
+.reveal .slides section .dir,
+.reveal .slides section .delta {
+	position: relative;
+	box-sizing: border-box;
 	width: 880px;
+	height: 542px;
+	padding: 0;
+}
+.reveal .slides section .dir > *,
+.reveal .slides section .delta > * {
+	position: absolute;
+	left: 0;
+	margin: 0;
+}
+.reveal .slides section .dir > .dir__formula,
+.reveal .slides section .delta > .delta__formula {
+	top: 20px;
+}
+.reveal .slides section .dir > .dir-rows,
+.reveal .slides section .delta > .dir-rows {
+	top: 88px;
+}
+.reveal .slides section .dir > .dir__axis {
+	top: 280px;
+}
+.reveal .slides section .delta > .delta__axis {
+	top: 258px;
 }
 .reveal .slides section .dir__formula,
 .reveal .slides section .delta__formula {
-	margin: 0 0 36px;
+	margin: 0;
 	font-family: var(--nf-serif);
 	font-size: var(--t-verse);
 	line-height: 1.3;
 	color: var(--nf-ink);
 	white-space: nowrap;
 }
-.reveal .slides section .delta__formula {
-	margin: 16px 0 0;
-}
 .reveal .dir__formula i,
 .reveal .delta__formula i {
 	font-style: italic;
 }
-/* both slides fill the height of the frame, and their axis lines sit at the same
-   height (555 px from the slide's top), so the line does not jump between them
-   (2026-12-15): more room above each axis, the formulas set to match */
-.reveal .slides section .dir {
-	padding-bottom: 0;
+/* the slots of the formula, tinted as the boxes of the diagram under it: the preceding
+   words and the reference word on the card grey, the transcribed word in carmine on
+   the pale yellow. On #delta-slide the same slots hold the vinegar words, so the
+   formula shows what was put into it */
+.reveal .fx {
+	padding: 0 4px;
+	background: var(--nf-card);
 }
-.reveal .slides section .dir .dir__formula {
-	margin-bottom: 46px;
+.reveal .fx--dep {
+	color: var(--nf-dep);
+	background: var(--nf-dep-soft);
 }
 
-/* rows: each word after the same preceding words, into the auditor */
+/* rows: each word after the same preceding words, into the auditor. The same height
+   and columns on both slides, so the word boxes, the auditor and the probabilities
+   line up; on #direction-slide the preceding words also take the name column */
 .reveal .dir-rows {
-	--rh: 56px;
+	--rh: 62px;
 	display: grid;
 	grid-template-rows: var(--rh) var(--rh);
+	grid-template-columns: 84px 250px 184px 36px 112px 36px 1fr;
 	row-gap: 14px;
 	align-items: stretch;
+	width: 880px;
 }
-.reveal .dir-rows--general {
-	grid-template-columns: 216px 236px 62px 150px 62px 1fr;
-}
-.reveal .dir-rows--example {
-	--rh: 62px;
-	grid-template-columns: 84px 250px 160px 46px 112px 46px 1fr;
+.reveal .dir-rows--general .dir-rows__ctx {
+	grid-column: 1 / 3;
 }
 .reveal .dir-rows__head {
 	display: flex;
@@ -1474,6 +1503,7 @@ html:not(.nf-still) .reveal .kinds[data-beat='6'] .kind:nth-child(-n + 5) > :not
 }
 .reveal .dir-rows__word {
 	margin-left: 6px;
+	padding: 0 14px;
 }
 .reveal .dir-rows__ctx--words,
 .reveal .dir-rows__word--words {
@@ -1490,7 +1520,7 @@ html:not(.nf-still) .reveal .kinds[data-beat='6'] .kind:nth-child(-n + 5) > :not
 	justify-content: center;
 }
 .reveal .dir-rows__arrow svg {
-	width: 40px;
+	width: 30px;
 	height: 14px;
 	overflow: visible;
 }
@@ -1502,6 +1532,7 @@ html:not(.nf-still) .reveal .kinds[data-beat='6'] .kind:nth-child(-n + 5) > :not
 }
 .reveal .dir-rows__aud {
 	grid-row: 1 / 3;
+	grid-column: 5;
 	display: flex;
 	flex-direction: column;
 	align-items: center;
@@ -1512,12 +1543,6 @@ html:not(.nf-still) .reveal .kinds[data-beat='6'] .kind:nth-child(-n + 5) > :not
 	background: #ffffff;
 	font-family: var(--nf-sans);
 	color: var(--nf-ink);
-}
-.reveal .dir-rows--general .dir-rows__aud {
-	grid-column: 4;
-}
-.reveal .dir-rows--example .dir-rows__aud {
-	grid-column: 5;
 }
 .reveal .dir-rows__aud b {
 	font-size: var(--t-exhibit);
@@ -1540,7 +1565,6 @@ html:not(.nf-still) .reveal .kinds[data-beat='6'] .kind:nth-child(-n + 5) > :not
 /* the axis on #direction-slide: the reference word, and where the transcribed word may land */
 .reveal .dir__axis {
 	display: block;
-	margin-top: 64px;
 	overflow: visible;
 }
 .reveal .dir__line {
@@ -1605,7 +1629,6 @@ html:not(.nf-still) .reveal .kinds[data-beat='6'] .kind:nth-child(-n + 5) > :not
 .reveal .delta__axis {
 	width: 880px;
 	height: 222px;
-	margin-top: 120px;
 }
 
 /* beats */
@@ -2832,3 +2855,29 @@ body .reveal .slides section.closing-slide .closing-slide__eyebrow {
 body .reveal .slides section.section-slide .section-slide__number {
 	color: rgba(255, 255, 255, 0.72) !important;
 }
+
+/* ---------- the library's mark in the title and closing footers ----------
+   assets/logos/pul-mark-black.svg, one colour (#414042, the CDH logo's grey), traced
+   from the library's orange PNG on 2026-12-15. A solid square reads heavier than the
+   two open marks beside it, so it sits a little smaller. */
+.reveal .slides section.title-slide .logo-pul,
+.reveal .slides section.closing-slide .logo-pul {
+	height: 78%;
+	width: auto;
+}
+
+/* ---------- presenters in the title and closing footers ----------
+   Each of us with our own institution, side by side, one line each (option C of
+   DOCS/mockups/title-footer, chosen 2026-12-15), so the affiliations fit beside the
+   three logos without wrapping */
+.reveal .slides section.title-slide .slide-footer__presenter,
+.reveal .slides section.closing-slide .slide-footer__presenter {
+	display: flex;
+	gap: 44px;
+}
+.reveal .slides section.title-slide .slide-footer__affiliation,
+.reveal .slides section.closing-slide .slide-footer__affiliation {
+	font-size: var(--t-exhibit);
+	white-space: nowrap;
+}
+

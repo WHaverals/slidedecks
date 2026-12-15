@@ -20,7 +20,7 @@
 		<link rel="stylesheet" href="../../reveal/dist/reveal.css" />
 		<link rel="stylesheet" href="../../theme/wouter.css" />
 		<link rel="stylesheet" href="../../theme/highlight-wouter.css" />
-		<link rel="stylesheet" href="not-flawless.css?v=d820f1fd" />
+		<link rel="stylesheet" href="not-flawless.css?v=b37f0176" />
 		<link rel="stylesheet" href="overrides.css?v=4a0ffaea" />
 		<script>
 			// print and ?nomotion render every build in its final state, without transitions
@@ -36,7 +36,7 @@
 					<div class="title-slide__main">
 						<p class="title-slide__eyebrow">
 							<span class="title-slide__event">Computational Humanities Research, Manchester</span>
-							<span class="title-slide__date">January 2027</span>
+							<span class="title-slide__date">6 January 2027</span>
 						</p>
 						<h1 class="title-slide__presentation">Not flawless<span class="tt-caret" aria-hidden="true"></span><span class="tt-ghost">, but <br />good enough</span></h1>
 						<p class="title-slide__subtitle">Vision-language models and the invisible errors of machine transcription</p>
@@ -44,10 +44,14 @@
 
 					<footer class="slide-footer">
 						<div class="slide-footer__presenter">
-							<p class="slide-footer__name">Wouter Haverals and Andrew Janco</p>
-							<p class="slide-footer__affiliation">
-								Center for Digital Humanities and Princeton University Library, Princeton University
-							</p>
+							<div class="slide-footer__person">
+								<p class="slide-footer__name">Wouter Haverals</p>
+								<p class="slide-footer__affiliation">Center for Digital Humanities</p>
+							</div>
+							<div class="slide-footer__person">
+								<p class="slide-footer__name">Andrew Janco</p>
+								<p class="slide-footer__affiliation">Princeton University Library</p>
+							</div>
 						</div>
 
 						<div class="slide-footer__logos">
@@ -61,6 +65,12 @@
 								src="../../assets/logos/cdh-black.svg"
 								alt="Center for Digital Humanities at Princeton"
 								class="logo-cdh"
+							/>
+							<span class="slide-footer__divider" aria-hidden="true"></span>
+							<img
+								src="../../assets/logos/pul-mark-black.svg"
+								alt="Princeton University Library"
+								class="logo-pul"
 							/>
 						</div>
 					</footer>
@@ -711,17 +721,17 @@
 					<span class="fragment" data-beat="2" aria-hidden="true"></span>
 					<span class="fragment" data-beat="3" aria-hidden="true"></span>
 					<div class="dir" data-beats>
-						<p class="dir__formula">&Delta; = log <i>P</i>(transcribed word | preceding words) &minus; log <i>P</i>(reference word | preceding words)</p>
+						<p class="dir__formula">&Delta; = log <i>P</i>(<span class="fx fx--dep">transcribed word</span> | <span class="fx">preceding words</span>) &minus; log <i>P</i>(<span class="fx">reference word</span> | <span class="fx">preceding words</span>)</p>
 						<div class="dir-rows dir-rows--general dir__b1">
 							<div class="dir-rows__aud"><b>auditor</b><span>Qwen2.5</span></div>
 							<div class="dir-rows__ctx">preceding words</div><div class="dir-rows__word dir-rows__word--dep">transcribed word</div><div class="dir-rows__arrow"><svg viewBox="0 0 40 14" aria-hidden="true"><line x1="0" y1="7" x2="38" y2="7" /><path d="M31 2 L39 7 L31 12" /></svg></div><div class="dir-rows__arrow"><svg viewBox="0 0 40 14" aria-hidden="true"><line x1="0" y1="7" x2="38" y2="7" /><path d="M31 2 L39 7 L31 12" /></svg></div><div class="dir-rows__out">a probability</div>
 							<div class="dir-rows__ctx">preceding words</div><div class="dir-rows__word">reference word</div><div class="dir-rows__arrow"><svg viewBox="0 0 40 14" aria-hidden="true"><line x1="0" y1="7" x2="38" y2="7" /><path d="M31 2 L39 7 L31 12" /></svg></div><div class="dir-rows__arrow"><svg viewBox="0 0 40 14" aria-hidden="true"><line x1="0" y1="7" x2="38" y2="7" /><path d="M31 2 L39 7 L31 12" /></svg></div><div class="dir-rows__out">a probability</div>
 						</div>
 						<svg class="dir__axis dir__b2" viewBox="0 0 880 236" width="880" height="236" aria-hidden="true">
-							<line class="dir__line" x1="30" x2="852" y1="150" y2="150" />
-							<path class="dir__line" d="M844 145 L852 150 L844 155" />
-							<text class="chart-tick" x="30" y="180">less expected</text>
-							<text class="chart-tick" x="852" y="180" text-anchor="end">more expected</text>
+							<line class="dir__line" x1="60" x2="840" y1="150" y2="150" />
+							<path class="dir__line" d="M832 145 L840 150 L832 155" />
+							<text class="chart-tick" x="60" y="180">less expected</text>
+							<text class="chart-tick" x="840" y="180" text-anchor="end">more expected</text>
 							<line class="dir__stem" x1="400" x2="400" y1="74" y2="150" />
 							<circle class="dir__dot" cx="400" cy="150" r="6" />
 							<text class="dir__lab" x="400" y="60" text-anchor="middle">reference word</text>
@@ -770,13 +780,13 @@
 					<span class="fragment" data-beat="1" aria-hidden="true"></span>
 					<span class="fragment" data-beat="2" aria-hidden="true"></span>
 					<div class="delta" data-beats>
+						<p class="delta__formula">&Delta; = log <i>P</i>(<span class="fx fx--dep">vineyard</span> | <span class="fx">The parable of the</span>) &minus; log <i>P</i>(<span class="fx">vinegar</span> | <span class="fx">The parable of the</span>)<span class="delta__b2"> = <span id="delta-value">+7.16</span></span></p>
 						<div class="dir-rows dir-rows--example">
-							<div class="dir-rows__aud"><b>auditor</b></div>
+							<div class="dir-rows__aud"><b>auditor</b><span>Qwen2.5</span></div>
 							<div class="dir-rows__head">GPT-5.5</div><div class="dir-rows__ctx dir-rows__ctx--words">The parable of the</div><div class="dir-rows__word dir-rows__word--words dir-rows__word--dep">vineyard</div><div class="dir-rows__arrow"><svg viewBox="0 0 40 14" aria-hidden="true"><line x1="0" y1="7" x2="38" y2="7" /><path d="M31 2 L39 7 L31 12" /></svg></div><div class="dir-rows__arrow delta__b1"><svg viewBox="0 0 40 14" aria-hidden="true"><line x1="0" y1="7" x2="38" y2="7" /><path d="M31 2 L39 7 L31 12" /></svg></div><div class="dir-rows__out delta__b1" id="delta-p-machine">about 1 in 43</div>
 							<div class="dir-rows__head">Reference</div><div class="dir-rows__ctx dir-rows__ctx--words">The parable of the</div><div class="dir-rows__word dir-rows__word--words">vinegar</div><div class="dir-rows__arrow"><svg viewBox="0 0 40 14" aria-hidden="true"><line x1="0" y1="7" x2="38" y2="7" /><path d="M31 2 L39 7 L31 12" /></svg></div><div class="dir-rows__arrow delta__b1"><svg viewBox="0 0 40 14" aria-hidden="true"><line x1="0" y1="7" x2="38" y2="7" /><path d="M31 2 L39 7 L31 12" /></svg></div><div class="dir-rows__out delta__b1" id="delta-p-page">about 1 in 55,000</div>
 						</div>
 						<div class="delta__axis" id="delta-axis"></div>
-						<p class="delta__formula delta__b2">&Delta; = log <i>P</i>(vineyard | The parable of the) &minus; log <i>P</i>(vinegar | The parable of the) = <span id="delta-value">+7.16</span></p>
 					</div>
 					<aside class="notes">
 						<p style="color: #8a8f95"><em>1 min.</em></p>
@@ -1325,10 +1335,14 @@
 
 						<footer class="slide-footer">
 							<div class="slide-footer__presenter">
-								<p class="slide-footer__name">Wouter Haverals and Andrew Janco</p>
-								<p class="slide-footer__affiliation">
-									Center for Digital Humanities and Princeton University Library, Princeton University
-								</p>
+								<div class="slide-footer__person">
+									<p class="slide-footer__name">Wouter Haverals</p>
+									<p class="slide-footer__affiliation">Center for Digital Humanities</p>
+								</div>
+								<div class="slide-footer__person">
+									<p class="slide-footer__name">Andrew Janco</p>
+									<p class="slide-footer__affiliation">Princeton University Library</p>
+								</div>
 							</div>
 
 							<div class="slide-footer__logos">
@@ -1342,6 +1356,12 @@
 									src="../../assets/logos/cdh-black.svg"
 									alt="Center for Digital Humanities at Princeton"
 									class="logo-cdh"
+								/>
+								<span class="slide-footer__divider" aria-hidden="true"></span>
+								<img
+									src="../../assets/logos/pul-mark-black.svg"
+									alt="Princeton University Library"
+									class="logo-pul"
 								/>
 							</div>
 						</footer>
