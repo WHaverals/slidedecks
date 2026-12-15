@@ -20,7 +20,7 @@
 		<link rel="stylesheet" href="../../reveal/dist/reveal.css" />
 		<link rel="stylesheet" href="../../theme/wouter.css" />
 		<link rel="stylesheet" href="../../theme/highlight-wouter.css" />
-		<link rel="stylesheet" href="not-flawless.css?v=964904d1" />
+		<link rel="stylesheet" href="not-flawless.css?v=fd8a3797" />
 		<link rel="stylesheet" href="overrides.css?v=4a0ffaea" />
 		<script>
 			// print and ?nomotion render every build in its final state, without transitions
@@ -66,14 +66,21 @@
 					</footer>
 
 					<aside class="notes">
+						<p style="color: #8a8f95"><em>1 min. Twenty minutes, then discussion. Let the title finish itself before you speak.</em></p>
 						<ul>
-							<li>(30 s) Twenty minutes, then discussion. 25 slides in the main line; backups sit under some slides (press Down). Let the title finish itself before you speak.</li>
-							<li>I am Wouter Haverals, and this is joint work with Andy Janco at Princeton University Library.</li>
-							<li>Our title just finished itself. We typed &ldquo;Not flawless&rdquo;, and the rest filled itself in, like autocomplete: the expected words. <mark>This talk is about transcription systems that write the expected word where the page has another.</mark></li>
+							<li>Hi everyone. I am Wouter Haverals, and this is Andy Janco. We are both at Princeton: I am at the Center for Digital Humanities, Andy is at the Princeton University Library.</li>
+							<li>Today we look at vision-language models, and at what it actually means to use them for transcription. We run into this almost daily: students and colleagues who see the promise of these models and want to use them on their sources.</li>
+							<li>Our paper is a position paper in disguise. There are experiments, and we will show some, but mostly we wrote it as a cautionary tale, and to help steer how these models get used. <mark>It is about transcription systems that write the expected word where the page has another.</mark></li>
 							<li>We start with a Bible from 1717.</li>
-							<li><em>Reference</em></li>
-							<li>The slide opens on &ldquo;Not flawless&rdquo; and a cursor. The rest of the title, &ldquo;, but good enough&rdquo;, fades in pale grey, the way autocomplete offers the end of a sentence: the expected continuation of a stock phrase, supplied by the machine. Section 4 asks the question the completion leaves out: good enough for what?</li>
 						</ul>
+						<hr />
+						<div style="color: #6b7076">
+							<p><strong>Backup, not spoken</strong></p>
+							<ul>
+								<li>Optional opener, if the room is watching the title: &ldquo;Our title just finished itself. We typed &lsquo;Not flawless&rsquo;, and the rest filled itself in, like autocomplete: the expected words.&rdquo;</li>
+								<li>The slide opens on &ldquo;Not flawless&rdquo; and a cursor. The rest of the title, &ldquo;, but good enough&rdquo;, fades in pale grey, the way autocomplete offers the end of a sentence: the expected continuation of a stock phrase, supplied by the machine. Section 4 asks the question the completion leaves out: good enough for what?</li>
+							</ul>
+						</div>
 					</aside>
 				</section>
 
@@ -89,17 +96,26 @@
 						</figcaption>
 					</figure>
 					<aside class="notes">
+						<p style="color: #8a8f95"><em>1 min 20.</em></p>
 						<ul>
-							<li>(1 min 15) In 1717 John Baskett, the King&rsquo;s printer, published a folio Bible at Oxford. Arthur Charlett, who watched it through the press, promised &ldquo;a most Magnificent English Bible&rdquo;.</li>
-							<li>The corrector, Charlett reported, was busy with refinements of spacing and letter-forms &ldquo;invisible to vulgar Eys&rdquo;. The care went into how the page looked, and vulgar eyes found plenty.</li>
-							<li>[click] Here is the heading over Luke 20: The parable of the vinegar. The chapter underneath tells the parable of the vineyard.</li>
-							<li>Historians of the English Bible call the edition superb as printing and, as a text, a &ldquo;Baskett-ful of errors&rdquo;. Collectors named it the Vinegar Bible, and the name stuck.</li>
-							<li>This copy is in the Scheide Library at Princeton. We photographed it, and then we showed the photograph to a machine.</li>
-							<li><em>Reference</em></li>
-							<li>Herbert, <em>Historical Catalogue of Printed Editions of the English Bible</em> (1968), nos. 942 to 943.</li>
-							<li>The parable itself is Luke 20:9 to 16 (the wicked husbandmen, in a vineyard). The page shows verses 1 to 6.</li>
-							<li>The long s (&#383;) on the page is a letterform, not a different letter: &ldquo;prie&#383;ts&rdquo; is &ldquo;priests.&rdquo; Keep that in mind for the next slides.</li>
+							<li>We start with a page from a beautiful Bible. In 1717 John Baskett, the King&rsquo;s printer, published this folio at Oxford. Arthur Charlett, who watched it through the press, the project manager, if you like, promised &ldquo;a most Magnificent English Bible&rdquo;.</li>
+							<li>He wrote of refinements in spacing and letterforms &ldquo;invisible to vulgar Eys&rdquo;: details no ordinary reader would notice. The care went into how the page looked.</li>
+							<li>[click] And this is what the page looks like. You find the error immediately, at the top: The parable of the vinegar. There is no parable of the vinegar. There is a parable of the vineyard, and the chapter underneath tells it.</li>
+							<li>The Bible became known for its mistakes: the Vinegar Bible, a &ldquo;Baskett-ful of errors&rdquo;, a pun on the printer&rsquo;s name. It is still a beautiful book, but it is catalogued for its errors, on lists next to the Wicked Bible of 1631, which told its readers &ldquo;Thou shalt commit adultery&rdquo;.</li>
+							<li>This copy is in the Scheide Library at Princeton. We photographed it, and then we gave the photograph to a machine.</li>
 						</ul>
+						<hr />
+						<div style="color: #6b7076">
+							<p><strong>Backup, not spoken</strong></p>
+							<ul>
+								<li>Charlett was not the corrector. His letter (Simpson, <em>Proof-Reading in the Sixteenth, Seventeenth and Eighteenth Centuries</em>, 1935, p. 195) wishes for the corrector&rsquo;s eye on refinements &ldquo;invisible to vulgar Eys&rdquo;; it does not say the corrector did that work. Simpson adds that the printers paid too little attention to the correctness of the text (p. 196).</li>
+								<li>&ldquo;Baskett-ful of errors&rdquo;, and the double reputation (superb as printing, poor as text): Norton, <em>A Textual History of the King James Bible</em> (2005), pp. 101 to 102.</li>
+								<li>The Wicked Bible: London, Robert Barker and Martin Lucas, 1631; Exodus 20:14 printed without the &ldquo;not&rdquo;.</li>
+								<li>Herbert, <em>Historical Catalogue of Printed Editions of the English Bible</em> (1968), nos. 942 to 943.</li>
+								<li>The parable itself is Luke 20:9 to 16 (the wicked husbandmen, in a vineyard). The page shows verses 1 to 6.</li>
+								<li>The long s (&#383;) on the page is a letterform, not a different letter: &ldquo;prie&#383;ts&rdquo; is &ldquo;priests.&rdquo; Keep that in mind for the next slides.</li>
+							</ul>
+						</div>
 					</aside>
 				</section>
 
@@ -126,18 +142,23 @@
 						</div>
 					</div>
 					<aside class="notes">
+						<p style="color: #8a8f95"><em>1 min.</em></p>
 						<ul>
-							<li>(1 min) We gave this photograph to several vision-language models, the models behind ChatGPT, Gemini and Claude that read an image and write text. We asked for a diplomatic transcription: spelling, capitalization and punctuation as printed.</li>
-							<li>[click] Watch the heading. The g becomes a y, a d slides in: vineyard. That is what GPT-5.5 returned. Two keystrokes; remember that number.</li>
-							<li><mark>Vinegar is the diplomatic transcription of this page. Vineyard is what an editor might print in an edition, with a note. The model made the editor&rsquo;s correction and handed it back as the document.</mark></li>
-							<li>It is easy to see why: the chapter under this heading is the parable of the vineyard, so vineyard is the word the page leads anyone to expect.</li>
+							<li>So what happens if you give this page to a vision-language model, think ChatGPT, Claude or Gemini, and ask it for a diplomatic transcription? That is our prompt: reproduce the spelling, the capitalization and the punctuation exactly as printed.</li>
+							<li>[click] Watch the heading. The g becomes a y, a d slides in: vineyard. That is what GPT-5.5 returned as a diplomatic transcription of this page. Two keystrokes; remember that number.</li>
+							<li>These models often normalize the text, and they do it silently. <mark>Vinegar is the diplomatic transcription of this page. Vineyard is what an editor might print in an edition, with a note. The model made the editor&rsquo;s correction and handed it back as the document.</mark></li>
 							<li>Was this one unlucky answer?</li>
-							<li><em>Reference</em></li>
-							<li>The same answer wrote &ldquo;a&#383;k&rdquo; where the page prints &ldquo;ask&rdquo;: the model made the text look older than it is. More on that kind of error in a few minutes.</li>
-							<li>Prompt file: prompts/default.txt in the not_flawless repository. The runs are from 15 July 2026.</li>
-							<li>The prompt sits on the grey-blue of our instruction pieces on &ldquo;From the image to the text&rdquo; (&ldquo;Pro duce a diplomatic&rdquo;), so the room meets it again there as the first pieces of the request.</li>
-							<li>How the animation is made: the start is the photograph itself. On the click the g and the period lift off, a y and a d set in IM Fell DW Pica Italic (Igino Marini&rsquo;s revival of the Fell types) are inked in, thinned to the page&rsquo;s stroke weight, and the period moves one letter to the right. Build script and layers: figures/vineyard/ (README there).</li>
 						</ul>
+						<hr />
+						<div style="color: #6b7076">
+							<p><strong>Backup, not spoken</strong></p>
+							<ul>
+								<li>The same answer wrote &ldquo;a&#383;k&rdquo; where the page prints &ldquo;ask&rdquo;: the model made the text look older than it is. More on that kind of error in a few minutes.</li>
+								<li>Prompt file: prompts/default.txt in the not_flawless repository. The runs are from 15 July 2026.</li>
+								<li>The prompt sits on the grey-blue of our instruction pieces on &ldquo;From the image to the text&rdquo; (&ldquo;Pro duce a diplomatic&rdquo;), so the room meets it again there as the first pieces of the request.</li>
+								<li>How the animation is made: the start is the photograph itself. On the click the g and the period lift off, a y and a d set in IM Fell DW Pica Italic (Igino Marini&rsquo;s revival of the Fell types) are inked in, thinned to the page&rsquo;s stroke weight, and the period moves one letter to the right. Build script and layers: figures/vineyard/ (README there).</li>
+							</ul>
+						</div>
 					</aside>
 				</section>
 
@@ -146,18 +167,25 @@
 					<span class="fragment" data-beat="1" aria-hidden="true"></span>
 					<div class="fifteen" id="fifteen" role="img" aria-label="A grid of 135 answers: nine models by fifteen requests, with the heading word each answer gave"></div>
 					<aside class="notes">
+						<p style="color: #8a8f95"><em>1 min 15. Let the grid fill.</em></p>
 						<ul>
-							<li>(1 min 15) To find out, we sent the same photograph with the same prompt fifteen times to each of nine models, in one day. Each column is a model, each row a round of requests.</li>
-							<li>Red marks a departure from the page, shaded yellow when the departure is a real word. (Let the grid fill.) Most cells say vinegar.</li>
+							<li>We did this with nine models, fifteen times each: the same photograph, the same prompt, all on one day. Each column is a model, each row a round of requests.</li>
+							<li>Red marks a departure from what the page says. Shaded yellow means the departure is a real word put in its place, and here that word is vineyard. Most cells say vinegar.</li>
 							<li>[click] GPT-5.5 wrote vineyard seven times out of fifteen: on this heading, close to a coin toss. GPT-5 mini did it three times, Gemini 3.1 Pro once. The image never changed.</li>
-							<li><mark>The same image can come back different, so one answer is only a sample.</mark> The unshaded red is GPT-4o mini misspelling the word.</li>
-							<li>So the same model, on the same clear heading, wrote vinegar eight times and vineyard seven. Where does vineyard come from? From the way these systems read.</li>
-							<li><em>Reference</em></li>
-							<li>The red unshaded words in the gpt-4o-mini column are &ldquo;vineger&rdquo; (seven times) and &ldquo;viNegar&rdquo; (once). The red &ldquo;vinegar&rdquo; in the fourth round is spelled with a Cyrillic &#1072; (U+0430). It looks identical, and a search for vinegar will not find it.</li>
-							<li>gpt-5-mini left the heading out once (second round, 11:56). Its three vineyards all came in the last three rounds, between 20:32 and 20:50.</li>
-							<li>Source: results/transcriptions/20260715_114924/transcriptions.csv, the level_00 rows (135 answers, all byte-identical copies of img/fig1_vinegar.jpg).</li>
-							<li>Our run log (EXPERIMENTS.md, 20 July) records gpt-5-mini as 0 of 15 flips; the raw answers show 3. The paper does not quote either number.</li>
+							<li>The other departures are misspellings. GPT-4o mini wrote vineger, with two e&rsquo;s, which is not a word, so a reader would catch it.</li>
+							<li><mark>The same image can come back different, so one answer is only a sample.</mark></li>
+							<li>So where does vineyard come from? From the way these systems read.</li>
 						</ul>
+						<hr />
+						<div style="color: #6b7076">
+							<p><strong>Backup, not spoken</strong></p>
+							<ul>
+								<li>The red unshaded words in the gpt-4o-mini column are &ldquo;vineger&rdquo; (seven times) and &ldquo;viNegar&rdquo; (once). The red &ldquo;vinegar&rdquo; in the fourth round is spelled with a Cyrillic &#1072; (U+0430). It looks identical, and a search for vinegar will not find it.</li>
+								<li>gpt-5-mini left the heading out once (second round, 11:56). Its three vineyards all came in the last three rounds, between 20:32 and 20:50.</li>
+								<li>Source: results/transcriptions/20260715_114924/transcriptions.csv, the level_00 rows (135 answers, all byte-identical copies of img/fig1_vinegar.jpg).</li>
+								<li>Our run log (EXPERIMENTS.md, 20 July) records gpt-5-mini as 0 of 15 flips; the raw answers show 3. The paper does not quote either number.</li>
+							</ul>
+						</div>
 					</aside>
 				</section>
 
@@ -166,8 +194,10 @@
 					<p class="section-slide__number">1</p>
 					<h2>A new kind of transcription</h2>
 					<aside class="notes">
+						<p style="color: #8a8f95"><em>30 s.</em></p>
 						<ul>
-							<li>Part one: how these models read a page, and how that differs from the systems we had before.</li>
+							<li>Part one: a new kind of transcription. As we said, Andy and I keep meeting students who see these models as a panacea, a magic potion for all their transcription needs, and who do not always look closely at what comes back.</li>
+							<li>So first, briefly: how do these models read a page, and how does that differ from the systems we had before, and still use?</li>
 						</ul>
 					</aside>
 				</section>
@@ -217,26 +247,34 @@
 							</div>
 						</div>
 						<aside class="notes">
+							<p style="color: #8a8f95"><em>2 min 20.</em></p>
 							<ul>
-								<li>(1 min 30) Until recently, automatic transcription meant a recognizer such as Tesseract, Kraken or PyLaia.</li>
-								<li>[click] The recognizer, at the top, reads the whole line, then names a letter, or nothing, for each thin slice, so every letter it writes comes from one spot on the page. Here Tesseract took the h of The for a b: Tbe.</li>
-								<li>Tbe is plainly not a word. A recognizer&rsquo;s mistakes look like mistakes: the familiar dirty OCR.</li>
-								<li>[click] The vision-language model, below it, cuts the same photograph into squares. Each square becomes a vector, a list of numbers, and a small network, the projector, turns the vectors into input the language model reads like extra words. In the row they come after our instruction, which is cut into pieces like any text: the grey-blue pieces.</li>
-								<li>[click] Then the language model writes one piece at a time, a word or part of a word, each chosen with everything before it in view: the instruction, the image, and what it has written so far. No piece has to match a spot on the page.</li>
-								<li><mark>After &ldquo;The parable of the vine&rdquo;, the words before it say yard; the image says gar. Seven times in fifteen, the words won.</mark></li>
-								<li>Historical collections are full of unusual words. Can we still measure these errors the old way?</li>
-								<li><em>Reference</em></li>
-								<li>Kraken and PyLaia work the same way as Tesseract. Tesseract also weighs a word list while it decodes, and PyLaia can use a small model of letter sequences; both adjust what the recognizer proposes and do not write the text. Recognizers of this kind run inside Transkribus and eScriptorium.</li>
-								<li>Vision-language models can tell roughly where things are on the page, but nothing requires a written piece to come from one place on the line, and the answer gives no positions to check.</li>
-								<li>The readings are real: the letters above the page are Tesseract&rsquo;s, from the paper&rsquo;s Figure 1 (Tesseract 5.5.2, LSTM, English, on the full detail of the page), set over the printed letters at positions measured from the photograph, which Tesseract&rsquo;s own character boxes match; the line below is gpt-5.5&rsquo;s.</li>
-								<li>The slices and their outputs are drawn for illustration from those positions. Tesseract scales the line to 36 pixels high and names a character, or nothing, for every 3 pixels across, about as many slices as drawn here (Down: both readings step by step). Tesseract&rsquo;s English model runs LSTM layers forwards, backwards and forwards again along the line; Kraken and PyLaia use stacked bidirectional LSTMs. Tesseract ships a word list with that model and consults it during decoding.</li>
-								<li>The squares, vectors and lines are a schematic of what each piece is conditioned on. A model makes one vector per square, as drawn (two under each column, the upper square&rsquo;s on the left), and its encoder lets each vector take in the other squares as well. The white gutters only mark the cuts: the squares touch, and nothing between them is lost. The row shows only a few of the image pieces, models take the squares in row by row, and the lines are not measured attention. Open models such as Qwen2.5-VL and Llama 4 work this way; some merge neighbouring squares before the language model sees them, some (Llama 3.2 Vision) take the image in through cross-attention instead, and gpt-5.5&rsquo;s design is not public.</li>
-								<li>How fine the real squares are: the models were sent the top of the page, the heading and verses 1 to 6, 3,709 by 2,862 pixels, and a request counted 3,583 input pieces, fewer than a hundred of them text. If the image pieces were equal squares, each would be about 55 pixels of that photograph on a side: the heading, 1,315 by 133 pixels of ink, would get two dozen across and two or three rows, depending on where the cuts fall. The grid drawn here is about half as fine as that. OpenAI does not publish how gpt-5.5 cuts an image.</li>
-								<li>The pieces are cut as GPT-4&rsquo;s tokenizer (cl100k) cuts them: The, par-able, of, the, vine-yard, full stop; vinegar would be one piece. We have not checked gpt-5.5&rsquo;s own tokenizer. The instruction is the one on the request slide, sent before the image, as drawn. The row leaves out the system message that comes first and the markers that separate our turn from the model&rsquo;s; the model reads those as well.</li>
-								<li>If asked about reasoning: gpt-5.5 reasons before it answers, so hidden reasoning pieces come between the image and The; the row leaves them out as well. In the fifteen-request run all eleven vineyards came from the four models that reason first, none from the five that answer directly.</li>
-								<li>Benchmarks now report that VLMs match or beat dedicated systems on historical documents (Humphries et al. 2025; Crosilla et al. 2025), and some describe handwritten text recognition as solved at &ldquo;expert human levels&rdquo; (Humphries, in a Substack post).</li>
-								<li>TrOCR (Li et al.) already sits in between: a pretrained image encoder with a pretrained text decoder.</li>
+								<li>Until very recently, automatic transcription meant a recognizer, such as Tesseract, Kraken or PyLaia.</li>
+								<li>[click] The recognizer, at the top, cuts the line into thin vertical slices, a few pixels wide. LSTM layers read those slices forwards and backwards, so each slice is seen with the whole line around it. For every slice, the recognizer then writes one letter, or a blank: the row of letters and dashes.</li>
+								<li>A wide letter covers two slices, so it comes out twice: T T, p p. Repeats merge, blanks drop out, and you get the line above, where Tesseract read the h of The as a b: Tbe.</li>
+								<li>Tbe is plainly not a word. A recognizer&rsquo;s mistake looks like a mistake: what we, as a community, came to know as dirty OCR.</li>
+								<li>[click] The vision-language model, below, cuts the same photograph into squares, or patches. An image encoder turns each square into a vector, a list of numbers, and a small network, the projector, turns those vectors into input the language model reads like extra words. In the row, they come after our instruction, which is cut into pieces like any text: the grey-blue pieces.</li>
+								<li>[click] Then the language model writes one piece at a time, a token: a word or part of a word. Each piece is chosen with everything before it in view: the instruction, the image, and what it has written so far. No piece has to come from one place on the line, and the answer gives no positions to check.</li>
+								<li><mark>At vine, the image says gar; the words before it say yard. Seven times in fifteen, the words won.</mark> That is the language model&rsquo;s prior: in the text it was trained on, Bibles included, the parable of the vine goes on as yard.</li>
+								<li>Historical collections are full of unusual words, where that prior does not help. Can we still measure these errors the old way?</li>
 							</ul>
+							<hr />
+							<div style="color: #6b7076">
+								<p><strong>Backup, not spoken</strong></p>
+								<ul>
+									<li>Terms, if asked: the image encoder (or vision encoder) turns the squares into vectors. The language model is a decoder-only transformer, so &ldquo;text decoder&rdquo; is fair, but it reads the instruction and the image pieces as well as writing the text. TrOCR is a true encoder-decoder: an image encoder with a separate text decoder.</li>
+									<li>The letter-or-blank for each slice, then merging repeats and dropping blanks, is CTC decoding (connectionist temporal classification). Tesseract, Kraken and PyLaia all decode this way.</li>
+									<li>Kraken and PyLaia work the same way as Tesseract. Tesseract also weighs a word list while it decodes, and PyLaia can use a small model of letter sequences; both adjust what the recognizer proposes and do not write the text. Recognizers of this kind run inside Transkribus and eScriptorium.</li>
+									<li>The readings are real: the letters above the page are Tesseract&rsquo;s, from the paper&rsquo;s Figure 1 (Tesseract 5.5.2, LSTM, English, on the full detail of the page), set over the printed letters at positions measured from the photograph, which Tesseract&rsquo;s own character boxes match; the line below is gpt-5.5&rsquo;s.</li>
+									<li>The slices and their outputs are drawn for illustration from those positions. Tesseract scales the line to 36 pixels high and names a character, or nothing, for every 3 pixels across, about as many slices as drawn here (Down: both readings step by step). Tesseract&rsquo;s English model runs LSTM layers forwards, backwards and forwards again along the line; Kraken and PyLaia use stacked bidirectional LSTMs. Tesseract ships a word list with that model and consults it during decoding.</li>
+									<li>The squares, vectors and lines are a schematic of what each piece is conditioned on. A model makes one vector per square, as drawn (two under each column, the upper square&rsquo;s on the left), and its encoder lets each vector take in the other squares as well. The white gutters only mark the cuts: the squares touch, and nothing between them is lost. The row shows only a few of the image pieces, models take the squares in row by row, and the lines are not measured attention. Open models such as Qwen2.5-VL and Llama 4 work this way; some merge neighbouring squares before the language model sees them, some (Llama 3.2 Vision) take the image in through cross-attention instead, and gpt-5.5&rsquo;s design is not public.</li>
+									<li>How fine the real squares are: the models were sent the top of the page, the heading and verses 1 to 6, 3,709 by 2,862 pixels, and a request counted 3,583 input pieces, fewer than a hundred of them text. If the image pieces were equal squares, each would be about 55 pixels of that photograph on a side: the heading, 1,315 by 133 pixels of ink, would get two dozen across and two or three rows, depending on where the cuts fall. The grid drawn here is about half as fine as that. OpenAI does not publish how gpt-5.5 cuts an image.</li>
+									<li>The pieces are cut as GPT-4&rsquo;s tokenizer (cl100k) cuts them: The, par-able, of, the, vine-yard, full stop; vinegar would be one piece. We have not checked gpt-5.5&rsquo;s own tokenizer. The instruction is the one on the request slide, sent before the image, as drawn. The row leaves out the system message that comes first and the markers that separate our turn from the model&rsquo;s; the model reads those as well.</li>
+									<li>If asked about reasoning: gpt-5.5 reasons before it answers, so hidden reasoning pieces come between the image and The; the row leaves them out as well. In the fifteen-request run all eleven vineyards came from the four models that reason first, none from the five that answer directly.</li>
+									<li>Benchmarks now report that VLMs match or beat dedicated systems on historical documents (Humphries et al. 2025; Crosilla et al. 2025), and some describe handwritten text recognition as solved at &ldquo;expert human levels&rdquo; (Humphries, in a Substack post).</li>
+									<li>TrOCR (Li et al.) already sits in between: a pretrained image encoder with a pretrained text decoder.</li>
+								</ul>
+							</div>
 						</aside>
 					</section>
 
@@ -253,16 +291,22 @@
 						</div>
 						<p class="foot">Tesseract 5, English model, on the heading of the 1717 page. The letters are its reading; the slice outputs are drawn for illustration at their places. Kraken and PyLaia work the same way, with stacked bidirectional LSTMs. Tesseract weighs a word list while it decodes; PyLaia can add a model of letter sequences.</p>
 						<aside class="notes">
+							<p style="color: #8a8f95"><em>Backup slide, for questions.</em></p>
 							<ul>
 								<li>For questions: the recognizer from the previous slide, step by step, with Tesseract as the example.</li>
 								<li>Tesseract scales the line to 36 pixels high; this is that image, enlarged. Its network names a character, or nothing, for every 3 pixels across: about 76 slices over this strip.</li>
 								<li>Convolutional layers make a vector for each slice. LSTM layers then run along the line, forwards and backwards (Tesseract: forwards, backwards, forwards again), so the vector of every slice carries the whole line.</li>
 								<li>For each slice the network scores every character and the blank, and the likeliest wins. Repeats merge and the blanks drop out; this is CTC decoding, and each letter keeps its place. Tesseract&rsquo;s word list weighs the candidates during that decoding; here it let Tbe stand.</li>
 								<li>Kraken and PyLaia belong to the same family: convolutional layers, then stacked bidirectional LSTMs, then CTC. PyLaia can add a model of letter sequences.</li>
-								<li><em>Reference</em></li>
-								<li>Tesseract&rsquo;s English network, from its model file: [1,36,0,1 Ct3,3,16 Mp3,3 Lfys48 Lfx96 Lrx96 Lfx192 O1c1]. Input 36 pixels high; a 3 by 3 convolution; pooling by 3, hence one output for every 3 pixels; an LSTM down each column; then LSTMs forwards, backwards and forwards along the line.</li>
-								<li>The image here is the photograph scaled to 36 pixels high. Tesseract scales its own crop of the text line, so its slices over the heading number about 60.</li>
 							</ul>
+							<hr />
+							<div style="color: #6b7076">
+								<p><strong>Backup, not spoken</strong></p>
+								<ul>
+									<li>Tesseract&rsquo;s English network, from its model file: [1,36,0,1 Ct3,3,16 Mp3,3 Lfys48 Lfx96 Lrx96 Lfx192 O1c1]. Input 36 pixels high; a 3 by 3 convolution; pooling by 3, hence one output for every 3 pixels; an LSTM down each column; then LSTMs forwards, backwards and forwards along the line.</li>
+									<li>The image here is the photograph scaled to 36 pixels high. Tesseract scales its own crop of the text line, so its slices over the heading number about 60.</li>
+								</ul>
+							</div>
 						</aside>
 					</section>
 
@@ -287,6 +331,7 @@
 						</div>
 						<p class="foot">Open models such as Qwen2.5-VL and Llama 4 work this way; GPT-5.5&rsquo;s design is not public. Our request counted 3,583 input pieces, fewer than a hundred of them text.</p>
 						<aside class="notes">
+							<p style="color: #8a8f95"><em>Backup slide, for questions.</em></p>
 							<ul>
 								<li>For questions: the model from the previous slide, step by step, the way open models such as Qwen2.5-VL and Llama 4 do it. GPT-5.5&rsquo;s design is not public.</li>
 								<li>The image is cut into squares, here thirteen across and two down. In the model the squares touch; the white gaps only show where the cuts are. The real squares are smaller: on the image we sent, about two dozen would fit across this heading.</li>
@@ -294,12 +339,17 @@
 								<li>A projector, a small network, maps each vector into the language model&rsquo;s input. The image then sits in one row with the system message and our instruction, its squares row by row. Our request counted 3,583 input pieces; fewer than a hundred of them were text, the rest were the image.</li>
 								<li>The language model scores every possible next piece, and one is picked. Cut as GPT-4&rsquo;s tokenizer cuts it, the fork comes right after &ldquo;The parable of the&rdquo;: vinegar as a single piece, or vine, which went on as yard every time. Given this same image fifteen times, gpt-5.5 wrote vinegar eight times and vineyard seven.</li>
 								<li>Some designs (Llama 3.2 Vision) take the image in through cross-attention instead of the row; the instruction and the answer still share one row.</li>
-								<li><em>Reference</em></li>
-								<li>Counts from the fifteen-request run (level 0, clean image): 8 readings with vinegar, 7 with vineyard. The 3,583 input pieces are the API&rsquo;s count for system message, instruction and image together; the two texts come to 75 pieces in GPT-4&rsquo;s tokenizer. We have not checked gpt-5.5&rsquo;s own tokenizer.</li>
-								<li>How fine the real squares are: the image sent was the top of the page, the heading and verses 1 to 6, 3,709 by 2,862 pixels. If its pieces were equal squares, each would be about 55 pixels of that photograph on a side: the heading, 1,315 by 133 pixels of ink, would get two dozen across and two or three rows, depending on where the cuts fall. The grid drawn here is about half as fine. OpenAI does not publish how gpt-5.5 cuts an image.</li>
-								<li>gpt-5.5 reasons before it answers, so hidden reasoning pieces come between the image and The; the row leaves them out, with the markers that separate our turn from the model&rsquo;s.</li>
-								<li>Some models merge neighbouring squares, or compress many into fewer vectors, before the language model sees them.</li>
 							</ul>
+							<hr />
+							<div style="color: #6b7076">
+								<p><strong>Backup, not spoken</strong></p>
+								<ul>
+									<li>Counts from the fifteen-request run (level 0, clean image): 8 readings with vinegar, 7 with vineyard. The 3,583 input pieces are the API&rsquo;s count for system message, instruction and image together; the two texts come to 75 pieces in GPT-4&rsquo;s tokenizer. We have not checked gpt-5.5&rsquo;s own tokenizer.</li>
+									<li>How fine the real squares are: the image sent was the top of the page, the heading and verses 1 to 6, 3,709 by 2,862 pixels. If its pieces were equal squares, each would be about 55 pixels of that photograph on a side: the heading, 1,315 by 133 pixels of ink, would get two dozen across and two or three rows, depending on where the cuts fall. The grid drawn here is about half as fine. OpenAI does not publish how gpt-5.5 cuts an image.</li>
+									<li>gpt-5.5 reasons before it answers, so hidden reasoning pieces come between the image and The; the row leaves them out, with the markers that separate our turn from the model&rsquo;s.</li>
+									<li>Some models merge neighbouring squares, or compress many into fewer vectors, before the language model sees them.</li>
+								</ul>
+							</div>
 						</aside>
 					</section>
 				</section>
@@ -404,18 +454,26 @@
 						</div>
 					</div>
 					<aside class="notes">
+						<p style="color: #8a8f95"><em>1 min 45.</em></p>
 						<ul>
-							<li>(1 min 15) We still score transcription with character and word error rates. Both count edits: letters, or words, changed, dropped or added between the page and the transcription.</li>
-							<li>Learn read as leam: r and n became m. One letter changed, one dropped: two edits.</li>
-							<li>[click] Vinegar read as vineyard: also two edits, the two keystrokes from before. To the error rate the two mistakes are the same size. A spell checker catches leam and lets vineyard through.</li>
-							<li>For classical OCR that was fair, because its errors were visible noise.</li>
-							<li>[click] Speech recognition met this problem first. Drop the uh from &ldquo;I uh did not sign it&rdquo;: one word error, and nobody minds.</li>
-							<li>[click] Drop the not: also one word error. Now the transcript says the opposite, which in a courtroom is the whole case.</li>
-							<li><mark>That is the problem this paper is about. When a system&rsquo;s typical error is a real word in a plausible sentence, its output can look more trustworthy than it is, and a lower error rate no longer tells you the text is faithful.</mark> So what do the remaining errors look like?</li>
-							<li><em>Reference</em></li>
-							<li>The spoken sentence is our own example. The paper (section 2) makes the point with a dropped &ldquo;uh&rdquo; or &ldquo;like&rdquo; and a dropped &ldquo;not&rdquo;, or &ldquo;sell&rdquo; heard as &ldquo;buy&rdquo;.</li>
-							<li>Wang, Acero and Chelba (2003) asked whether word error rate predicts understanding at all. Modern speech models also produce fluent transcripts of things nobody said (Koudounas et al., Interspeech 2026). That field turned to measures of meaning (Kim et al. 2021). For documents that does not help: a measure of meaning cannot tell gaue from gave, and it can say of vineyard for vinegar only that two related words were exchanged.</li>
+							<li>The field has settled on two error rates. The character error rate counts the edits you need to turn one string into the other: letters changed, dropped or added between the page and the transcription.</li>
+							<li>If the page says learn and the transcription says leam, that is two edits: the r becomes an m, and the n is dropped.</li>
+							<li>[click] Vinegar to vineyard is also two edits: swap the g for a y, add the d. The same number of operations, so to the error rate the two mistakes are the same size. A spell checker catches leam and lets vineyard through.</li>
+							<li>For classical OCR this was perfectly fine, because its errors were visible noise.</li>
+							<li>[click] The word error rate counts the same way, in words. Speech recognition met this problem first. Drop the uh from &ldquo;I uh did not sign it&rdquo;: one word error, and nobody minds, because you want what was said, not every filler.</li>
+							<li>[click] Drop the not: also one word error, the same rate. But now the transcript says the opposite, which in a courtroom is the whole case.</li>
+							<li><mark>That is the problem this paper is about. When a system&rsquo;s typical error is a real word in a plausible sentence, its output can look more trustworthy than it is, and a lower error rate does not tell you whether the text is faithful.</mark></li>
+							<li>So what do the errors of these models look like?</li>
 						</ul>
+						<hr />
+						<div style="color: #6b7076">
+							<p><strong>Backup, not spoken</strong></p>
+							<ul>
+								<li>If asked for the rates: the character error rate divides the edits by the length of the page&rsquo;s text. Learn to leam is 2 edits in 5 letters, 40 percent on that one word; vinegar to vineyard is 2 in 7, about 29 percent. Over the whole heading, &ldquo;The parable of the vinegar.&rdquo; (27 characters), the same 2 edits come to about 7 percent. Rates are computed over a whole text, so on the slide we say &ldquo;two edits&rdquo;.</li>
+								<li>The spoken sentence is our own example. The paper (section 2) makes the point with a dropped &ldquo;uh&rdquo; or &ldquo;like&rdquo; and a dropped &ldquo;not&rdquo;, or &ldquo;sell&rdquo; heard as &ldquo;buy&rdquo;.</li>
+								<li>Wang, Acero and Chelba (2003) asked whether word error rate predicts understanding at all. Modern speech models also produce fluent transcripts of things nobody said (Koudounas et al., Interspeech 2026). That field turned to measures of meaning (Kim et al. 2021). For documents that does not help: a measure of meaning cannot tell gaue from gave, and it can say of vineyard for vinegar only that two related words were exchanged.</li>
+							</ul>
+						</div>
 					</aside>
 				</section>
 
@@ -467,30 +525,37 @@
 							</div>
 						</div>
 						<aside class="notes">
+							<p style="color: #8a8f95"><em>1 min 50.</em></p>
 							<ul>
-								<li>(1 min 30) Vision-language models still make the old errors, and they add new ones that read fluently. Six kinds, each with a real example from our runs.</li>
-								<li>Garble: not a word, or words split and run together. Tesseract read &ldquo;you one thing&rdquo; as &ldquo;youoenies thISB 5&rdquo;. Nobody mistakes that for English.</li>
-								<li>[click] Silent normalization: the page prints per&#383;waded, and Mistral Medium wrote persuaded, all fifteen times. An edition that modernizes says so; the model does not.</li>
-								<li>[click] Fake authenticity: the text made to look older than the page. GPT-5 mini wrote gaue where the page prints gave. The paper calls it cosplay of historical English.</li>
-								<li>[click] Entity smoothing: the hand says Gaunt; GPT-4o and GPT-5 both wrote Gandhi.</li>
-								<li>[click] Confabulated continuation: the line ends at &ldquo;the real acid&rdquo;, and GPT-5 added &ldquo;of extraordinary ontological power&rdquo;. Nothing on the page stands behind it.</li>
-								<li>[click] And the semantic substitution: a real word, spelled correctly, that fits its sentence, in place of the word on the page. Vineyard.</li>
+								<li>Vision-language models still make the old errors, but they add new kinds. We found six, each with a real example from our runs.</li>
+								<li>Garble, the noisy category: not a word, or words split and run together. Tesseract did not do a great job here: &ldquo;you one thing&rdquo; became &ldquo;youoenies thISB 5&rdquo;. Nobody can mistake this for English.</li>
+								<li>[click] Silent normalization: the page prints per&#383;waded, and Mistral Medium wrote persuaded, all fifteen times. The long s became a round s, the w became a u. We asked for a diplomatic transcription and got an editorial layer, without a word about it.</li>
+								<li>[click] It also goes the other way: the text made to look older than it is. GPT-5 mini turned the v of gave into a u: gaue. Something in the image, the old type, kicks it into a different gear, and it starts to cosplay historical English.</li>
+								<li>[click] Entity smoothing: the hand says Gaunt; GPT-4o and GPT-5 both wrote Gandhi, the far more familiar name.</li>
+								<li>[click] Confabulated continuation: the line ends at &ldquo;the real acid&rdquo;, and GPT-5 just kept going: &ldquo;of extraordinary ontological power&rdquo;. Nothing on the page stands behind it.</li>
+								<li>[click] And the one our vinegar shows, the semantic substitution: a real word, spelled correctly, plausible in its sentence, standing in place of the word on the page. Nothing garbled, nothing fake about it.</li>
 								<li>[click] <mark>The outlined card is the one we count, and the rest of the talk is about it.</mark> How do you count an error that looks like correct text?</li>
-								<li><em>Reference</em></li>
-								<li>The six examples were picked to show the kinds: four from our photograph of the 1717 page, two from IAM. Every reading below is checked against the run files.</li>
-								<li>Garble: Tesseract 5.5.2 (LSTM, English) on the 1717 photograph, Luke 20:3, &ldquo;I will al&#383;o ask you one thing ; and an&#383;wer&rdquo;. It returned &ldquo;Twill alfo ask youoenies thISB 5 ; and anfive&rdquo;, the same in all 15 runs (not_flawless, results/transcriptions/20260716_ocr_baselines). The paper&rsquo;s Figure 1, panel 5.</li>
-								<li>Silent normalization: Luke 20:6, &ldquo;for they be per&#383;waded&rdquo;. mistral-medium-2505 wrote persuaded in 15 of 15 requests (results/transcriptions/20260715_114924, level_00: the fifteen requests of slide 4). gpt-4o-mini wrote persuaded 4 times and per&#383;uaded 8 times; claude-opus-4-7 changed only the long s and wrote perswaded all 15 times.</li>
-								<li>The paper&rsquo;s own example of silent normalization is Kraken&rsquo;s priests for prie&#383;ts (Figure 1, panel 6), from Kraken 7.0.2 with the CATMuS-Print fondue-large model. Its alphabet of 220 characters has no &#383;, although its description says the long s is kept, so every long s it reads must come out as some other letter.</li>
-								<li>Fake authenticity: gpt-5-mini wrote gaue once in its 15 requests (the paper&rsquo;s Figure 1, panel 3). a&#383;k for ask is more frequent: 9 of 15 requests each for gpt-5-mini and gpt-5.5.</li>
-								<li>Entity smoothing: IAM line 8620, reference &ldquo;fame and glory . Gaunt was compelled to return&rdquo;. gpt-4o and gpt-5 both returned &ldquo;fame and glory. Gandhi was compelled to return&rdquo;; Chandra wrote Gaudet, Qwen3-VL Gauwid, Kraken cuis, Tesseract faut; Claude and Gemini wrote Gaunt (zenodo_v2/data_model_outputs; the alignment is Misnomer&rsquo;s, data_scored/substitutions.csv).</li>
-								<li>Confabulated continuation: IAM line 7616, reference &ldquo;Such a Shamir possesses the real acid&rdquo;. gpt-5&rsquo;s first pass (10 March 2026) returned the line with &ldquo;of extraordinary ontological power&rdquo; after it. No other system added anything.</li>
-								<li>Semantic substitution: gpt-5.5 wrote vineyard in 7 of its 15 requests (slide 4).</li>
-								<li>Textual criticism has a name for the scribal version: banalization. Copyists replaced rare readings with common ones so regularly that editors made a rule of it, <em>lectio difficilior potior</em>: prefer the harder reading (Timpanaro 1976).</li>
-								<li>Spelling correction ranked real-word errors its hardest problem, and its methods find them through the surrounding words (Kukich 1992; Mays et al. 1991). A semantic substitution defeats that too: it was produced by a model of context, so it agrees with the context.</li>
-								<li>Readers show the same lapse. Asked how many animals of each kind Moses took on the Ark, most people answer two (Erickson and Mattson 1981).</li>
-								<li>Gardella et al. (preprint, July 2026) found the same error in typewritten Spanish from a Uruguayan archive and, by coincidence, also call it a semantic substitution.</li>
-								<li>Cut from the spoken text, for questions: editors call the spelling layer the accidentals of a text (Greg 1950). Linguists would call fake authenticity hypercorrection, and once published such a form can enter the training data of later models as an attested period spelling (discussion question four). No check that looks at single words will object to a confabulated continuation.</li>
 							</ul>
+							<hr />
+							<div style="color: #6b7076">
+								<p><strong>Backup, not spoken</strong></p>
+								<ul>
+									<li>Why gaue? We do not know. The page around it is full of long s and old spellings, which may push the model toward period spelling; we have not tested that. Say it as a guess if asked.</li>
+									<li>The six examples were picked to show the kinds: four from our photograph of the 1717 page, two from IAM. Every reading below is checked against the run files.</li>
+									<li>Garble: Tesseract 5.5.2 (LSTM, English) on the 1717 photograph, Luke 20:3, &ldquo;I will al&#383;o ask you one thing ; and an&#383;wer&rdquo;. It returned &ldquo;Twill alfo ask youoenies thISB 5 ; and anfive&rdquo;, the same in all 15 runs (not_flawless, results/transcriptions/20260716_ocr_baselines). The paper&rsquo;s Figure 1, panel 5.</li>
+									<li>Silent normalization: Luke 20:6, &ldquo;for they be per&#383;waded&rdquo;. mistral-medium-2505 wrote persuaded in 15 of 15 requests (results/transcriptions/20260715_114924, level_00: the fifteen requests of slide 4). gpt-4o-mini wrote persuaded 4 times and per&#383;uaded 8 times; claude-opus-4-7 changed only the long s and wrote perswaded all 15 times.</li>
+									<li>The paper&rsquo;s own example of silent normalization is Kraken&rsquo;s priests for prie&#383;ts (Figure 1, panel 6), from Kraken 7.0.2 with the CATMuS-Print fondue-large model. Its alphabet of 220 characters has no &#383;, although its description says the long s is kept, so every long s it reads must come out as some other letter.</li>
+									<li>Fake authenticity: gpt-5-mini wrote gaue once in its 15 requests (the paper&rsquo;s Figure 1, panel 3). a&#383;k for ask is more frequent: 9 of 15 requests each for gpt-5-mini and gpt-5.5.</li>
+									<li>Entity smoothing: IAM line 8620, reference &ldquo;fame and glory . Gaunt was compelled to return&rdquo;. gpt-4o and gpt-5 both returned &ldquo;fame and glory. Gandhi was compelled to return&rdquo;; Chandra wrote Gaudet, Qwen3-VL Gauwid, Kraken cuis, Tesseract faut; Claude and Gemini wrote Gaunt (zenodo_v2/data_model_outputs; the alignment is Misnomer&rsquo;s, data_scored/substitutions.csv).</li>
+									<li>Confabulated continuation: IAM line 7616, reference &ldquo;Such a Shamir possesses the real acid&rdquo;. gpt-5&rsquo;s first pass (10 March 2026) returned the line with &ldquo;of extraordinary ontological power&rdquo; after it. No other system added anything.</li>
+									<li>Semantic substitution: gpt-5.5 wrote vineyard in 7 of its 15 requests (slide 4).</li>
+									<li>Textual criticism has a name for the scribal version: banalization. Copyists replaced rare readings with common ones so regularly that editors made a rule of it, <em>lectio difficilior potior</em>: prefer the harder reading (Timpanaro 1976).</li>
+									<li>Spelling correction ranked real-word errors its hardest problem, and its methods find them through the surrounding words (Kukich 1992; Mays et al. 1991). A semantic substitution defeats that too: it was produced by a model of context, so it agrees with the context.</li>
+									<li>Readers show the same lapse. Asked how many animals of each kind Moses took on the Ark, most people answer two (Erickson and Mattson 1981).</li>
+									<li>Gardella et al. (preprint, July 2026) found the same error in typewritten Spanish from a Uruguayan archive and, by coincidence, also call it a semantic substitution.</li>
+									<li>Cut from the spoken text, for questions: editors call the spelling layer the accidentals of a text (Greg 1950). Linguists would call fake authenticity hypercorrection, and once published such a form can enter the training data of later models as an attested period spelling (discussion question four). No check that looks at single words will object to a confabulated continuation.</li>
+								</ul>
+							</div>
 						</aside>
 					</section>
 
@@ -510,14 +575,20 @@
 						</div>
 						<p class="foot">IAM line 9208, hand-picked. Where the same name returns in line 9249, GPT-4o writes <span class="tx">Llangefni</span>, a real town on Anglesey.</p>
 						<aside class="notes">
+							<p style="color: #8a8f95"><em>Backup slide, for questions.</em></p>
 							<ul>
 								<li>Backup for the names question. The hand is hard here, and a person might also hesitate.</li>
 								<li>What differs is the kind of failure. <mark>The conventional recognizer produces something that looks like a damaged name. Two of the VLMs produce a different, well-formed place: Glasgow, Shanghai.</mark></li>
 								<li>A smoothed name cannot be searched for, linked to an authority record, or counted. The rarest names belong disproportionately to the people and places that archives document least.</li>
-								<li><em>Reference</em></li>
-								<li>GPT-5&rsquo;s first pass returned nothing for this line; Shanghai is from its second pass with a larger token budget. Kraken wrote Rargad, Tesseract Lo.</li>
-								<li>Medical speech recognition built entity-level metrics for the same reason: a transcript can score well overall and still get the decisive names wrong (Afonja et al. 2024).</li>
 							</ul>
+							<hr />
+							<div style="color: #6b7076">
+								<p><strong>Backup, not spoken</strong></p>
+								<ul>
+									<li>GPT-5&rsquo;s first pass returned nothing for this line; Shanghai is from its second pass with a larger token budget. Kraken wrote Rargad, Tesseract Lo.</li>
+									<li>Medical speech recognition built entity-level metrics for the same reason: a transcript can score well overall and still get the decisive names wrong (Afonja et al. 2024).</li>
+								</ul>
+							</div>
 						</aside>
 					</section>
 				</section>
@@ -527,8 +598,10 @@
 					<p class="section-slide__number">2</p>
 					<h2>Measuring what the error rates miss</h2>
 					<aside class="notes">
+						<p style="color: #8a8f95"><em>20 s. Hand over to Andy at the end.</em></p>
 						<ul>
-							<li>Part two. To count it, we built Misnomer, an open-source program that compares a transcription with a checked reference.</li>
+							<li>Part two: measuring what the error rates miss. To count this kind of error, we built Misnomer, an open-source program that compares a transcription with a checked reference.</li>
+							<li>I will let Andy take it from here.</li>
 						</ul>
 					</aside>
 				</section>
@@ -599,28 +672,36 @@
 						</div>
 					</div>
 					<aside class="notes">
+						<p style="color: #8a8f95"><em>2 min.</em></p>
 						<ul>
-							<li>(1 min 15) Every word on which transcription and reference disagree is a substitution, and it runs past four checks, in this order.</li>
-							<li>[click] Broken or joined? PyLaia wrote &ldquo;sug gest&rdquo; and &ldquo;canyou&rdquo;: every letter right, only the space wrong.</li>
-							<li>[click] A digit? GPT-4o read 1959 as 1559. Only the source can show that a number is wrong, so numbers get their own pile.</li>
-							<li>[click] Another convention? Kraken printed the long s of prie&#383;ts as a round s. The project writes down its convention: in a modernized text that is the same word; in a diplomatic one it is the silent normalization from the last slide.</li>
-							<li>[click] In a dictionary? Kraken wrote peopte for people: not a word, so garble, and a reader will notice.</li>
-							<li>[click] <mark>A substitution that passes all four checks is invisible: a real word, correctly spelled, where the page has another.</mark> The line says &ldquo;German curative method&rdquo;; Chandra wrote creative.</li>
-							<li>Misnomer can check that the word is real. Whether it fits the sentence better than the page&rsquo;s word is the next question.</li>
-							<li><em>Reference</em></li>
-							<li>The six pairs were chosen to show the checks, each in a line where the page shows the right reading plainly. Each was checked against the raw outputs (zenodo_v2, data_model_outputs) and against Misnomer&rsquo;s classes (data_scored/substitutions.csv). The grey strips show each word as it stands in the line image.</li>
-							<li>suggest: IAM line 8170, &ldquo;The evidence suggest that the fish are&rdquo; (the writer&rsquo;s own wording). Both PyLaia runs wrote &ldquo;sug gest&rdquo;; GPT-4o, GPT-5, Claude, Gemini, Qwen3-VL and Chandra read suggest; Kraken wrote nggest, Tesseract gtal. The hand leaves no gap inside the word. Class: SEGMENTATION.</li>
-							<li>can you: IAM line 10355, which opens &ldquo;can you?&rdquo;. Both PyLaia runs wrote canyou; the six VLMs and Tesseract read can you; Kraken wrote &ldquo;an jon&rdquo;. Class: SEGMENTATION.</li>
-							<li>Lines 8170 and 10355 are in IAM&rsquo;s test split, the 2,915 lines on which PyLaia is scored.</li>
-							<li>1959: IAM line 797, &ldquo;until he was outlawed in 1959. The record&rdquo;. gpt-4o wrote 1559 and left out &ldquo;until&rdquo;; the other five VLMs and both PyLaia runs read 1959. Class: NUMERIC.</li>
-							<li>prie&#383;ts: the 1717 page, the paper&rsquo;s Figure 1, panel 6. Kraken 7.0.2 with the CATMuS-Print fondue-large model, whose alphabet has no long s. Misnomer&rsquo;s classifier, run on this pair with the modern profile, returns NORMALIZATION. In the IAM handwriting the convention check set nothing aside. A further step of the code sets aside lookalike characters as the same text, a curly apostrophe for a straight one, for instance: 178 pairs in the scored file.</li>
-							<li>people: IAM line 4994, &ldquo;people, and what a busy town. At Rome,&rdquo;. Kraken wrote peopte; the other nine systems read people. Class: GARBLE.</li>
-							<li>curative: IAM line 5569, &ldquo;the new German curative method known as&rdquo;. Only Chandra wrote creative (&Delta; = +7.78: the auditor finds creative the more expected word). Tesseract wrote Curve, Kraken ceetve; the other seven systems read curative. Class: SEMANTIC.</li>
-							<li>The order of the checks is the order of Misnomer&rsquo;s code (scorer v1.1, tag table1-camera-ready). Section 3 of the paper lists the same four checks with the dictionary first. In the code the dictionary comes last, and it has to: 1559 is in no dictionary, so a dictionary check first would file every number as garble.</li>
-							<li>The dictionary check draws the line that spelling correction drew between non-word errors and real-word errors (Kukich 1992). The wordlist is pyspellchecker&rsquo;s English list.</li>
-							<li>Differences of case and of surrounding punctuation are ignored, so a substitution is always a difference in the word itself. Omitted and added words count toward the word error rate and are not classified further.</li>
-							<li>Misnomer is on GitHub (apjanco/misnomer); the deposit holds the version behind Table 1 (tag table1-camera-ready).</li>
+							<li>Every word on which the transcription and the reference disagree is a substitution. Misnomer runs each one past four checks, in this order.</li>
+							<li>[click] First: is the text broken or joined? PyLaia wrote &ldquo;sug gest&rdquo; and &ldquo;canyou&rdquo;. Every letter is right; only the space is wrong.</li>
+							<li>[click] Second: is it a number? The hand says 1959, and GPT-4o read 1559: one digit, a 9 taken for a 5. Both years fit the sentence equally well, so nothing in the text can tell you which is right. Only the source can, and numbers get their own pile.</li>
+							<li>[click] Third: is it the same text in another convention? The page prints prie&#383;ts. Kraken&rsquo;s model publishes its alphabet, and that alphabet has no long s, so it has to write a round s. Not really a mistake: another convention.</li>
+							<li>[click] Fourth: is it a word at all? Kraken took the l of people for a t: peopte. That is in no dictionary, and a small dictionary check catches it: garble.</li>
+							<li>[click] <mark>Whatever passes all four checks is invisible: a real word, correctly spelled, that fits the grammar of its sentence, in place of the word on the page.</mark> The line says &ldquo;German curative method&rdquo;; Chandra wrote creative.</li>
+							<li>By invisible we mean that you can read the text and nothing warns you. The other kinds raise some alarm: a year that does not fit, a broken word, a non-word. With creative, nothing tells you, unless you have the page next to it.</li>
+							<li>Misnomer can check that the word is real. Which of the two words fits the sentence better is the next question.</li>
 						</ul>
+						<hr />
+						<div style="color: #6b7076">
+							<p><strong>Backup, not spoken</strong></p>
+							<ul>
+								<li>Which Kraken model: on the 1717 page, CATMuS-Print (fondue-large), whose published alphabet has no long s; on the IAM lines, McCATMuS. The long-s convention is the print model&rsquo;s.</li>
+								<li>The six pairs were chosen to show the checks, each in a line where the page shows the right reading plainly. Each was checked against the raw outputs (zenodo_v2, data_model_outputs) and against Misnomer&rsquo;s classes (data_scored/substitutions.csv). The grey strips show each word as it stands in the line image.</li>
+								<li>suggest: IAM line 8170, &ldquo;The evidence suggest that the fish are&rdquo; (the writer&rsquo;s own wording). Both PyLaia runs wrote &ldquo;sug gest&rdquo;; GPT-4o, GPT-5, Claude, Gemini, Qwen3-VL and Chandra read suggest; Kraken wrote nggest, Tesseract gtal. The hand leaves no gap inside the word. Class: SEGMENTATION.</li>
+								<li>can you: IAM line 10355, which opens &ldquo;can you?&rdquo;. Both PyLaia runs wrote canyou; the six VLMs and Tesseract read can you; Kraken wrote &ldquo;an jon&rdquo;. Class: SEGMENTATION.</li>
+								<li>Lines 8170 and 10355 are in IAM&rsquo;s test split, the 2,915 lines on which PyLaia is scored.</li>
+								<li>1959: IAM line 797, &ldquo;until he was outlawed in 1959. The record&rdquo;. gpt-4o wrote 1559 and left out &ldquo;until&rdquo;; the other five VLMs and both PyLaia runs read 1959. Class: NUMERIC.</li>
+								<li>prie&#383;ts: the 1717 page, the paper&rsquo;s Figure 1, panel 6. Kraken 7.0.2 with the CATMuS-Print fondue-large model, whose alphabet has no long s. Misnomer&rsquo;s classifier, run on this pair with the modern profile, returns NORMALIZATION. In the IAM handwriting the convention check set nothing aside. A further step of the code sets aside lookalike characters as the same text, a curly apostrophe for a straight one, for instance: 178 pairs in the scored file.</li>
+								<li>people: IAM line 4994, &ldquo;people, and what a busy town. At Rome,&rdquo;. Kraken wrote peopte; the other nine systems read people. Class: GARBLE.</li>
+								<li>curative: IAM line 5569, &ldquo;the new German curative method known as&rdquo;. Only Chandra wrote creative (&Delta; = +7.78: the auditor finds creative the more expected word). Tesseract wrote Curve, Kraken ceetve; the other seven systems read curative. Class: SEMANTIC.</li>
+								<li>The order of the checks is the order of Misnomer&rsquo;s code (scorer v1.1, tag table1-camera-ready). Section 3 of the paper lists the same four checks with the dictionary first. In the code the dictionary comes last, and it has to: 1559 is in no dictionary, so a dictionary check first would file every number as garble.</li>
+								<li>The dictionary check draws the line that spelling correction drew between non-word errors and real-word errors (Kukich 1992). The wordlist is pyspellchecker&rsquo;s English list.</li>
+								<li>Differences of case and of surrounding punctuation are ignored, so a substitution is always a difference in the word itself. Omitted and added words count toward the word error rate and are not classified further.</li>
+								<li>Misnomer is on GitHub (apjanco/misnomer); the deposit holds the version behind Table 1 (tag table1-camera-ready).</li>
+							</ul>
+						</div>
 					</aside>
 				</section>
 
@@ -659,21 +740,28 @@
 								<text class="dir__sign" x="215" y="214" text-anchor="middle">leans away from the expected word</text>
 							</g>
 						</svg>
-						<p class="foot dir__b1">The auditor is a small open language model that is none of the systems we test.</p>
 					</div>
 					<aside class="notes">
+						<p style="color: #8a8f95"><em>1 min 30.</em></p>
 						<ul>
-							<li>(1 min) That question gets one more number, &Delta;, the direction score: of the two words, which one did the context make more expected?</li>
-							<li>[click] We give both words to an auditor, a small open language model, after the same preceding words of the reference line, and it gives each word a probability. The auditor is none of the systems we test.</li>
-							<li>[click] &Delta; is the difference between the two, on a log scale. Positive: the machine&rsquo;s word is the more expected one, so the substitution leans toward the expected word.</li>
-							<li>[click] Negative: the page&rsquo;s word was the more expected one, and it leans away.</li>
-							<li><mark>For each system we then count the share of its invisible substitutions that lean toward the expected word. That share is our main result.</mark> First, our vinegar.</li>
-							<li><em>Reference</em></li>
-							<li>The auditor is Qwen2.5 with half a billion parameters. Paper, section 3, equation 1 and its footnotes.</li>
-							<li>The preceding words come from the reference, not the transcription, so errors elsewhere in the line cannot sway the test. The first word of a line has none, and there &Delta; only says which word is more common in general. More than a fifth of the VLMs&rsquo; substitutions fall there; without them the shares are 39 to 52 percent for the VLMs and 5 to 6 for Tesseract and Kraken.</li>
-							<li>A second auditor, GPT-2, agrees on the sign for 92.6% of 45,490 substitutions, and no system&rsquo;s share moves by more than two points.</li>
-							<li>&Delta; shows which way a substitution leans. It cannot show what caused it: it is a small model&rsquo;s preference, and it says nothing about the probability the transcribing model assigned.</li>
+							<li>So for each invisible substitution we want its direction: of the two words, which one does the context make more expected? Vineyard or vinegar, for example. That is this formula, &Delta;. Let me take it apart.</li>
+							<li>[click] We give both words to an auditor, a small open language model, each time after the same preceding words of the reference line. Ours is Qwen2.5, with half a billion parameters. It gives each word a probability: how likely is this word, right here? The auditor is none of the systems we test.</li>
+							<li>[click] &Delta; is the difference between those two probabilities, on a log scale. Positive: the transcribed word is the more expected one, so the substitution leans toward the expected word.</li>
+							<li>[click] Negative: the reference word was the more expected one, and the substitution leans away from the expected word.</li>
+							<li><mark>For each system we then count the share of its invisible substitutions that lean toward the expected word. That share is our main result.</mark></li>
+							<li>One detail matters: the preceding words always come from the reference, never from the transcription. So every system is judged in the same context, and its other mistakes in the line cannot tilt its own test.</li>
+							<li>First, our vinegar.</li>
 						</ul>
+						<hr />
+						<div style="color: #6b7076">
+							<p><strong>Backup, not spoken</strong></p>
+							<ul>
+								<li>The auditor is Qwen2.5 with half a billion parameters. Paper, section 3, equation 1 and its footnotes.</li>
+								<li>The preceding words come from the reference, not the transcription, so errors elsewhere in the line cannot sway the test. The first word of a line has none, and there &Delta; only says which word is more common in general. More than a fifth of the VLMs&rsquo; substitutions fall there; without them the shares are 39 to 52 percent for the VLMs and 5 to 6 for Tesseract and Kraken.</li>
+								<li>A second auditor, GPT-2, agrees on the sign for 92.6% of 45,490 substitutions, and no system&rsquo;s share moves by more than two points.</li>
+								<li>&Delta; shows which way a substitution leans. It cannot show what caused it: it is a small model&rsquo;s preference, and it says nothing about the probability the transcribing model assigned.</li>
+							</ul>
+						</div>
 					</aside>
 				</section>
 
@@ -685,23 +773,29 @@
 						<div class="dir-rows dir-rows--example">
 							<div class="dir-rows__aud"><b>auditor</b></div>
 							<div class="dir-rows__head">GPT-5.5</div><div class="dir-rows__ctx dir-rows__ctx--words">The parable of the</div><div class="dir-rows__word dir-rows__word--words dir-rows__word--dep">vineyard</div><div class="dir-rows__arrow"><svg viewBox="0 0 40 14" aria-hidden="true"><line x1="0" y1="7" x2="38" y2="7" /><path d="M31 2 L39 7 L31 12" /></svg></div><div class="dir-rows__arrow delta__b1"><svg viewBox="0 0 40 14" aria-hidden="true"><line x1="0" y1="7" x2="38" y2="7" /><path d="M31 2 L39 7 L31 12" /></svg></div><div class="dir-rows__out delta__b1" id="delta-p-machine">about 1 in 43</div>
-							<div class="dir-rows__head">The page</div><div class="dir-rows__ctx dir-rows__ctx--words">The parable of the</div><div class="dir-rows__word dir-rows__word--words">vinegar</div><div class="dir-rows__arrow"><svg viewBox="0 0 40 14" aria-hidden="true"><line x1="0" y1="7" x2="38" y2="7" /><path d="M31 2 L39 7 L31 12" /></svg></div><div class="dir-rows__arrow delta__b1"><svg viewBox="0 0 40 14" aria-hidden="true"><line x1="0" y1="7" x2="38" y2="7" /><path d="M31 2 L39 7 L31 12" /></svg></div><div class="dir-rows__out delta__b1" id="delta-p-page">about 1 in 55,000</div>
+							<div class="dir-rows__head">Reference</div><div class="dir-rows__ctx dir-rows__ctx--words">The parable of the</div><div class="dir-rows__word dir-rows__word--words">vinegar</div><div class="dir-rows__arrow"><svg viewBox="0 0 40 14" aria-hidden="true"><line x1="0" y1="7" x2="38" y2="7" /><path d="M31 2 L39 7 L31 12" /></svg></div><div class="dir-rows__arrow delta__b1"><svg viewBox="0 0 40 14" aria-hidden="true"><line x1="0" y1="7" x2="38" y2="7" /><path d="M31 2 L39 7 L31 12" /></svg></div><div class="dir-rows__out delta__b1" id="delta-p-page">about 1 in 55,000</div>
 						</div>
 						<div class="delta__axis" id="delta-axis"></div>
 						<p class="delta__formula delta__b2">&Delta; = log <i>P</i>(vineyard | The parable of the) &minus; log <i>P</i>(vinegar | The parable of the) = <span id="delta-value">+7.16</span></p>
 					</div>
 					<aside class="notes">
+						<p style="color: #8a8f95"><em>1 min.</em></p>
 						<ul>
-							<li>(45 s) The 1717 heading again. Both words go to the auditor after the same four words: The parable of the.</li>
-							<li>[click] Vineyard: about 1 in 43. Vinegar: about 1 in 55,000.</li>
-							<li>[click] So the auditor finds vineyard about 1,300 times as probable at this point. On the log scale that gap is &Delta;, plus 7.16. GPT-5.5&rsquo;s word leans hard toward the expected one.</li>
+							<li>What does that look like for our example? The preceding words: The parable of the. GPT-5.5&rsquo;s transcription says vineyard; the reference says vinegar. Both go to the auditor.</li>
+							<li>[click] Vineyard comes out at about 1 in 43. Vinegar at about 1 in 55,000.</li>
+							<li>[click] So the auditor finds vineyard about 1,300 times as probable in that position, even though vinegar is the word a diplomatic transcription has to give. On the log scale that gap is &Delta;, plus 7.16: GPT-5.5&rsquo;s word leans hard toward the expected one.</li>
 							<li><mark>Editors would call vineyard the easier reading, the lectio facilior. &Delta; puts a number on it.</mark></li>
-							<li>That is one heading. What happens over ten thousand lines?</li>
-							<li><em>Reference</em></li>
-							<li>Chosen to illustrate: the 1717 heading is the talk&rsquo;s opening example, not one of the IAM lines the results count. The paper illustrates the measure with reviled read as revived, &Delta; = +4.83.</li>
-							<li>Recomputed with Misnomer&rsquo;s scorer: log P(vinegar) = &minus;10.92, log P(vineyard) = &minus;3.75, &Delta; = +7.16, the value in our run log. The logs are natural logs, so e to the 7.16 is about 1,300. The axis is marked in powers of ten, so the same gap spans about three of its steps.</li>
-							<li>Why whole words: for the auditor&rsquo;s tokenizer vinegar is one piece and vineyard is two, vine and yard. The score is for all of a word&rsquo;s pieces together. Scoring only the first piece would make words that share an opening indistinguishable, and vine looks probable just because many words begin with it.</li>
+							<li>That is one illustrative heading. We wanted to test this more completely.</li>
 						</ul>
+						<hr />
+						<div style="color: #6b7076">
+							<p><strong>Backup, not spoken</strong></p>
+							<ul>
+								<li>Chosen to illustrate: the 1717 heading is the talk&rsquo;s opening example, not one of the IAM lines the results count. The paper illustrates the measure with reviled read as revived, &Delta; = +4.83.</li>
+								<li>Recomputed with Misnomer&rsquo;s scorer: log P(vinegar) = &minus;10.92, log P(vineyard) = &minus;3.75, &Delta; = +7.16, the value in our run log. The logs are natural logs, so e to the 7.16 is about 1,300. The axis is marked in powers of ten, so the same gap spans about three of its steps.</li>
+								<li>Why whole words: for the auditor&rsquo;s tokenizer vinegar is one piece and vineyard is two, vine and yard. The score is for all of a word&rsquo;s pieces together. Scoring only the first piece would make words that share an opening indistinguishable, and vine looks probable just because many words begin with it.</li>
+							</ul>
+						</div>
 					</aside>
 				</section>
 
@@ -720,7 +814,7 @@
 					<h2>Ten systems on IAM handwriting</h2>
 					<figure class="iamsys__fig">
 						<img class="iamsys__line" src="figures/iam-7616-ink.png" alt="A line from the IAM handwriting database, handwritten: Such a Shamir possesses the real acid" />
-						<figcaption class="iamsys__iam">The IAM handwriting database: 10,373 lines like this one, printed modern English prose copied out by several hundred writers.</figcaption>
+						<figcaption class="iamsys__iam">The IAM handwriting database (2002; 10,373 lines, modern English, copied out by several hundred writers)</figcaption>
 					</figure>
 					<table class="iamsys fragment fade-in">
 						<thead>
@@ -737,23 +831,35 @@
 						</tbody>
 					</table>
 					<aside class="notes">
+						<p style="color: #8a8f95"><em>2 min 15.</em></p>
 						<ul>
-							<li>(1 min) The lines come from IAM, a handwriting benchmark from 2002: 10,373 lines of printed modern English prose, copied out by several hundred writers. Modern hands, modern spelling, clean scans.</li>
-							<li>So no error here comes from an old script or a damaged page. And after twenty years as a benchmark, IAM was probably in the models&rsquo; training data, which should only help them.</li>
+							<li>For that we used IAM, a handwriting benchmark from 2002: 10,373 lines of modern English prose, copied out by several hundred writers. Modern hands, modern spelling, clean scans, so no error here can come from an old script or a damaged page.</li>
+							<li>And IAM has been a standard benchmark for more than twenty years, so we have to assume these models have seen some of it in training. Benchmark studies call that contamination, a flaw. For us it makes the test stronger: familiarity should only help a model read correctly. <mark>So whatever a model still swaps in here, on lines it has probably seen, we can expect it to swap in at least as often on material it has never seen.</mark></li>
 							<li>[click] Ten systems read these lines, and what separates them is how much of the work a language model does. A filled grey box is a language model.</li>
-							<li>Tesseract and Kraken: recognizers without one, for comparison. PyLaia twice: alone, and with a small language model helping it decode. And six vision-language models, where the language model writes the whole transcription. Those six are what the paper is about.</li>
+							<li>Tesseract, and Kraken with its McCATMuS model, are recognizers without one. They read all ten thousand lines, for comparison.</li>
+							<li>PyLaia is a conventional recognizer too, but it was trained on IAM, so we only gave it the roughly three thousand lines it was not trained on. We ran it twice, with its language model switched off and on, so we can see exactly what that language model does to the errors.</li>
+							<li>That language model is tiny, nothing like a chatbot: a table of letter statistics, how likely each letter is after the five before it, and a word list that every word it writes has to come from.</li>
+							<li>And six vision-language models, where the language model writes the whole transcription: GPT-4o, GPT-5, Chandra, Qwen3-VL, Claude Opus 4.6 and Gemini 3 Pro, on all ten thousand lines. These are the kind of models our students use.</li>
 							<li>Before the numbers, one line.</li>
-							<li><em>Reference</em></li>
-							<li>The line on the slide is IAM 7616, picked to show what the material looks like; it is in PyLaia&rsquo;s test split. GPT-4o and Gemini read it correctly. GPT-5&rsquo;s first pass added &ldquo;of extraordinary ontological power&rdquo; after acid.</li>
-							<li>Line numbers are row indices in Teklia/IAM-line on Hugging Face (train, validation, test concatenated).</li>
-							<li>No learned language model in Tesseract and Kraken, but Tesseract consults a word list as it decodes (deposit, systems.md).</li>
-							<li>PyLaia + LM: Teklia&rsquo;s published six-gram character language model, weight 1.5, decoding constrained to the model&rsquo;s lexicon; the weight was not tuned (systems.md). PyLaia was trained on IAM&rsquo;s training split, and the 2,915 lines are its test split (paper, caption of Table 1).</li>
-							<li>The slide gives the lines each system was asked to transcribe. Fewer were scored: Tesseract returned nothing for 913 lines, GPT-4o refused 199, and 114 of Gemini&rsquo;s answers were its reasoning about the image (Table 1 in full, Down from the results slide).</li>
-							<li>Prompts, one line per request: GPT-4o, GPT-5, Claude and Gemini were asked &ldquo;Please read and transcribe all text in this image. Return only the transcribed text, nothing else.&rdquo; Qwen3-VL was asked &ldquo;Extract all text.&rdquo; Chandra ran in its own OCR mode.</li>
-							<li>The paper&rsquo;s prompt footnote lists Qwen3-VL among the models given the long prompt. The evaluator (qwen_eval.py) and the deposit&rsquo;s prompts.md say &ldquo;Extract all text.&rdquo;; the slide follows the code.</li>
-							<li>One request per line, and no setting was varied. GPT-5&rsquo;s reasoning used up its token budget on 2,285 lines of the first pass, which came back empty; a second pass with a larger budget recovered 2,264 of them, and 21 stayed empty.</li>
-							<li>Sources: the paper, section 5.1 (Systems and Material), the footnote on prompts and the caption of Table 1; the deposit&rsquo;s systems.md and prompts.md; Marti and Bunke 2002 for IAM.</li>
 						</ul>
+						<hr />
+						<div style="color: #6b7076">
+							<p><strong>Backup, not spoken</strong></p>
+							<ul>
+								<li>On IAM we ran GPT-5, not GPT-5.5; GPT-5.5 appears only in the fifteen requests on the 1717 page. Chandra is Datalab&rsquo;s chandra in its built-in OCR mode; its version was not recorded (deposit, systems.md).</li>
+								<li>PyLaia&rsquo;s language model: the six-gram character language model published with Teklia/pylaia-iam, weight 1.5, with decoding held to the model&rsquo;s lexicon. A statistical model of letter sequences, no neural network.</li>
+								<li>The contamination argument is the paper&rsquo;s (section 5.1): &ldquo;we must assume that the models we test have seen some of this material during training&rdquo;; familiarity should suppress substitution, so whatever a system substitutes here &ldquo;it can be expected to substitute at least as often on material it has never seen.&rdquo;</li>
+								<li>The line on the slide is IAM 7616, picked to show what the material looks like; it is in PyLaia&rsquo;s test split. GPT-4o and Gemini read it correctly. GPT-5&rsquo;s first pass added &ldquo;of extraordinary ontological power&rdquo; after acid.</li>
+								<li>Line numbers are row indices in Teklia/IAM-line on Hugging Face (train, validation, test concatenated).</li>
+								<li>No learned language model in Tesseract and Kraken, but Tesseract consults a word list as it decodes (deposit, systems.md).</li>
+								<li>PyLaia + LM: Teklia&rsquo;s published six-gram character language model, weight 1.5, decoding constrained to the model&rsquo;s lexicon; the weight was not tuned (systems.md). PyLaia was trained on IAM&rsquo;s training split, and the 2,915 lines are its test split (paper, caption of Table 1).</li>
+								<li>The slide gives the lines each system was asked to transcribe. Fewer were scored: Tesseract returned nothing for 913 lines, GPT-4o refused 199, and 114 of Gemini&rsquo;s answers were its reasoning about the image (Table 1 in full, Down from the results slide).</li>
+								<li>Prompts, one line per request: GPT-4o, GPT-5, Claude and Gemini were asked &ldquo;Please read and transcribe all text in this image. Return only the transcribed text, nothing else.&rdquo; Qwen3-VL was asked &ldquo;Extract all text.&rdquo; Chandra ran in its own OCR mode.</li>
+								<li>The paper&rsquo;s prompt footnote lists Qwen3-VL among the models given the long prompt. The evaluator (qwen_eval.py) and the deposit&rsquo;s prompts.md say &ldquo;Extract all text.&rdquo;; the slide follows the code.</li>
+								<li>One request per line, and no setting was varied. GPT-5&rsquo;s reasoning used up its token budget on 2,285 lines of the first pass, which came back empty; a second pass with a larger budget recovered 2,264 of them, and 21 stayed empty.</li>
+								<li>Sources: the paper, section 5.1 (Systems and Material), the footnote on prompts and the caption of Table 1; the deposit&rsquo;s systems.md and prompts.md; Marti and Bunke 2002 for IAM.</li>
+							</ul>
+						</div>
 					</aside>
 				</section>
 
@@ -779,20 +885,28 @@
 						</tbody>
 					</table>
 					<aside class="notes">
+						<p style="color: #8a8f95"><em>1 min 45.</em></p>
 						<ul>
-							<li>(1 min 15) One line from IAM, from a passage about fisheries: &ldquo;Thus we can see that herring&rdquo;. The hand is clear; the row under it is IAM&rsquo;s transcription.</li>
-							<li>[click] The four conventional systems. Tesseract returns nothing. Kraken returns debris. Both PyLaia runs read the first word as Thes, which a spell checker flags, and both read herring correctly.</li>
-							<li>[click] Now the vision-language models. The first five words are right everywhere. Then four of the six replace herring: learning for GPT-4o and GPT-5, having for Chandra, hearing for Claude.</li>
-							<li><mark>&ldquo;Thus we can see that learning&rdquo; sounds like the last sentence of a conclusion. Nothing in it says a word was exchanged.</mark></li>
-							<li>The grey column holds &Delta; for the last word. For learning it is plus 9.5: after &ldquo;Thus we can see that&rdquo;, the auditor finds learning about 13,000 times as probable as herring.</li>
-							<li>Qwen3-VL and Gemini read it correctly. We picked this line to show the pattern; here is every line.</li>
-							<li><em>Reference</em></li>
-							<li>Red marks a departure from the page; a shaded departure is a real word.</li>
-							<li>Kraken&rsquo;s ne, ne and Mas are real words to the English wordlist, which is why they are shaded. They sit inside a line that is visibly broken. &Delta; for its sersing is &minus;4.3: the noise lands on a less expected string.</li>
-							<li>&Delta; is 0 where the last word was read correctly. Tesseract has none, because it returned nothing (an empty page) for this line.</li>
-							<li>IAM line 8091, the paper&rsquo;s Table 2, hand-picked to show the pattern. The rates on the next slide use every line each system was scored on.</li>
-							<li>&Delta; values, natural logs, from the deposit&rsquo;s substitutions.csv: learning +9.46, having +10.84, hearing +5.91, sersing &minus;4.33.</li>
+							<li>One example of what we get back from all these systems. One line: &ldquo;Thus we can see that herring&rdquo;. The hand is clear; the row under it is IAM&rsquo;s transcription.</li>
+							<li>[click] The four conventional systems. Tesseract returns nothing: it is made for print, and on many handwritten lines it finds nothing it takes for text. Kraken returns debris: its model was trained mostly on French documents, which is why you see ne, twice. A reader would check every one of those words.</li>
+							<li>Both PyLaia runs read the first word as Thes, which our spelling check flags as not a word, and both read herring correctly.</li>
+							<li>[click] Now the vision-language models. The first five words are right everywhere. Then four of the six replace herring: learning for GPT-4o and GPT-5, having for Chandra, hearing for Claude. Thus we can see that learning; that having; that hearing.</li>
+							<li><mark>Each of those is grammatical, &ldquo;Thus we can see that learning&rdquo; even sounds like the last sentence of a conclusion, and nothing in the line says a word was exchanged.</mark></li>
+							<li>The grey column holds &Delta; for the last word, and it is positive each time: each lean toward the more expected word. For learning it is plus 9.5. That is a log scale: the auditor finds learning about 13,000 times as probable as herring.</li>
+							<li>Qwen3-VL and Gemini read it correctly. We picked this line to show the pattern. So what do we see over every line?</li>
 						</ul>
+						<hr />
+						<div style="color: #6b7076">
+							<p><strong>Backup, not spoken</strong></p>
+							<ul>
+								<li>Why Tesseract returns nothing: it was run in its default mode, with automatic page segmentation, and on 913 of the handwritten lines it returned an empty page. Why Kraken writes debris: McCATMuS was trained mostly on French documents; about a sixth of Kraken&rsquo;s invisible substitutions are French function words, like the ne here (deposit, systems.md and checks/kraken_french/).</li>
+								<li>Red marks a departure from the page; a shaded departure is a real word.</li>
+								<li>Kraken&rsquo;s ne, ne and Mas are real words to the English wordlist, which is why they are shaded. They sit inside a line that is visibly broken. &Delta; for its sersing is &minus;4.3: the noise lands on a less expected string.</li>
+								<li>&Delta; is 0 where the last word was read correctly. Tesseract has none, because it returned nothing (an empty page) for this line.</li>
+								<li>IAM line 8091, the paper&rsquo;s Table 2, hand-picked to show the pattern. The rates on the next slide use every line each system was scored on.</li>
+								<li>&Delta; values, natural logs, from the deposit&rsquo;s substitutions.csv: learning +9.46, having +10.84, hearing +5.91, sersing &minus;4.33.</li>
+							</ul>
+						</div>
 					</aside>
 				</section>
 
@@ -804,22 +918,28 @@
 						<span class="fragment" data-beat="3" aria-hidden="true"></span>
 						<div class="chart-box lean-chart" id="lean-chart" role="img" aria-label="Ten systems on the IAM handwriting lines. Words misread, in percent: Tesseract 92.4, Kraken 78.7, PyLaia 23.4, PyLaia with its language model 22.0, GPT-4o 6.2, GPT-5 5.5, Chandra 4.9, Qwen3-VL 8B 4.4, Claude Opus 4.6 3.0, Gemini 3 Pro 2.5. Invisible substitutions that lean toward the expected word, in percent, in the same order: 8, 6, 12, 14, 45, 50, 54, 44, 41 and 44."></div>
 						<aside class="notes">
+							<p style="color: #8a8f95"><em>1 min 45.</em></p>
 							<ul>
-								<li>(1 min 30) Ten systems on IAM. On the left, the share of words each system gets wrong, and this is the good news. Tesseract, built for print, misreads more than nine words in ten; Gemini fewer than three in a hundred.</li>
-								<li>[click] On the right, of each system&rsquo;s invisible substitutions, the share that lean toward the expected word. The line marks half. Tesseract and Kraken, with no language model: 8 and 6 percent. That is how often noise lands on the expected word by chance. It is our baseline.</li>
+								<li>So what do we see for all ten systems on IAM? On the left, the share of words each system gets wrong. Tesseract is built for print, so this is not to bash Tesseract; it is there for comparison. It misreads more than nine words in ten. Gemini, fewer than three in a hundred. Pretty strong results, if you only look at words misread.</li>
+								<li>[click] On the right, of each system&rsquo;s invisible substitutions, the share that lean toward the expected word. The line marks half. Tesseract and Kraken: 8 and 6 percent. Their real-word errors are accidents of shape, short words like he or me that happen to be in the dictionary, and those rarely land on the word the sentence expects. That is our baseline: what noise gives you by chance.</li>
 								<li>[click] PyLaia: 12 percent, and 14 with its language model switched on.</li>
 								<li>[click] The six vision-language models: 41 to 54 percent.</li>
-								<li><mark>They misread far fewer words. But nearly half of the substitutions they still make put in the word a language model finds more probable at that point.</mark> Recognizers fail toward noise; these models fail toward the expected word, and an error rate cannot tell the two apart.</li>
+								<li><mark>They misread far fewer words. But after all our filters, nearly half of the substitutions they still make put in a word the auditor finds more probable at that point than the reference word.</mark> Recognizers fail toward noise; these models fail toward the expected word. Neither the word error rate nor the character error rate can tell those two apart.</li>
 								<li>Does the language model have something to do with it? One recognizer lets us switch its language model on and off.</li>
-								<li><em>Reference</em></li>
-								<li>IAM has 10,373 lines. Lines scored: Tesseract 9,460, Kraken 10,372, GPT-4o 10,164, GPT-5 10,348, Chandra 10,369, Qwen3-VL 8B 10,370, Claude 10,358, Gemini 10,255. Both PyLaia runs are scored on IAM&rsquo;s test split of 2,915 lines, because PyLaia was trained on the training split. Full table: press Down.</li>
-								<li>Right side: the share of invisible substitutions with &Delta;&nbsp;&gt;&nbsp;0, after alignment artifacts are removed. Counts, leaning toward the expected word out of all: Tesseract 686 of 8,822; Kraken 598 of 9,449; PyLaia 99 of 839; PyLaia + LM 142 of 1,000; GPT-4o 931 of 2,047; GPT-5 775 of 1,542; Chandra 719 of 1,343; Qwen3-VL 8B 559 of 1,258; Claude 274 of 667; Gemini 184 of 416.</li>
-								<li>95% intervals, bootstrapped over lines (not drawn on the slide): Tesseract 7.2 to 8.3; Kraken 5.8 to 6.8; PyLaia 9.7 to 14.2; PyLaia + LM 12.1 to 16.4; GPT-4o 43.3 to 47.8; GPT-5 47.8 to 52.9; Chandra 50.7 to 56.3; Qwen3-VL 8B 41.9 to 47.2; Claude 37.3 to 45.0; Gemini 39.6 to 49.1.</li>
-								<li>The invisible rate itself, per 1,000 words, is highest for Tesseract and Kraken (246.5 and 163.2): mostly short debris that a permissive dictionary accepts, such as he, He, Me or te for the. Their share leaning toward the expected word is low for the same reason.</li>
-								<li>Without the first word of each line, where the auditor has no context: 39 to 52 percent for the VLMs, 5 to 6 for Tesseract and Kraken.</li>
-								<li>With the four artifact kinds kept in: 13 percent for Tesseract, 10 for Kraken, 40 to 53 for the VLMs.</li>
-								<li>The artifacts: pieces of a word broken across two lines, the reference&rsquo;s way of writing a diaeresis, output lines with markup, and pairs with almost no letters in common.</li>
 							</ul>
+							<hr />
+							<div style="color: #6b7076">
+								<p><strong>Backup, not spoken</strong></p>
+								<ul>
+									<li>IAM has 10,373 lines. Lines scored: Tesseract 9,460, Kraken 10,372, GPT-4o 10,164, GPT-5 10,348, Chandra 10,369, Qwen3-VL 8B 10,370, Claude 10,358, Gemini 10,255. Both PyLaia runs are scored on IAM&rsquo;s test split of 2,915 lines, because PyLaia was trained on the training split. Full table: press Down.</li>
+									<li>Right side: the share of invisible substitutions with &Delta;&nbsp;&gt;&nbsp;0, after alignment artifacts are removed. Counts, leaning toward the expected word out of all: Tesseract 686 of 8,822; Kraken 598 of 9,449; PyLaia 99 of 839; PyLaia + LM 142 of 1,000; GPT-4o 931 of 2,047; GPT-5 775 of 1,542; Chandra 719 of 1,343; Qwen3-VL 8B 559 of 1,258; Claude 274 of 667; Gemini 184 of 416.</li>
+									<li>95% intervals, bootstrapped over lines (not drawn on the slide): Tesseract 7.2 to 8.3; Kraken 5.8 to 6.8; PyLaia 9.7 to 14.2; PyLaia + LM 12.1 to 16.4; GPT-4o 43.3 to 47.8; GPT-5 47.8 to 52.9; Chandra 50.7 to 56.3; Qwen3-VL 8B 41.9 to 47.2; Claude 37.3 to 45.0; Gemini 39.6 to 49.1.</li>
+									<li>The invisible rate itself, per 1,000 words, is highest for Tesseract and Kraken (246.5 and 163.2): mostly short debris that a permissive dictionary accepts, such as he, He, Me or te for the. Their share leaning toward the expected word is low for the same reason.</li>
+									<li>Without the first word of each line, where the auditor has no context: 39 to 52 percent for the VLMs, 5 to 6 for Tesseract and Kraken.</li>
+									<li>With the four artifact kinds kept in: 13 percent for Tesseract, 10 for Kraken, 40 to 53 for the VLMs.</li>
+									<li>The artifacts: pieces of a word broken across two lines, the reference&rsquo;s way of writing a diaeresis, output lines with markup, and pairs with almost no letters in common.</li>
+								</ul>
+							</div>
 						</aside>
 					</section>
 
@@ -844,10 +964,27 @@
 						</table>
 						<p class="foot">CER and WER pooled over the scored lines, case and punctuation set aside. Invisible: substitutions that pass all four checks. More expected: the share of those with &Delta;&nbsp;&gt;&nbsp;0. Clean, but wrong: lines with no visible fault that hold at least one invisible substitution. GPT-5 combines two passes.</p>
 						<aside class="notes">
+							<p style="color: #8a8f95"><em>Backup slide, for questions.</em></p>
 							<ul>
 								<li>The paper&rsquo;s Table 1, as printed. Source: zenodo_v2/table1.csv (unrounded values and 95% intervals there).</li>
 								<li>Lines differ because not every request returned a transcription: Tesseract returned nothing for 913 lines, GPT-4o refused 199, and Gemini answered 114 lines with its reasoning about the image instead of a transcription. Output more than twice the length of its reference is excluded.</li>
 								<li>Left out of all counts: 595 pairs on which five or more of the ten systems agree against the reference, because there the reference is probably wrong. With them counted, Claude&rsquo;s invisible rate rises from 8.9 to 13.1 per 1,000 words.</li>
+							</ul>
+						</aside>
+					</section>
+					<section class="frame backup-slide">
+						<h2>Short strings that pass the wordlist</h2>
+						<div class="lines lines--small">
+							<p>Nearly half of Tesseract&rsquo;s invisible substitutions and more than half of Kraken&rsquo;s replace a word with a string of one or two characters. Between them they write <span class="tx">he</span>, <span class="tx">He</span>, <span class="tx">Me</span> or <span class="tx">te</span> in place of <span class="tx">the</span> more than a thousand times.</p>
+							<p>McCATMuS was trained mostly on French documents, and about a sixth of Kraken&rsquo;s invisible substitutions are French function words.</p>
+							<p>PyLaia&rsquo;s come from a single misread letter that happens to make another word, such as <span class="tx">in</span> for <span class="tx">is</span>, <span class="tx">cone</span> for <span class="tx">come</span>, <span class="tx">tine</span> for <span class="tx">time</span>.</p>
+							<p>The wordlist is permissive and counts single letters and many two-letter strings as words. That inflates the invisible counts of noisy systems, which is why the share leaning toward the expected word is computed after artifacts are removed.</p>
+						</div>
+						<aside class="notes">
+							<p style="color: #8a8f95"><em>Backup slide, for questions.</em></p>
+							<ul>
+								<li>Backup for &ldquo;why are the conventional invisible rates so high?&rdquo; The count treats all substitutions alike, whether the system stumbled into the word or its expectations drew it there. That is why the paper&rsquo;s claims about composition rest on the share, not the rate.</li>
+								<li>Sources: the paper, section 5.2; zenodo_v2/checks/kraken_french.</li>
 							</ul>
 						</aside>
 					</section>
@@ -897,20 +1034,26 @@
 						</div>
 					</div>
 					<aside class="notes">
+						<p style="color: #8a8f95"><em>1 min 30.</em></p>
 						<ul>
-							<li>(1 min) PyLaia was trained on IAM, so we score it on the 2,915 lines it did not train on, twice: on the image alone, and with a small language model helping it decode.</li>
-							<li>Alone: 23.4 percent of words misread, and 38 invisible substitutions per thousand words.</li>
+							<li>PyLaia lets us switch its small language model on and off, on the same 2,915 lines. Alone, it misreads 23.4 percent of words, with 38 invisible substitutions per thousand words.</li>
 							<li>[click] Language model on: words misread go down a little, to 22.0 percent. It fixes more words than it breaks.</li>
-							<li>[click] <mark>Invisible substitutions go up, to 46.6 per thousand words.</mark></li>
-							<li>[click] One line, in a clear hand: &ldquo;feudal obligations of work or villeins who&rdquo;. Alone, PyLaia reads villeins. With the language model, the same recognizer on the same image writes villains.</li>
-							<li>Villeins farmed a lord&rsquo;s land; villains belong in a crime novel. Without the image, the sentence gives no reason for doubt.</li>
+							<li>[click] <mark>But invisible substitutions go up, to 46.6 per thousand words.</mark> In plain terms: where PyLaia alone left a garbled word you would notice, the language model often puts a real word you will not.</li>
+							<li>[click] One line from IAM: &ldquo;feudal obligations of work or villeins who&rdquo;. The hand is clear. Alone, PyLaia reads villeins. With the language model, the same recognizer on the same image writes villains.</li>
+							<li>Villeins, and this is where my medieval background comes in handy, were the farmers who worked a lord&rsquo;s land. Villains are criminals; they belong in a crime novel. Without the image both sentences are perfectly fine, and only one letter differs, an a for an e.</li>
+							<li>After &ldquo;feudal obligations of work or&rdquo;, the auditor finds villains about seven times as probable as villeins, even though villeins is right.</li>
 							<li>So how often does a line look clean and still hold one of these?</li>
-							<li><em>Reference</em></li>
-							<li>We chose this line to show the effect. It is IAM line 8690. After &ldquo;feudal obligations of work or&rdquo;, the auditor assigns villains the higher probability: &Delta;&nbsp;=&nbsp;+1.9.</li>
-							<li>Across the test split, 254 words the recognizer alone had visibly garbled come out as wrong real words with the language model, and 112 words it had read correctly are replaced by another real word.</li>
-							<li>Intervals for invisible substitutions per thousand words, bootstrapped over lines: 35.3 to 40.7 without the language model, 43.6 to 49.5 with it. Both axes start at zero.</li>
-							<li>PyLaia 1.1.2 with the Teklia/pylaia-iam model; the language model has weight 1.5. If asked whether anything else changed: the run without the language model decodes greedily, and the run with it uses a beam search 50 wide (camera-ready review, 12 November 2026). The paper names the language model as the only difference.</li>
 						</ul>
+						<hr />
+						<div style="color: #6b7076">
+							<p><strong>Backup, not spoken</strong></p>
+							<ul>
+								<li>We chose this line to show the effect. It is IAM line 8690. After &ldquo;feudal obligations of work or&rdquo;, the auditor assigns villains the higher probability: &Delta;&nbsp;=&nbsp;+1.9.</li>
+								<li>Across the test split, 254 words the recognizer alone had visibly garbled come out as wrong real words with the language model, and 112 words it had read correctly are replaced by another real word.</li>
+								<li>Intervals for invisible substitutions per thousand words, bootstrapped over lines: 35.3 to 40.7 without the language model, 43.6 to 49.5 with it. Both axes start at zero.</li>
+								<li>PyLaia 1.1.2 with the Teklia/pylaia-iam model; the language model has weight 1.5. If asked whether anything else changed: the run without the language model decodes greedily, and the run with it uses a beam search 50 wide (camera-ready review, 12 November 2026). The paper names the language model as the only difference.</li>
+							</ul>
+						</div>
 					</aside>
 				</section>
 
@@ -928,20 +1071,27 @@
 							<div id="clean-rows" aria-hidden="true"></div>
 						</div>
 						<aside class="notes">
+							<p style="color: #8a8f95"><em>1 min 30.</em></p>
 							<ul>
-								<li>(1 min) A reader has no reason to doubt a line that shows no fault. For us a line looks clean when it is complete, with no garbled word, no wrong number and no broken or joined word.</li>
-								<li>Each row is a hundred lines: grey for a visible fault, outlined for a clean-looking line. Tesseract and Kraken are almost all grey, so a reader learns to check them. About a third of PyLaia&rsquo;s lines look clean.</li>
-								<li>[click] The vision-language models: about nine in ten.</li>
-								<li>[click] In red, lines that look clean and still hold an invisible substitution. GPT-4o misreads about a quarter as many words as PyLaia, and has three times as many of these lines: 15 in a hundred against 5.</li>
-								<li><mark>Readers check the lines that look wrong. These do not look wrong.</mark></li>
-								<li>How far do these numbers reach?</li>
-								<li><em>Reference</em></li>
-								<li>Clean-looking lines: 0.8 percent of Tesseract&rsquo;s, 0.6 of Kraken&rsquo;s, 32 and 38 of PyLaia&rsquo;s without and with its language model, 88 to 93 of the vision-language models&rsquo;.</li>
-								<li>The carmine share is counted over all of a system&rsquo;s scored lines, as in Table 1 (&ldquo;Clean, but wrong&rdquo;). Counted over the clean-looking lines alone it is 47 of 73 for Tesseract, and 5 to 17 percent for the vision-language models (our arithmetic from the deposit&rsquo;s counts; the paper prints only Tesseract&rsquo;s).</li>
-								<li>A visible fault: the line is incomplete, or has a garbled word, a digit error, or a broken or joined word. An invisible substitution: a real word, correctly spelled, in place of a single word of the reference (slide 13).</li>
-								<li>Each square is one percent of a system&rsquo;s scored lines, rounded by largest remainders. Tesseract&rsquo;s one carmine square stands for 47 of 9,460 lines (0.5 percent); its other 26 clean-looking lines round to no square.</li>
-								<li>PyLaia rows are IAM&rsquo;s test split of 2,915 lines. Sources: the paper, Results and Table 1; zenodo_v2/table1.csv, columns n_clean_looking_lines and n_clean_but_wrong_lines.</li>
+								<li>Now all the results combined. For every hundred lines a system returns, this shows whether the line has a visible fault, whether it looks clean, or whether it looks clean and still holds an invisible substitution.</li>
+								<li>Grey is a visible fault: a garbled word, a wrong number, a broken or joined word. Tesseract and Kraken are almost all grey: nearly every line has some slip. Again, not to take these systems down; they are here for comparison. About a third of PyLaia&rsquo;s lines look clean.</li>
+								<li>[click] For the vision-language models, far more lines look clean, about nine in ten. Very few have a garbled word, a wrong number, or a broken or joined word: the things Misnomer&rsquo;s filters catch.</li>
+								<li>[click] In red, the lines that look clean and still hold an invisible substitution. GPT-4o misreads about a quarter as many words as PyLaia, and has three times as many of these lines: 15 in a hundred against 5.</li>
+								<li><mark>These lines are clean, but wrong. Readers check the lines that look wrong. These do not look wrong.</mark></li>
+								<li>One caution: IAM is modern handwriting, our examples were picked to show the kinds of error, and &Delta; shows which way a word leans, not why the model chose it.</li>
+								<li>So we are close to wrapping up.</li>
 							</ul>
+							<hr />
+							<div style="color: #6b7076">
+								<p><strong>Backup, not spoken</strong></p>
+								<ul>
+									<li>Clean-looking lines: 0.8 percent of Tesseract&rsquo;s, 0.6 of Kraken&rsquo;s, 32 and 38 of PyLaia&rsquo;s without and with its language model, 88 to 93 of the vision-language models&rsquo;.</li>
+									<li>The carmine share is counted over all of a system&rsquo;s scored lines, as in Table 1 (&ldquo;Clean, but wrong&rdquo;). Counted over the clean-looking lines alone it is 47 of 73 for Tesseract, and 5 to 17 percent for the vision-language models (our arithmetic from the deposit&rsquo;s counts; the paper prints only Tesseract&rsquo;s).</li>
+									<li>A visible fault: the line is incomplete, or has a garbled word, a digit error, or a broken or joined word. An invisible substitution: a real word, correctly spelled, in place of a single word of the reference (slide 13).</li>
+									<li>Each square is one percent of a system&rsquo;s scored lines, rounded by largest remainders. Tesseract&rsquo;s one carmine square stands for 47 of 9,460 lines (0.5 percent); its other 26 clean-looking lines round to no square.</li>
+									<li>PyLaia rows are IAM&rsquo;s test split of 2,915 lines. Sources: the paper, Results and Table 1; zenodo_v2/table1.csv, columns n_clean_looking_lines and n_clean_but_wrong_lines.</li>
+								</ul>
+							</div>
 						</aside>
 					</section>
 
@@ -955,72 +1105,63 @@
 						</div>
 						<p class="foot">A score calculated only over the answers can improve because the difficult lines are missing from it.</p>
 						<aside class="notes">
+							<p style="color: #8a8f95"><em>Backup slide, for questions.</em></p>
 							<ul>
 								<li>Backup for recommendation six. The table&rsquo;s Lines column comes from these exclusions, plus outputs more than twice the length of the reference.</li>
 								<li>Chow (1970) on the trade-off between error and rejection in recognition.</li>
 							</ul>
 						</aside>
 					</section>
-				</section>
-
-				<section>
-					<section class="frame" id="limits-slide">
+					<section class="frame backup-slide" id="limits-slide">
 						<h2>What the data can and cannot show</h2>
 						<table class="limits">
 							<thead>
-								<tr><th>Can show</th><th>Cannot show</th></tr>
+								<tr><th>Can show</th><th>Cannot show yet</th></tr>
 							</thead>
 							<tbody>
-								<tr><td>How often each system makes an invisible substitution</td><td class="fragment fade-in" data-fragment-index="0">How often that happens on historical pages</td></tr>
-								<tr><td>Which way those substitutions lean</td><td class="fragment fade-in" data-fragment-index="0">Why a model picked the word</td></tr>
-								<tr><td>How many lines look clean and are wrong</td><td class="fragment fade-in" data-fragment-index="0">Whether readers miss the substitutions</td></tr>
-								<tr><td>How these ten systems compare</td><td class="fragment fade-in" data-fragment-index="0">What a rerun or a&nbsp;newer model would do</td></tr>
+								<tr><td>How often substitutions occur</td><td>How often on historical pages</td></tr>
+								<tr><td>Which way they lean</td><td>Why a model chose the word</td></tr>
+								<tr><td>How many clean lines are wrong</td><td>Whether readers miss them</td></tr>
+								<tr><td>How these ten systems compare</td><td>What newer models would do</td></tr>
 							</tbody>
 						</table>
 						<aside class="notes">
+							<p style="color: #8a8f95"><em>Backup slide, for questions.</em></p>
 							<ul>
-								<li>(1 min) On the left, what we measured: how often each system makes an invisible substitution, which way they lean, how many lines look clean and are wrong, and how the systems compare.</li>
-								<li>[click] On the right, what each result cannot tell us. Read across.</li>
-								<li>IAM is modern handwriting. The vinegar page shows the problem on historical print; how often it happens there needs historical collections with checked transcriptions.</li>
-								<li>&Delta; shows which way a substitution leans. It cannot show why the model chose the word.</li>
-								<li>We did not test whether readers miss these substitutions; reading research suggests they do.</li>
-								<li>Each line was requested once, from model versions that have since been replaced. And our examples were picked to show the kinds of error; the rates count every line.</li>
-								<li>So what should the people who transcribe and publish do?</li>
-								<li><em>Reference</em></li>
-								<li>Left off the slide: the reference has errors of its own. Where five or more of the ten systems agree on a word and the reference has another, we took the reference to be in doubt and left the pair out of all counts. There are 595 such pairs; in about two in five the reference writes a contraction as two words (it &rsquo;s). All of them should be checked against the images, because substitutions that many systems share are probably among them.</li>
-								<li>Left off the slide: the examples in this talk were hand-picked to show the kinds of error. The rates count every line each system was scored on (the Lines column of Table 1, under the results chart).</li>
-								<li>Each historical collection needs its own wordlist, convention profile and auditor, and the auditor should be trained on the language of the period, since a modern one finds any old spelling unexpected. We also gave each model a single line, while projects often give it a paragraph or a page. Whether that raises or lowers the rate of substitutions we cannot say.</li>
-								<li>More than a fifth of the VLMs&rsquo; substitutions fall on the first word of a line, where the auditor has no earlier words and its score only says which word is more common. Without them the shares are 39 to 52 percent for the VLMs, against 5 to 6 for Tesseract and Kraken. Two changes would make &Delta; stronger: let the auditor read the lines before, and, for open models, ask the transcribing model how probable it finds each word with and without the image (Karamolegkou et al. 2026).</li>
-								<li>The reading research: Erickson and Mattson 1981 and Sanford and Sturt 2002 on overlooked words, Harris and Perfetti 2016 on proofreading. Whether the same holds for readers of machine transcriptions is not known. An experiment could count how often readers miss a substituted word, with and without the image beside the text.</li>
-								<li>We did not vary the temperature or the amount of reasoning, and a model that samples its answer can read the same image differently the next time (Levchenko 2025, the LM4DH paper). Repeated requests at several settings would show how much of each rate is stable.</li>
+								<li>For questions: what our data can show, and what it cannot show yet.</li>
+								<li>It shows how often these systems make invisible substitutions, which way those substitutions lean, how many lines look clean and are still wrong, and how the systems compare.</li>
+								<li>It cannot show yet how often this happens on historical pages. IAM is modern handwriting; that needs historical collections with checked transcriptions.</li>
+								<li>&Delta; shows which way a substitution leans. It does not show why the model chose the word.</li>
+								<li>We have not tested whether readers miss these substitutions. Research on fluent reading suggests they would: people read past a wrong word that fits the sentence.</li>
+								<li>And each line was requested once, from model versions that have since been replaced. These models change all the time.</li>
 							</ul>
-						</aside>
-					</section>
-
-					<section class="frame backup-slide">
-						<h2>Short strings that pass the wordlist</h2>
-						<div class="lines lines--small">
-							<p>Nearly half of Tesseract&rsquo;s invisible substitutions and more than half of Kraken&rsquo;s replace a word with a string of one or two characters. Between them they write <span class="tx">he</span>, <span class="tx">He</span>, <span class="tx">Me</span> or <span class="tx">te</span> in place of <span class="tx">the</span> more than a thousand times.</p>
-							<p>McCATMuS was trained mostly on French documents, and about a sixth of Kraken&rsquo;s invisible substitutions are French function words.</p>
-							<p>PyLaia&rsquo;s come from a single misread letter that happens to make another word, such as <span class="tx">in</span> for <span class="tx">is</span>, <span class="tx">cone</span> for <span class="tx">come</span>, <span class="tx">tine</span> for <span class="tx">time</span>.</p>
-							<p>The wordlist is permissive and counts single letters and many two-letter strings as words. That inflates the invisible counts of noisy systems, which is why the share leaning toward the expected word is computed after artifacts are removed.</p>
-						</div>
-						<aside class="notes">
-							<ul>
-								<li>Backup for &ldquo;why are the conventional invisible rates so high?&rdquo; The count treats all substitutions alike, whether the system stumbled into the word or its expectations drew it there. That is why the paper&rsquo;s claims about composition rest on the share, not the rate.</li>
-								<li>Sources: the paper, section 5.2; zenodo_v2/checks/kraken_french.</li>
-							</ul>
+							<hr />
+							<div style="color: #6b7076">
+								<p><strong>Backup, not spoken</strong></p>
+								<ul>
+									<li>The examples in this talk were picked to show the kinds of error. The rates count every line each system was scored on (the Lines column of Table 1, under the results chart).</li>
+									<li>Left off the slide: the reference has errors of its own. Where five or more of the ten systems agree on a word and the reference has another, we took the reference to be in doubt and left the pair out of all counts. There are 595 such pairs; in about two in five the reference writes a contraction as two words (it &rsquo;s). All of them should be checked against the images, because substitutions that many systems share are probably among them.</li>
+									<li>Left off the slide: the examples in this talk were hand-picked to show the kinds of error. The rates count every line each system was scored on (the Lines column of Table 1, under the results chart).</li>
+									<li>Each historical collection needs its own wordlist, convention profile and auditor, and the auditor should be trained on the language of the period, since a modern one finds any old spelling unexpected. We also gave each model a single line, while projects often give it a paragraph or a page. Whether that raises or lowers the rate of substitutions we cannot say.</li>
+									<li>More than a fifth of the VLMs&rsquo; substitutions fall on the first word of a line, where the auditor has no earlier words and its score only says which word is more common. Without them the shares are 39 to 52 percent for the VLMs, against 5 to 6 for Tesseract and Kraken. Two changes would make &Delta; stronger: let the auditor read the lines before, and, for open models, ask the transcribing model how probable it finds each word with and without the image (Karamolegkou et al. 2026).</li>
+									<li>The reading research: Erickson and Mattson 1981 and Sanford and Sturt 2002 on overlooked words, Harris and Perfetti 2016 on proofreading. Whether the same holds for readers of machine transcriptions is not known. An experiment could count how often readers miss a substituted word, with and without the image beside the text.</li>
+									<li>We did not vary the temperature or the amount of reasoning, and a model that samples its answer can read the same image differently the next time (Levchenko 2025, the LM4DH paper). Repeated requests at several settings would show how much of each rate is stable.</li>
+								</ul>
+							</div>
 						</aside>
 					</section>
 				</section>
+
 
 				<!-- ============ SECTION 4 ============ -->
 				<section class="section-slide" data-background-color="#3f6e5c">
 					<p class="section-slide__number">4</p>
 					<h2>Good enough for what?</h2>
 					<aside class="notes">
+						<p style="color: #8a8f95"><em>45 s. Leave time: the last minutes are for the room.</em></p>
 						<ul>
-							<li>Part four. &ldquo;Not flawless, but good enough&rdquo;: the phrase is so expected that our title finished itself with it, and people really do say it about these models. Good enough for what? (Leave time: the last minutes are for the room.)</li>
+							<li>Part four. Our paper is called &ldquo;Not flawless, but good enough&rdquo;. I first read the phrase in an online discussion, after someone announced that Gemini 3 had solved handwriting recognition, and I have heard it many times since from people who use these models for transcription.</li>
+							<li>Sure, the results are not perfect, but they are good enough. Not flawless, but good enough. Good enough for what?</li>
 						</ul>
 					</aside>
 				</section>
@@ -1061,20 +1202,26 @@
 						</div>
 					</div>
 					<aside class="notes">
+						<p style="color: #8a8f95"><em>1 min 30.</em></p>
 						<ul>
-							<li>(1 min 15) In an online discussion group on text recognition, someone announced that Gemini 3 had solved handwriting recognition. One reply: sure, it is not flawless, but the results are good enough. Fair enough. But good enough for what?</li>
-							<li>Three words from the 1717 page. A diplomatic transcription keeps them as printed: vinegar, prie&#383;ts with its long s, ask. That is what we asked for.</li>
-							<li>[click] A text for reading and searching may modernize: priests.</li>
-							<li>[click] An edition may correct the misprint to vineyard, and record in its apparatus that 1717 printed vinegar. Both leave the page on purpose, and both tell the reader.</li>
-							<li>[click] Now GPT-5.5&rsquo;s answer. It keeps the long s, like a diplomatic transcription. It writes vineyard, like an edition, without the note. And it writes a&#383;k, with a long s the page does not have. <mark>Against our prompt that is two errors, and neither looks wrong.</mark></li>
-							<li>So the first decision comes before anything is transcribed: what is this text for? It is the first of the ten commandments that close our paper.</li>
-							<li><em>Reference</em></li>
-							<li>The reply is paraphrased, as in the paper. Use the exact wording only if you have it from the thread. The paper cites the announcement as Mark Humphries, &ldquo;Gemini 3 Solves Handwriting Recognition and it&rsquo;s a Bitter Lesson,&rdquo; <em>Generative History</em> (Substack), 25 November 2025.</li>
-							<li>The row that comes in last, under the diplomatic transcription, is GPT-5.5&rsquo;s answer in the paper&rsquo;s Figure 1. The reading text and the edition are our own illustrations of the kinds of text the paper names (its first commandment, and the introduction on vinegar and vineyard); no real edition is quoted. The apparatus entry has the usual form: the edited reading, a bracket, then the reading it replaces and its source.</li>
-							<li>Kraken&rsquo;s answer in Figure 1 is a reading text of this kind: it writes every long s as s (priests, scribes, spake). That serves reading and searching and fails as a diplomatic transcription.</li>
-							<li>The paper cites Majstorovic and van Strien (2026), FineBooks, for the point that the same output can be good enough to read or to train a model on, and not good enough to stand as a scholarly transcription.</li>
-							<li>If asked where this leaves the models: the paper ends by calling &ldquo;not flawless, but good enough&rdquo; a fair description of most of what they produce. The transcriptions that do harm are the ones whose errors do not show.</li>
+							<li>We have to be very clear about this. In our first example we asked for a diplomatic transcription. A diplomatic transcription gives these three words as printed: vinegar, prie&#383;ts with its long s, and ask.</li>
+							<li>[click] A text for reading and searching may print priests with a round s, so that a search for priests finds the word.</li>
+							<li>[click] A critical edition would print vineyard, because the printer clearly made a mistake, and say in its apparatus that the 1717 edition prints vinegar. Both leave the page on purpose, and both tell the reader.</li>
+							<li>[click] Now GPT-5.5 returns something in between. It keeps the long s, like a diplomatic transcription. It writes vineyard, like an edition, but without the note. And it writes a&#383;k, with a long s the page does not have.</li>
+							<li><mark>From the point of view of editorial practice, this is a Frankenstein&rsquo;s monster: parts of three kinds of text, stitched together, and none of the seams show.</mark> We should be very aware of that.</li>
+							<li>So, sticking with the Bible theme, we close with ten commandments for using vision-language models in a transcription project, and perhaps for any project that uses automatic text recognition today.</li>
 						</ul>
+						<hr />
+						<div style="color: #6b7076">
+							<p><strong>Backup, not spoken</strong></p>
+							<ul>
+								<li>The reply is paraphrased, as in the paper. Use the exact wording only if you have it from the thread. The paper cites the announcement as Mark Humphries, &ldquo;Gemini 3 Solves Handwriting Recognition and it&rsquo;s a Bitter Lesson,&rdquo; <em>Generative History</em> (Substack), 25 November 2025.</li>
+								<li>The row that comes in last, under the diplomatic transcription, is GPT-5.5&rsquo;s answer in the paper&rsquo;s Figure 1. The reading text and the edition are our own illustrations of the kinds of text the paper names (its first commandment, and the introduction on vinegar and vineyard); no real edition is quoted. The apparatus entry has the usual form: the edited reading, a bracket, then the reading it replaces and its source.</li>
+								<li>Kraken&rsquo;s answer in Figure 1 is a reading text of this kind: it writes every long s as s (priests, scribes, spake). That serves reading and searching and fails as a diplomatic transcription.</li>
+								<li>The paper cites Majstorovic and van Strien (2026), FineBooks, for the point that the same output can be good enough to read or to train a model on, and not good enough to stand as a scholarly transcription.</li>
+								<li>If asked where this leaves the models: the paper ends by calling &ldquo;not flawless, but good enough&rdquo; a fair description of most of what they produce. The transcriptions that do harm are the ones whose errors do not show.</li>
+							</ul>
+						</div>
 					</aside>
 				</section>
 
@@ -1109,20 +1256,29 @@
 						</ol>
 					</div>
 					<aside class="notes">
+						<p style="color: #8a8f95"><em>2 min.</em></p>
 						<ul>
-							<li>(1 min 15) Here are the ten, in four groups, in the order a project meets them. Ten, because we started with a Bible.</li>
-							<li>Trust in printed books had to be built, by printers, correctors and readers. Trust in machine transcription has to be built too, and libraries and archives are well placed to build it, because they hold the images. Three of the ten come straight out of this talk.</li>
-							<li>[click] Two: publish the prompt. A prompt is an editorial policy: what to keep and what may be regularized. If the prompt does not say whether to keep the long s, the model decides.</li>
-							<li>[click] Four: keep a vinegar in your test set: misprints, odd spellings, rare names, readings that are improbable and true.</li>
-							<li>[click] Nine: keep the output, dated: system, version, date, settings, and what came back. One image, fifteen requests, seven vineyards.</li>
-							<li>[click] All ten again. If there is time, seven: do not correct without the image. A language model given only the text can only make it more expected.</li>
-							<li>We end on the 1717 page.</li>
-							<li><em>Reference</em></li>
-							<li>The ten come from the paper&rsquo;s last section, where each is spelled out with its evidence. The paper numbers them and does not group them. The four stage labels on the slide are ours, read off the paper&rsquo;s order.</li>
-							<li>If asked whether we kept our own output dated: our runs kept the answers and the API model names, but not the providers&rsquo; snapshot identifiers. Say so. For nine the paper cites Levchenko (2025); the fifteen requests are our own run, shown early in the talk.</li>
-							<li>Optional aside: print has its own commandment error. The 1631 &ldquo;Wicked Bible&rdquo; left the not out of &ldquo;Thou shalt not commit adultery.&rdquo; Check before using.</li>
-							<li>Three: even when told not to correct mistakes, models correct some misspellings in the source (Lee et al. 2026). Five: a recognizer trained for your material may still do better (Karamolegkou et al. 2026). Ten: a verified sample keeps its value when the system is replaced, because every later system can be tested against it.</li>
+							<li>One: before you start transcribing, decide what the text is for. Searching, reading, an edition: each asks something different of the transcription.</li>
+							<li>[click] Two: publish the prompt. A prompt is an editorial policy, so whatever transcription you present, publish the prompt with it.</li>
+							<li>Three: test whether the model followed the prompt. Do not just let it run. If you expect the long s, check that it keeps the long s. Write tests.</li>
+							<li>[click] Four is one we particularly like: keep a vinegar in your test set. Not a sturdy benchmark, just spot checks. You know your source, so pick the words you care about or suspect the model will get wrong: names, peculiar entities, rare words, misprints, odd spellings, readings that are improbable and still true.</li>
+							<li>Five: test on your own material. A score on someone else&rsquo;s pages, on IAM for instance, tells you little about your hands, your spellings and your names.</li>
+							<li>Six: count what did not come back. Students we advised wanted to transcribe bulletins from the French Revolution, which mention decapitations, a common practice at the time. Some models refused those words, and with them the whole page. So count and describe what does not come back.</li>
+							<li>Seven: do not correct without the image. Never correct the text from the model&rsquo;s output alone. Eight, its neighbour: check against the image.</li>
+							<li>[click] Nine: keep the output, dated. These models change under our feet every day, so keep every run, with its date.</li>
+							<li>And ten: if you can, publish a checked sample.</li>
+							<li>[click] Those are the ten. Let us return to our page one last time.</li>
 						</ul>
+						<hr />
+						<div style="color: #6b7076">
+							<p><strong>Backup, not spoken</strong></p>
+							<ul>
+								<li>The ten come from the paper&rsquo;s last section, where each is spelled out with its evidence. The paper numbers them and does not group them. The four stage labels on the slide are ours, read off the paper&rsquo;s order.</li>
+								<li>If asked whether we kept our own output dated: our runs kept the answers and the API model names, but not the providers&rsquo; snapshot identifiers. Say so. For nine the paper cites Levchenko (2025); the fifteen requests are our own run, shown early in the talk.</li>
+								<li>Optional aside: print has its own commandment error. The 1631 &ldquo;Wicked Bible&rdquo; left the not out of &ldquo;Thou shalt not commit adultery.&rdquo; Check before using.</li>
+								<li>Three: even when told not to correct mistakes, models correct some misspellings in the source (Lee et al. 2026). Five: a recognizer trained for your material may still do better (Karamolegkou et al. 2026). Ten: a verified sample keeps its value when the system is replaced, because every later system can be tested against it.</li>
+							</ul>
+						</div>
 					</aside>
 				</section>
 
@@ -1137,34 +1293,23 @@
 						</figcaption>
 					</figure>
 					<aside class="notes">
+						<p style="color: #8a8f95"><em>45 s. Let it sit.</em></p>
 						<ul>
-							<li>(30 s) Four lines below the heading, the chief priests ask: By what authority doest thou these things?</li>
-							<li>When a model returns a fluent reading the page does not support, what gives it authority? Did the system transcribe the document, or reconstruct it?</li>
-							<li><mark>&ldquo;Not flawless, but good enough&rdquo; describes most of what these models produce. The transcriptions that do harm are the ones whose errors do not show: they look flawless and are not good enough.</mark></li>
-							<li>Let it sit, then open the floor.</li>
+							<li>Not the heading this time. Four lines below it, in the scene just before the parable, the chief priests ask: By what authority doest thou these things?</li>
+							<li>Vision-language models return fluent readings that the page does not support. What gives those readings authority? Did the system transcribe the document, or did it reconstruct it?</li>
+							<li>We know that trust in printed books had to be built: by printers, by correctors, by readers. <mark>Trust in machine transcription has to be built too.</mark> We believe libraries and archives are very well placed to build it, because they hold the images, and they hold the knowledge.</li>
 						</ul>
+						<hr />
+						<div style="color: #6b7076">
+							<p><strong>Backup, not spoken</strong></p>
+							<ul>
+								<li>Optional closing line, from the paper&rsquo;s end: &ldquo;Not flawless, but good enough&rdquo; describes most of what these models produce. The transcriptions that do harm are the ones whose errors do not show: they look flawless and are not good enough.</li>
+								<li>The question is Luke 20:2; the parable of the vineyard follows at Luke 20:9. The page prints &ldquo;doe&#383;t&rdquo;.</li>
+							</ul>
+						</div>
 					</aside>
 				</section>
 
-				<section class="frame">
-					<h2>For discussion</h2>
-					<div class="asks">
-						<p>Who answers for a machine reading: the archive that publishes it, the vendor that serves the model, or the scholar who cites it?</p>
-						<p class="fragment fade-in">Should a library publish raw model text at all, and how should a reader be able to tell it from a checked transcription?</p>
-						<p class="fragment fade-in">Who checks the rare names a model replaces with familiar ones?</p>
-						<p class="fragment fade-in">If machine transcriptions become training data, what will later models take for period spelling?</p>
-					</div>
-					<aside class="notes">
-						<ul>
-							<li>Ask the room before each click. If time is short, click through and take questions.</li>
-							<li>One: who answers for a machine reading? An edition has an editor and an errata slip. A machine transcription has neither unless someone adds them: the archive, the vendor, or the scholar who cites it.</li>
-							<li>[click] Two: should a library publish raw model text at all? Commandment ten, publish a checked sample, also asks projects to say which text is raw model output, which a person corrected, and which was checked. Is that realistic at the scale of a national library?</li>
-							<li>[click] Three: names. Gaunt became Gandhi; Llangrwl became Glasgow and Shanghai (backup slide under the kinds of error). The rarest names belong mostly to the people and places archives document least, and a smoothed name cannot be searched for or linked.</li>
-							<li>[click] Four: the loop. A fake archaism such as gaue, once published, can end up in the training data of later models as a real period spelling. What happens then to historical linguistics, or to dating a text by its spelling?</li>
-							<li>Possible questions from the room. &ldquo;Isn&rsquo;t this just hallucination?&rdquo; Hallucination usually means text with no source. A semantic substitution is anchored: a real misreading of a real word, pulled toward the expected one. &ldquo;Would a better prompt fix it?&rdquo; We asked for a diplomatic transcription and still got vineyard; Lee et al. (2026) find models correct misspellings even when told not to. &ldquo;Why IAM?&rdquo; Every line has a checked transcription, and no error can come from old spelling or a damaged page. Historical collections are the next step.</li>
-						</ul>
-					</aside>
-				</section>
 
 				<!-- ============ CLOSING ============ -->
 				<section>
@@ -1202,9 +1347,15 @@
 						</footer>
 						<aside class="notes">
 							<ul>
-								<li>Thank you, and thanks to Andy. Everything is in the deposit: every system&rsquo;s output for all 10,373 lines, the scored records, and the script that rebuilds our main table. Misnomer is on GitHub.</li>
-								<li>None of this argues against using vision-language models for transcription: their gains in accuracy, flexibility and ease of use are real.</li>
+								<li>Thank you very much. Everything is in the deposit: every system&rsquo;s output for all 10,373 lines, the scored records, and the script that rebuilds our main table. Misnomer is on GitHub.</li>
 							</ul>
+							<hr />
+							<div style="color: #6b7076">
+								<p><strong>Backup, not spoken</strong></p>
+								<ul>
+									<li>Optional, if the room seems to hear the talk as against these models: none of this argues against using vision-language models for transcription. Their gains in accuracy, flexibility and ease of use are real.</li>
+								</ul>
+							</div>
 						</aside>
 					</section>
 
@@ -1226,6 +1377,7 @@
 							<li>Kim et al. 2021. Semantic distance: a new metric for ASR performance analysis towards spoken language understanding. Interspeech 2021.</li>
 						</ul>
 						<aside class="notes">
+							<p style="color: #8a8f95"><em>Backup slide, for questions.</em></p>
 							<ul>
 								<li>Short forms, checked against the paper&rsquo;s bibliography.bib (easychair_209). Full entries are in the paper.</li>
 							</ul>
@@ -1250,11 +1402,39 @@
 							<li>Wang, Acero and Chelba 2003. Is word error rate a good indicator for spoken language understanding accuracy? ASRU 2003.</li>
 						</ul>
 						<aside class="notes">
+							<p style="color: #8a8f95"><em>Backup slide, for questions.</em></p>
 							<ul>
 								<li>Second half of the references, Koudounas to Wang.</li>
 							</ul>
 						</aside>
 					</section>
+				</section>
+				<!-- ============ FOR DISCUSSION, after the thank-you ============ -->
+				<section class="frame">
+					<h2>For discussion</h2>
+					<div class="asks">
+						<p>Who answers for a machine reading: the archive that publishes it, the vendor that serves the model, or the scholar who cites it?</p>
+						<p class="fragment fade-in">Should a library publish raw model text at all, and how should a reader be able to tell it from a checked transcription?</p>
+						<p class="fragment fade-in">Who checks the rare names a model replaces with familiar ones?</p>
+						<p class="fragment fade-in">If machine transcriptions become training data, what will later models take for period spelling?</p>
+					</div>
+					<aside class="notes">
+						<p style="color: #8a8f95"><em>After the thank-you. Ask the room before each click. If time is short, click through and take questions.</em></p>
+						<ul>
+							<li>One: who answers for a machine reading? An edition has an editor and an errata slip. A machine transcription has neither unless someone adds them: the archive, the vendor, or the scholar who cites it.</li>
+							<li>[click] Two: should a library publish raw model text at all? Commandment ten, publish a checked sample, also asks projects to say which text is raw model output, which a person corrected, and which was checked. Is that realistic at the scale of a national library?</li>
+							<li>[click] Three: names. Gaunt became Gandhi; Llangrwl became Glasgow and Shanghai. The rarest names belong mostly to the people and places archives document least, and a smoothed name cannot be searched for or linked.</li>
+							<li>[click] Four: the loop. A fake archaism such as gaue, once published, can end up in the training data of later models as a real period spelling. What happens then to historical linguistics, or to dating a text by its spelling?</li>
+						</ul>
+						<hr />
+						<div style="color: #6b7076">
+							<p><strong>Backup, not spoken</strong></p>
+							<ul>
+								<li>Llangrwl: backup slide under the kinds of error.</li>
+								<li>Possible questions from the room. &ldquo;Isn&rsquo;t this just hallucination?&rdquo; Hallucination usually means text with no source. A semantic substitution is anchored: a real misreading of a real word, pulled toward the expected one. &ldquo;Would a better prompt fix it?&rdquo; We asked for a diplomatic transcription and still got vineyard; Lee et al. (2026) find models correct misspellings even when told not to. &ldquo;Why IAM?&rdquo; Every line has a checked transcription, and no error can come from old spelling or a damaged page. Historical collections are the next step.</li>
+							</ul>
+						</div>
+					</aside>
 				</section>
 			</div>
 		</div>
