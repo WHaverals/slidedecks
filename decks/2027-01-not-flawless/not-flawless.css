@@ -212,14 +212,18 @@ body[data-palette='carmine'] {
 	gap: 26px;
 	max-width: 880px;
 }
+/* the prompt: our instruction, on the grey-blue of the instruction pieces on
+   slide 6 (.tok--ins), with their hairline; square, no quote marks */
 .reveal .slides section .request__prompt {
 	margin: 0;
+	padding: 14px 22px 15px;
+	background: #dfe3e7;
+	border: 1px solid rgba(20, 22, 26, 0.14);
 	font-family: var(--nf-serif);
 	font-size: var(--t-verse);
 	line-height: 1.4;
 	max-width: 880px;
 	color: var(--nf-ink);
-	text-indent: -0.4em; /* the opening quote hangs in the margin */
 }
 .reveal .slides section .request__answer {
 	margin: 0;
@@ -1159,13 +1163,16 @@ html:not(.nf-still) .reveal .kinds[data-beat='6'] .kind:nth-child(-n + 5) {
 	box-shadow: inset 0 0 0 1.5px var(--nf-ink);
 }
 
-/* ---------- the four checks: a track with an exit at each check ---------- */
+/* ---------- the four checks: a track down the left with an exit at each check ----------
+   One row per check: its name, the word on the page (grey strip), what the machine
+   read, the systems. The first check has two examples, a split and a join.
+   Columns line up with the two heads (row left 76 + 240 = 316; + 250 = 566). */
 
 .reveal .cascade {
 	position: relative;
-	width: 880px;
-	height: 394px;
-	margin: 0 auto;
+	width: 920px;
+	height: 536px;
+	margin: 0;
 }
 .reveal .cascade__lines {
 	position: absolute;
@@ -1192,68 +1199,132 @@ html:not(.nf-still) .reveal .kinds[data-beat='6'] .kind:nth-child(-n + 5) {
 .reveal .slides section .cascade p {
 	margin: 0;
 }
+/* a junction fills once a later route has gone past it */
+.reveal .cascade__node {
+	fill: #ffffff;
+	stroke: var(--nf-faint);
+	stroke-width: 2;
+	transition: fill 0.45s ease, stroke 0.45s ease;
+}
+.reveal .cascade__node.is-passed {
+	fill: var(--nf-ink);
+	stroke: var(--nf-ink);
+}
 .reveal .slides section .cascade .cascade__start {
 	position: absolute;
-	left: 0;
-	top: 2px;
+	left: 34px;
+	top: 0;
 	font-family: var(--nf-sans);
 	font-size: var(--t-exhibit);
 	line-height: 1.2;
 	color: var(--nf-grey);
 }
-.reveal .cascade__bins {
+.reveal .slides section .cascade .cascade__head {
 	position: absolute;
-	left: 0;
-	top: 132px;
+	top: 0;
+	font-family: var(--nf-sans);
+	font-size: var(--t-label);
+	font-weight: 600;
+	line-height: 1.3;
+	color: var(--nf-grey);
+}
+.reveal .slides section .cascade .cascade__head--page {
+	left: 316px;
+}
+.reveal .slides section .cascade .cascade__head--read {
+	left: 566px;
+}
+.reveal .cascade__row {
+	position: absolute;
+	left: 76px;
+	width: 844px;
+	height: 76px;
 	display: grid;
-	grid-template-columns: repeat(5, 164px);
-	column-gap: 15px;
+	grid-template-columns: 240px 250px 190px 164px;
+	align-items: center;
 }
-.reveal .cascade__bin {
-	height: 262px;
-	box-sizing: border-box;
-	padding: 20px 8px 0;
-	background: var(--nf-card);
-	text-align: center;
+.reveal .cascade__row[data-k='1'] {
+	top: 44px;
+	height: 148px;
 }
-.reveal .cascade__bin--end {
-	background: #ffffff;
-	box-shadow: inset 0 0 0 1.5px var(--nf-ink);
+.reveal .cascade__row[data-k='2'] {
+	top: 200px;
+}
+.reveal .cascade__row[data-k='3'] {
+	top: 284px;
+}
+.reveal .cascade__row[data-k='4'] {
+	top: 368px;
+}
+.reveal .cascade__row[data-k='5'] {
+	top: 452px;
+}
+.reveal .cascade__row--two {
+	grid-template-rows: 70px 70px;
+	row-gap: 8px;
 }
 .reveal .slides section .cascade .cascade__name {
-	min-height: 52px;
 	font-family: var(--nf-sans);
-	font-size: var(--t-exhibit);
+	font-size: var(--t-body);
 	font-weight: 600;
-	line-height: 1.25;
+	line-height: 1.2;
 	color: var(--nf-ink);
+}
+.reveal .slides section .cascade .cascade__row--two .cascade__name {
+	grid-row: 1 / span 2;
 }
 .reveal .cascade__name span {
 	display: block;
-	margin-top: 2px;
-	font-size: var(--t-label);
+	font-size: var(--t-exhibit);
 	font-weight: 400;
-	color: var(--nf-grey);
-}
-.reveal .slides section .cascade .cascade__pair {
-	margin-top: 34px;
-	font-family: var(--nf-serif);
-	font-size: var(--t-lead);
-	line-height: 1.35;
+	line-height: 1.25;
 	color: var(--nf-ink);
+}
+/* a row's example arrives on its beat and stays */
+.reveal .cascade .cascade__fill {
 	opacity: 0;
 	transition: opacity 0.45s ease;
 }
-.reveal .cascade__pair small {
+.reveal .cascade .is-on .cascade__fill {
+	opacity: 1;
+}
+.reveal .cascade__page {
+	height: 66px;
+	margin-right: 20px;
+	padding: 0 12px;
+	box-sizing: border-box;
+	display: flex;
+	align-items: center;
+	background: var(--nf-card);
+}
+.reveal .slides section .cascade .cascade__page img {
 	display: block;
-	margin-top: 14px;
+	width: auto;
+	max-width: 100%;
+	height: 46px;
+	margin: 0;
+	border: 0;
+	box-shadow: none;
+	mix-blend-mode: multiply;
+}
+/* hands with long ascenders and descenders, scaled so their letters match the rest */
+.reveal .slides section .cascade .cascade__page img.cascade__img--tall {
+	height: 60px;
+}
+.reveal .slides section .cascade .cascade__page img.cascade__img--mid {
+	height: 54px;
+}
+.reveal .slides section .cascade .cascade__read {
+	font-family: var(--nf-serif);
+	font-size: var(--t-display-s);
+	line-height: 1.2;
+	color: var(--nf-ink);
+}
+.reveal .slides section .cascade .cascade__sys {
 	font-family: var(--nf-sans);
 	font-size: var(--t-label);
-	line-height: 1.2;
+	line-height: 1.25;
 	color: var(--nf-grey);
-}
-.reveal .slides section .cascade .cascade__bin.is-on .cascade__pair {
-	opacity: 1;
 }
 
 /* ---------- the direction score ----------

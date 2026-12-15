@@ -19,8 +19,8 @@
  *                   then all ten in ink on beat 4 (CSS)
  *   #fifteen-slide  the fifteen requests: rows arrive in time order on entry,
  *                   the tallies on beat 1
- *   #cascade-slide  the four checks as a track: each beat draws one pair's route and
- *                   fills its bin; beat 5 the invisible one
+ *   #cascade-slide  the four checks as a track down the left: each beat draws one route,
+ *                   fills its row and the junctions passed; beat 5 the invisible one
  *   #direction-slide  the direction score in general: rows on beat 1, the gap on beat 2,
  *                   the other sign on beat 3 (CSS, keyed to data-beat on .dir)
  *   #delta-slide    vinegar and vineyard: the probabilities and both marks on beat 1,
@@ -179,6 +179,8 @@
 			const route = el.classList.contains('cascade__route');
 			el.classList.toggle('is-on', route ? k === beat : k <= beat);
 		});
+		// a junction fills once a later route has gone past it
+		box.querySelectorAll('[data-pass]').forEach((el) => el.classList.toggle('is-passed', beat > +el.dataset.pass));
 	}
 
 	/* ---------------- the direction score ---------------- */
