@@ -76,12 +76,12 @@
 					</footer>
 
 					<aside class="notes">
-						<p style="color: #8a8f95"><em>1 min. Twenty minutes, then discussion. Click once first: the title finishes itself and stays.</em></p>
+						<p style="color: #8a8f95"><em>Wouter: ~1 min. Click once first: the title finishes itself and stays.</em></p>
 						<ul>
-							<li>[click] Hi everyone. I am Wouter Haverals, and this is Andy Janco. We are both at Princeton: I am at the Center for Digital Humanities, Andy is at the Princeton University Library.</li>
-							<li>Today we look at vision-language models, and at what it actually means to use them for transcription. We run into this almost daily: students and colleagues who see the promise of these models and want to use them on their sources.</li>
-							<li>Our paper is a position paper in disguise. There are experiments, and we will show some, but mostly we wrote it as a cautionary tale, and to help steer how these models get used. <mark>It is about transcription systems that write the expected word where the page has another.</mark></li>
-							<li>We start with a Bible from 1717.</li>
+							<li>[click] Hi everyone. I am Wouter Haverals, and this is Andy Janco.</li>
+							<li>We run into this almost daily. When we talk to students, faculty and colleagues, everyone sees the great promise of vision-language models for the automatic transcription of printed and handwritten sources. These models often come disguised as general-purpose chatbots like Gemini, ChatGPT and Claude, a disguise that we believe enables the behavior of simply dragging and dropping an image of a text into the chatbot and asking for a transcription.</li>
+							<li>The paper that we will present here today is actually a position paper. Sure, we did some experiments, and we will show some, but mostly we hope to help steer how these models get used.</li>
+							<li>Perhaps somewhat surprisingly, we start with the Bible.</li>
 						</ul>
 						<hr />
 						<div style="color: #6b7076">
@@ -106,18 +106,20 @@
 						</figcaption>
 					</figure>
 					<aside class="notes">
-						<p style="color: #8a8f95"><em>1 min 20.</em></p>
+						<p style="color: #8a8f95"><em>Wouter: ~1 min 30.</em></p>
 						<ul>
-							<li>We start with a page from a beautiful Bible. In 1717 John Baskett, the King&rsquo;s printer, published this folio at Oxford. Arthur Charlett, who watched it through the press, the project manager, if you like, promised &ldquo;a most Magnificent English Bible&rdquo;.</li>
-							<li>He wrote of refinements in spacing and letterforms &ldquo;invisible to vulgar Eys&rdquo;: details no ordinary reader would notice. The care went into how the page looked.</li>
-							<li>[click] And this is what the page looks like. You find the error immediately, at the top: The parable of the vinegar. There is no parable of the vinegar. There is a parable of the vineyard, and the chapter underneath tells it.</li>
-							<li>The Bible became known for its mistakes: the Vinegar Bible, a &ldquo;Baskett-ful of errors&rdquo;, a pun on the printer&rsquo;s name. It is still a beautiful book, but it is catalogued for its errors, on lists next to the Wicked Bible of 1631, which told its readers &ldquo;Thou shalt commit adultery&rdquo;.</li>
-							<li>This copy is in the Scheide Library at Princeton. We photographed it, and then we gave the photograph to a machine.</li>
+							<li>In 1717 John Baskett, the King&rsquo;s printer, published this folio at Oxford. Arthur Charlett watched it through the press; he was the project manager, if you like. He promised &ldquo;a most Magnificent English Bible&rdquo;.</li>
+							<li>In a letter to Humfrey Wanley, the Earl of Oxford&rsquo;s librarian, he wrote of the extraordinary refinements in spacing and letterforms, &ldquo;invisible to vulgar Eys&rdquo;: details no ordinary reader would notice, but they would all add to what should become this &ldquo;most Magnificent English Bible&rdquo;.</li>
+							<li>The care went mostly into how the page looked; you will find errors almost immediately.</li>
+							<li>[click] On this page there is a blatant one: it says The parable of the vinegar. There is no parable of the vinegar. There is a parable of the vineyard, and the chapter underneath tells it.</li>
+							<li>So this Bible became known for its mistakes: it is known as the Vinegar Bible, and as a &ldquo;Baskett-ful of errors&rdquo;, a pun that refers to the name of its printer.</li>
+							<li>The copy that you see here is in the Scheide Library at Princeton. We photographed it, and then we gave the photograph to vision-language models.</li>
 						</ul>
 						<hr />
 						<div style="color: #6b7076">
 							<p><strong>Backup, not spoken</strong></p>
 							<ul>
+								<li>Charlett&rsquo;s letter: to Humfrey Wanley, librarian to Robert Harley, Earl of Oxford, dated University College, Oxford, 9 December 1713, from the autograph in the Wanley papers at Welbeck; printed in Simpson 1935, p. 195. It has both phrases: &ldquo;We are here printing a most Magnificent English Bible&rdquo;, and the work needs the corrector&rsquo;s eye for &ldquo;the Distances of Lines &amp; Words&rdquo; and &ldquo;several other minute Regulations, invisible to vulgar Eys&rdquo;. The corrector he means is William Denison of University College.</li>
 								<li>Charlett was not the corrector. His letter (Simpson, <em>Proof-Reading in the Sixteenth, Seventeenth and Eighteenth Centuries</em>, 1935, p. 195) wishes for the corrector&rsquo;s eye on refinements &ldquo;invisible to vulgar Eys&rdquo;; it does not say the corrector did that work. Simpson adds that the printers paid too little attention to the correctness of the text (p. 196).</li>
 								<li>&ldquo;Baskett-ful of errors&rdquo;, and the double reputation (superb as printing, poor as text): Norton, <em>A Textual History of the King James Bible</em> (2005), pp. 101 to 102.</li>
 								<li>The Wicked Bible: London, Robert Barker and Martin Lucas, 1631; Exodus 20:14 printed without the &ldquo;not&rdquo;.</li>
@@ -152,11 +154,10 @@
 						</div>
 					</div>
 					<aside class="notes">
-						<p style="color: #8a8f95"><em>1 min.</em></p>
+						<p style="color: #8a8f95"><em>Wouter: ~30 s.</em></p>
 						<ul>
 							<li>So what happens if you give this page to a vision-language model, think ChatGPT, Claude or Gemini, and ask it for a diplomatic transcription? That is our prompt: reproduce the spelling, the capitalization and the punctuation exactly as printed.</li>
-							<li>[click] Watch the heading. The g becomes a y, a d slides in: vineyard. That is what GPT-5.5 returned as a diplomatic transcription of this page. Two keystrokes; remember that number.</li>
-							<li>These models often normalize the text, and they do it silently. <mark>Vinegar is the diplomatic transcription of this page. Vineyard is what an editor might print in an edition, with a note. The model made the editor&rsquo;s correction and handed it back as the document.</mark></li>
+							<li>[click] This is what GPT-5.5 returned: it silently changed &ldquo;vinegar&rdquo; to &ldquo;vineyard&rdquo;.</li>
 							<li>Was this one unlucky answer?</li>
 						</ul>
 						<hr />
@@ -177,14 +178,13 @@
 					<span class="fragment" data-beat="1" aria-hidden="true"></span>
 					<div class="fifteen" id="fifteen" role="img" aria-label="A grid of 135 answers: nine models by fifteen requests, with the heading word each answer gave"></div>
 					<aside class="notes">
-						<p style="color: #8a8f95"><em>1 min 15. Let the grid fill.</em></p>
+						<p style="color: #8a8f95"><em>Wouter: ~1 min 15.</em></p>
 						<ul>
-							<li>We did this with nine models, fifteen times each: the same photograph, the same prompt, all on one day. Each column is a model, each row a round of requests.</li>
-							<li>Red marks a departure from what the page says. Shaded yellow means the departure is a real word put in its place, and here that word is vineyard. Most cells say vinegar.</li>
-							<li>[click] GPT-5.5 wrote vineyard seven times out of fifteen: on this heading, close to a coin toss. GPT-5 mini did it three times, Gemini 3.1 Pro once. The image never changed.</li>
-							<li>The other departures are misspellings. GPT-4o mini wrote vineger, with two e&rsquo;s, which is not a word, so a reader would catch it.</li>
-							<li><mark>The same image can come back different, so one answer is only a sample.</mark></li>
-							<li>So where does vineyard come from? From the way these systems read.</li>
+							<li>We did this with nine models, fifteen times each: the same photograph, the same prompt. Each column is a model, each row a round of requests.</li>
+							<li>Red marks a departure from what the page says. Shaded yellow means the departure is a real word put in its place. Here that word is vineyard.</li>
+							<li>[click] GPT-5.5 wrote &ldquo;vineyard&rdquo; seven times out of fifteen, basically a coin toss. GPT-5 mini did it three times, Gemini 3.1 Pro once.</li>
+							<li>The other departures are misspellings. GPT-4o mini wrote &ldquo;vineger&rdquo;, with two e&rsquo;s, which is not a word.</li>
+							<li>The point here is that <mark>the transcription of an image can come back differently over multiple iterations with these models; a transcription is effectively a sample.</mark></li>
 						</ul>
 						<hr />
 						<div style="color: #6b7076">
@@ -204,10 +204,9 @@
 					<p class="section-slide__number">1</p>
 					<h2>A new kind of transcription</h2>
 					<aside class="notes">
-						<p style="color: #8a8f95"><em>30 s.</em></p>
+						<p style="color: #8a8f95"><em>20 s.</em></p>
 						<ul>
-							<li>Part one: a new kind of transcription. As we said, Andy and I keep meeting students who see these models as a panacea, a magic potion for all their transcription needs, and who do not always look closely at what comes back.</li>
-							<li>So first, briefly: how do these models read a page, and how does that differ from the systems we had before, and still use?</li>
+							<li>So where does &ldquo;vineyard&rdquo; come from? To answer that, we will take a quick look at how these models &ldquo;read&rdquo; an image of a page, and how that differs from the systems we had before (and obviously still have today).</li>
 						</ul>
 					</aside>
 				</section>
@@ -258,16 +257,17 @@
 							</div>
 						</div>
 						<aside class="notes">
-							<p style="color: #8a8f95"><em>2 min 20.</em></p>
+							<p style="color: #8a8f95"><em>Wouter: ~2 min 20.</em></p>
 							<ul>
 								<li>Until very recently, automatic transcription meant a recognizer, such as Tesseract, Kraken or PyLaia.</li>
-								<li>[click] The recognizer, at the top, cuts the line into thin vertical slices, a few pixels wide. LSTM layers read those slices forwards and backwards, so each slice is seen with the whole line around it. For every slice, the recognizer then writes one letter, or a blank: the row of letters and dashes.</li>
-								<li>A wide letter covers two slices, so it comes out twice: T T, p p. Repeats merge, blanks drop out, and you get the line above, where Tesseract read the h of The as a b: Tbe.</li>
-								<li>Tbe is plainly not a word. A recognizer&rsquo;s mistake looks like a mistake: what we, as a community, came to know as dirty OCR.</li>
-								<li>[click] The vision-language model, below, cuts the same photograph into squares, or patches. An image encoder turns each square into a vector, a list of numbers, and a small network, the projector, turns those vectors into input the language model reads like extra words. In the row, they come after our instruction, which is cut into pieces like any text: the grey-blue pieces.</li>
-								<li>[click] Then the language model writes one piece at a time, a token: a word or part of a word. Each piece is chosen with everything before it in view: the instruction, the image, and what it has written so far. No piece has to come from one place on the line, and the answer gives no positions to check.</li>
-								<li><mark>At vine, the image says gar; the words before it say yard. Seven times in fifteen, the words won.</mark> That is the language model&rsquo;s prior: in the text it was trained on, Bibles included, the parable of the vine goes on as yard.</li>
-								<li>Historical collections are full of unusual words, where that prior does not help. Can we still measure these errors the old way?</li>
+								<li>[click] The recognizer, at the top, cuts the line into thin vertical slices, a few pixels wide. LSTM layers read those slices forwards and backwards, so each slice is seen with the whole line around it. For every slice, the recognizer then writes one letter, or a blank.</li>
+								<li>A wide letter covers two slices, so it comes out twice.</li>
+								<li>In this example, Tesseract reads the second character as a b instead of an h, and that b makes it into the final output.</li>
+								<li>Tbe is clearly not a word. A recognizer&rsquo;s mistake often looks like a mistake. This is what we, as a community, came to know as &ldquo;dirty OCR&rdquo;.</li>
+								<li>[click] The vision-language model, below, cuts the same photograph into squares, or patches. An image encoder turns each square into a vector, a list of numbers, and a small network, the projector, turns those vectors into input the language model reads like extra words. In the row, they come after our instruction.</li>
+								<li>[click] Then the language model writes one piece at a time, a token: a word or part of a word. Each piece is chosen with everything before it in view: the instruction, the image, and what it has written so far. What it returns does not necessarily come from one particular place on the line, from specific pixel coordinates. So the transcription we get back from the model gives no positions that we can check.</li>
+								<li><mark>When the model, writing its output, reaches &ldquo;vine&rdquo;, the image says &ldquo;gar&rdquo;, but it writes &ldquo;yard&rdquo;. That is the language model&rsquo;s prior: in the text it was trained on, Bibles included, &ldquo;the parable of the vine&rdquo; goes on as &ldquo;yard&rdquo;.</mark></li>
+								<li>Now, the language model&rsquo;s prior, which pushes it toward probable continuations in natural language, is very useful. That is how we get very fluent text that makes few mistakes. But for the transcription of historical collections, that prior can also be damaging: historical texts are full of unusual words, where it does not help.</li>
 							</ul>
 							<hr />
 							<div style="color: #6b7076">
@@ -465,15 +465,16 @@
 						</div>
 					</div>
 					<aside class="notes">
-						<p style="color: #8a8f95"><em>1 min 45.</em></p>
+						<p style="color: #8a8f95"><em>Wouter: ~1 min 45.</em></p>
 						<ul>
-							<li>The field has settled on two error rates. The character error rate counts the edits you need to turn one string into the other: letters changed, dropped or added between the page and the transcription.</li>
+							<li>Of course, automatic transcription has never been without mistakes, and the field has always used metrics to measure the quality of the output of any kind of automatic transcription system.</li>
+							<li>Generally, we use two. The character error rate, or CER, counts the edits you need to turn one string into the other.</li>
 							<li>If the page says learn and the transcription says leam, that is two edits: the r becomes an m, and the n is dropped.</li>
-							<li>[click] Vinegar to vineyard is also two edits: swap the g for a y, add the d. The same number of operations, so to the error rate the two mistakes are the same size. A spell checker catches leam and lets vineyard through.</li>
-							<li>For classical OCR this was perfectly fine, because its errors were visible noise.</li>
-							<li>[click] The word error rate counts the same way, in words. Speech recognition met this problem first. Drop the uh from &ldquo;I uh did not sign it&rdquo;: one word error, and nobody minds, because you want what was said, not every filler.</li>
-							<li>[click] Drop the not: also one word error, the same rate. But now the transcript says the opposite, which in a courtroom is the whole case.</li>
-							<li><mark>That is the problem this paper is about. When a system&rsquo;s typical error is a real word in a plausible sentence, its output can look more trustworthy than it is, and a lower error rate does not tell you whether the text is faithful.</mark></li>
+							<li>[click] Vinegar to vineyard is also two edits: swap the g for a y, add the d. That is the same number of operations, so to this error rate the two mistakes are the same size.</li>
+							<li>For classical OCR this was perfectly fine, because its errors were visible noise. But for VLM-aided transcription, I don&rsquo;t know if CER is still a robust metric.</li>
+							<li>[click] In automatic speech recognition, scholars are dealing with the same problem. Their most common measure, the word error rate, counts how many words are wrong in the output, and it is not a robust metric either. Drop the uh from &ldquo;I uh did not sign it&rdquo;: that is one word error, but usually one that nobody minds, because the message is preserved.</li>
+							<li>[click] Drop the not: also one word error, the same rate. But now the transcript says the opposite, and the whole meaning of the sentence is corrupted.</li>
+							<li><mark>That is the problem our paper is about. The most typical error of a VLM is no longer noise but a real word in a plausible sentence. The output of a VLM can therefore look more trustworthy than it is, and a lower error rate does not tell you whether the text is actually faithful.</mark></li>
 							<li>So what do the errors of these models look like?</li>
 						</ul>
 						<hr />
@@ -536,16 +537,16 @@
 							</div>
 						</div>
 						<aside class="notes">
-							<p style="color: #8a8f95"><em>1 min 50.</em></p>
+							<p style="color: #8a8f95"><em>Wouter: 1 min 50. Hand over to Andy at the end.</em></p>
 							<ul>
-								<li>Vision-language models still make the old errors, but they add new kinds. We found six, each with a real example from our runs.</li>
+								<li>Vision-language models still make the old errors, but they add new kinds. This is an ontology of what we found.</li>
 								<li>Garble, the noisy category: not a word, or words split and run together. Tesseract did not do a great job here: &ldquo;you one thing&rdquo; became &ldquo;youoenies thISB 5&rdquo;. Nobody can mistake this for English.</li>
-								<li>[click] Silent normalization: the page prints per&#383;waded, and Mistral Medium wrote persuaded, all fifteen times. The long s became a round s, the w became a u. We asked for a diplomatic transcription and got an editorial layer, without a word about it.</li>
+								<li>[click] Silent normalization: the page prints per&#383;waded, and Mistral Medium wrote persuaded. The long s became a round s, the w became a u. We asked for a diplomatic transcription and got an editorial layer.</li>
 								<li>[click] It also goes the other way: the text made to look older than it is. GPT-5 mini turned the v of gave into a u: gaue. Something in the image, the old type, kicks it into a different gear, and it starts to cosplay historical English.</li>
 								<li>[click] Entity smoothing: the hand says Gaunt; GPT-4o and GPT-5 both wrote Gandhi, the far more familiar name.</li>
-								<li>[click] Confabulated continuation: the line ends at &ldquo;the real acid&rdquo;, and GPT-5 just kept going: &ldquo;of extraordinary ontological power&rdquo;. Nothing on the page stands behind it.</li>
-								<li>[click] And the one our vinegar shows, the semantic substitution: a real word, spelled correctly, plausible in its sentence, standing in place of the word on the page. Nothing garbled, nothing fake about it.</li>
-								<li>[click] <mark>The outlined card is the one we count, and the rest of the talk is about it.</mark> How do you count an error that looks like correct text?</li>
+								<li>[click] Confabulated continuation: the line ends at &ldquo;the real acid&rdquo;, and GPT-5 just kept going: &ldquo;of extraordinary ontological power&rdquo;.</li>
+								<li>[click] And the one our vinegar shows, the <em>semantic substitution</em>: a real word, spelled correctly, plausible in its sentence, standing in place of the word on the page. There is nothing fake about it.</li>
+								<li>[click] How do you count an error that looks like correct text?</li>
 							</ul>
 							<hr />
 							<div style="color: #6b7076">
@@ -609,10 +610,9 @@
 					<p class="section-slide__number">2</p>
 					<h2>Measuring what the error rates miss</h2>
 					<aside class="notes">
-						<p style="color: #8a8f95"><em>20 s. Hand over to Andy at the end.</em></p>
+						<p style="color: #8a8f95"><em>Andy: 20 s.</em></p>
 						<ul>
 							<li>Part two: measuring what the error rates miss. To count this kind of error, we built Misnomer, an open-source program that compares a transcription with a checked reference.</li>
-							<li>I will let Andy take it from here.</li>
 						</ul>
 					</aside>
 				</section>
@@ -683,7 +683,7 @@
 						</div>
 					</div>
 					<aside class="notes">
-						<p style="color: #8a8f95"><em>2 min.</em></p>
+						<p style="color: #8a8f95"><em>Andy: ~2 min.</em></p>
 						<ul>
 							<li>Every word on which the transcription and the reference disagree is a substitution. Misnomer runs each one past four checks, in this order.</li>
 							<li>[click] First: is the text broken or joined? PyLaia wrote &ldquo;sug gest&rdquo; and &ldquo;canyou&rdquo;. Every letter is right; only the space is wrong.</li>
@@ -753,7 +753,7 @@
 						</svg>
 					</div>
 					<aside class="notes">
-						<p style="color: #8a8f95"><em>1 min 30.</em></p>
+						<p style="color: #8a8f95"><em>Andy: 1 min 30.</em></p>
 						<ul>
 							<li>So for each invisible substitution we want its direction: of the two words, which one does the context make more expected? Vineyard or vinegar, for example. That is this formula, &Delta;. Let me take it apart.</li>
 							<li>[click] We give both words to an auditor, a small open language model, each time after the same preceding words of the reference line. Ours is Qwen2.5, with half a billion parameters. It gives each word a probability: how likely is this word, right here? The auditor is none of the systems we test.</li>
@@ -1169,9 +1169,9 @@
 					<p class="section-slide__number">4</p>
 					<h2>Good enough for what?</h2>
 					<aside class="notes">
-						<p style="color: #8a8f95"><em>45 s. Leave time: the last minutes are for the room.</em></p>
+						<p style="color: #8a8f95"><em>Wouter: 45 s. Leave time: the last minutes are for the room.</em></p>
 						<ul>
-							<li>Part four. Our paper is called &ldquo;Not flawless, but good enough&rdquo;. I first read the phrase in an online discussion, after someone announced that Gemini 3 had solved handwriting recognition, and I have heard it many times since from people who use these models for transcription.</li>
+							<li>Our paper is called &ldquo;Not flawless, but good enough&rdquo;. I first read the phrase in an online discussion, after someone announced that Gemini 3 had solved handwriting recognition, and I have heard it many times since from people who use these models for transcription.</li>
 							<li>Sure, the results are not perfect, but they are good enough. Not flawless, but good enough. Good enough for what?</li>
 						</ul>
 					</aside>
