@@ -2616,18 +2616,39 @@ html:not(.nf-still) .reveal .ten:is([data-beat='1'], [data-beat='3']) .ten__word
 
 /* ---------- questions for the room ---------- */
 
-.reveal .asks {
+/* the questions for discussion (option A of DOCS/mockups/discussion, 2026-12-16): each
+   with an en dash on the title's left edge and the text indented past it (a dash hung in
+   the margin falls off the canvas at 1024 x 768), the question in grey serif and its point in
+   ink semibold, one question per click */
+.reveal .slides section ul.asks {
 	display: flex;
 	flex-direction: column;
-	gap: 22px;
-	width: 860px;
-}
-.reveal .slides section .asks p {
+	gap: 34px;
+	width: 874px;
 	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.reveal .slides section ul.asks > li {
+	position: relative;
+	margin: 0;
+	padding: 0 0 0 34px;
 	font-family: var(--nf-serif);
 	font-size: var(--t-display-s);
 	line-height: 1.28;
+	color: var(--nf-grey);
 	text-wrap: pretty;
+}
+.reveal .slides section ul.asks > li::before {
+	content: '\2013';
+	position: absolute;
+	left: 0;
+	top: 0;
+	color: var(--nf-faint);
+}
+.reveal .slides section ul.asks b {
+	font-weight: 600;
+	color: var(--nf-ink);
 }
 
 /* ---------- backups ---------- */
