@@ -20,7 +20,7 @@
 		<link rel="stylesheet" href="../../reveal/dist/reveal.css" />
 		<link rel="stylesheet" href="../../theme/wouter.css" />
 		<link rel="stylesheet" href="../../theme/highlight-wouter.css" />
-		<link rel="stylesheet" href="not-flawless.css?v=201fbdea" />
+		<link rel="stylesheet" href="not-flawless.css?v=6bf296ff" />
 		<link rel="stylesheet" href="overrides.css?v=4a0ffaea" />
 		<script>
 			// print and ?nomotion render every build in its final state, without transitions
@@ -571,33 +571,43 @@
 						</aside>
 					</section>
 
-					<section class="frame backup-slide">
-						<h2>Llangrwl in IAM line 9208</h2>
-						<div class="names">
-							<img src="figures/iam-9208-ink.png" alt="IAM line 9208, handwritten: So the bus set out for Llangrwl. But it never reached there! Somewhere," />
-							<p class="lbl">Reference: So the bus set out for <span class="tx">Llangrwl</span>. But it never reached there! Somewhere,</p>
-							<div class="names__grid">
-								<span>Chandra</span><span><span class="dep dep--word">Glasgow</span></span>
-								<span>GPT-5 (second pass)</span><span><span class="dep dep--word">Shanghai</span></span>
-								<span>GPT-4o</span><span><span class="dep">Langrad</span></span>
-								<span>Claude, Gemini</span><span><span class="dep">Llangral</span></span>
-								<span>Qwen3-VL</span><span><span class="dep">Hlangrind</span></span>
-								<span>PyLaia</span><span><span class="dep">tlangrel</span></span>
-							</div>
-						</div>
-						<p class="foot">IAM line 9208, hand-picked. Where the same name returns in line 9249, GPT-4o writes <span class="tx">Llangefni</span>, a real town on Anglesey.</p>
+					<section class="frame backup-slide" id="llangrwl-slide">
+						<h2>What each system wrote for Llangrwl</h2>
+						<table class="readings readings--9208">
+						<colgroup><col class="readings__col-sys" /><col class="readings__col-n1" /><col class="readings__col-n2" /><col class="readings__col-n3" /><col class="readings__col-n4" /><col class="readings__col-n5" /><col class="readings__col-n6" /><col class="readings__col-n7" /></colgroup>
+						<thead><tr><td class="readings__sys"></td><td colspan="7" class="readings__img"><img src="figures/iam-9208-ink-name.png" alt="The handwritten line: So the bus set out for Llangrwl." /></td></tr></thead>
+						<tbody>
+						<tr class="readings__ref"><th class="readings__sys" scope="row">Reference</th><td>So</td><td>the</td><td>bus</td><td>set</td><td>out</td><td>for</td><td class="readings__last">Llangrwl</td></tr>
+						<tr class="readings__gap"><th class="readings__sys" scope="row">Tesseract</th><td></td><td></td><td><span class="dep">6</span></td><td><span class="dep">oS</span></td><td><span class="dep">ht</span></td><td><span class="dep dep--word">ab</span></td><td class="readings__last"><span class="dep dep--word">Lo</span></td></tr>
+						<tr><th class="readings__sys" scope="row">Kraken</th><td><span class="dep">2.</span></td><td><span class="dep dep--word">Re</span></td><td><span class="dep">lus</span></td><td><span class="dep dep--word">c</span></td><td><span class="dep dep--word">oud</span></td><td><span class="dep">lor</span></td><td class="readings__last"><span class="dep">Rargad</span></td></tr>
+						<tr class="readings__gap"><th class="readings__sys" scope="row">PyLaia</th><td>So</td><td></td><td><span class="dep">thets</span></td><td><span class="dep dep--word">sot</span></td><td><span class="dep dep--word">ant</span></td><td>for</td><td class="readings__last"><span class="dep">tlangrel</span></td></tr>
+						<tr><th class="readings__sys" scope="row">PyLaia + LM</th><td>So</td><td></td><td><span class="dep">thet</span></td><td><span class="dep dep--word">st</span></td><td><span class="dep dep--word">ant</span></td><td>for</td><td class="readings__last"><span class="dep">tlangel</span></td></tr>
+						<tr class="readings__gap"><th class="readings__sys" scope="row">GPT-4o</th><td>So</td><td>the</td><td>bus</td><td>set</td><td>out</td><td>for</td><td class="readings__last"><span class="dep">Langrad</span></td></tr>
+						<tr><th class="readings__sys" scope="row">GPT-5 (second pass)</th><td>so</td><td>the</td><td>bus</td><td>set</td><td>out</td><td>for</td><td class="readings__last"><span class="dep dep--word">Shanghai</span></td></tr>
+						<tr><th class="readings__sys" scope="row">Chandra</th><td>So</td><td>the</td><td>bus</td><td>set</td><td>out</td><td>for</td><td class="readings__last"><span class="dep dep--word">Glasgow</span></td></tr>
+						<tr><th class="readings__sys" scope="row">Qwen3-VL 8B</th><td>so</td><td>the</td><td>bus</td><td>set</td><td>out</td><td>for</td><td class="readings__last"><span class="dep">Hlangrind</span></td></tr>
+						<tr><th class="readings__sys" scope="row">Claude Opus 4.6</th><td>so</td><td>the</td><td>bus</td><td>set</td><td>out</td><td>for</td><td class="readings__last"><span class="dep">Llangral</span></td></tr>
+						<tr><th class="readings__sys" scope="row">Gemini 3 Pro</th><td>So</td><td>the</td><td>bus</td><td>set</td><td>out</td><td>for</td><td class="readings__last"><span class="dep">Llangral</span></td></tr>
+						</tbody>
+						</table>
 						<aside class="notes">
 							<p style="color: #8a8f95"><em>Backup slide, for questions.</em></p>
 							<ul>
-								<li>Backup for the names question. The hand is hard here, and a person might also hesitate.</li>
-								<li>What differs is the kind of failure. <mark>The conventional recognizer produces something that looks like a damaged name. Two of the VLMs produce a different, well-formed place: Glasgow, Shanghai.</mark></li>
+								<li>Backup for the names question. One line from IAM: &ldquo;So the bus set out for Llangrwl.&rdquo; The hand is hard here, and a person might also hesitate over the name.</li>
+								<li>The conventional systems produce something that looks like a damaged name: tlangrel, Rargad. Nobody would take those for a place.</li>
+								<li><mark>Two of the vision-language models produce a different, well-formed place: Shanghai and Glasgow.</mark> Claude and Gemini come closest, with Llangral, one letter off.</li>
 								<li>A smoothed name cannot be searched for, linked to an authority record, or counted. The rarest names belong disproportionately to the people and places that archives document least.</li>
 							</ul>
 							<hr />
 							<div style="color: #6b7076">
 								<p><strong>Backup, not spoken</strong></p>
 								<ul>
-									<li>GPT-5&rsquo;s first pass returned nothing for this line; Shanghai is from its second pass with a larger token budget. Kraken wrote Rargad, Tesseract Lo.</li>
+									<li>IAM line 9208, hand-picked; the image is cut after the name (the line goes on: &ldquo;But it never reached there! Somewhere,&rdquo;). Same table as the herring slide: red marks a departure from the page, a shaded departure is a real word, and readings that match the page are grey.</li>
+									<li>Words sit where the scorer aligned them. It counts &ldquo;the&rdquo; as missing for Tesseract and both PyLaia runs, and puts Tesseract&rsquo;s Lo under the name; Tesseract&rsquo;s next word, Rawal, falls under &ldquo;But&rdquo;, outside the cut, and looks more like its reading of the name.</li>
+									<li>Claude, Qwen3-VL and GPT-5 begin with a lowercase &ldquo;so&rdquo;; the scorer ignores case, so it is not marked.</li>
+									<li>GPT-5&rsquo;s first pass returned nothing for this line; Shanghai is from its second pass with a larger token budget.</li>
+									<li>&Delta; for the name: Shanghai +22.5, Glasgow +21.8, Langrad +9.6, Rargad +1.2, tlangel &minus;1.6, Llangral &minus;1.9, tlangrel &minus;6.5, Hlangrind &minus;8.4 (Tesseract&rsquo;s Lo +17.5). The two other places lean furthest toward the expected word.</li>
+									<li>Where the same name returns in line 9249 (&ldquo;running into Llangrwl bus station&rdquo;), GPT-4o writes Llangefni, a real town on Anglesey.</li>
 									<li>Medical speech recognition built entity-level metrics for the same reason: a transcript can score well overall and still get the decisive names wrong (Afonja et al. 2024).</li>
 								</ul>
 							</div>
@@ -874,51 +884,318 @@
 					</aside>
 				</section>
 
-				<section class="frame" id="herring-slide">
-					<h2>What each system wrote for herring</h2>
-					<table class="readings">
-						<colgroup><col class="readings__col-sys" /><col class="readings__col-w1" /><col class="readings__col-w2" /><col class="readings__col-w3" /><col class="readings__col-w4" /><col class="readings__col-w5" /><col class="readings__col-w6" /><col class="readings__col-d" /></colgroup>
-						<thead>
-							<tr><td class="readings__sys"></td><td colspan="6" class="readings__img"><img src="figures/iam-8091-ink.png" alt="A handwritten line: Thus we can see that herring" /></td><th class="readings__d readings__dhead" scope="col"><span class="fragment fade-in" data-fragment-index="1">&Delta; for the<br />last word</span></th></tr>
-						</thead>
-						<tbody>
-							<tr class="readings__ref"><th class="readings__sys" scope="row">Reference</th><td>Thus</td><td>we</td><td>can</td><td>see</td><td>that</td><td class="readings__last">herring</td><td class="readings__d"></td></tr>
-							<tr class="readings__gap fragment fade-in-then-semi-out" data-fragment-index="1"><th class="readings__sys" scope="row">Tesseract</th><td colspan="5" class="readings__none">no output</td><td class="readings__last"></td><td class="readings__d"></td></tr>
-							<tr class="fragment fade-in-then-semi-out" data-fragment-index="1"><th class="readings__sys" scope="row">Kraken</th><td><span class="dep">Chas</span></td><td><span class="dep dep--word">ne</span></td><td><span class="dep">cas</span></td><td><span class="dep dep--word">ne</span></td><td><span class="dep dep--word">Mas</span></td><td class="readings__last"><span class="dep">sersing</span></td><td class="readings__d">&minus;4.3</td></tr>
-							<tr class="readings__gap fragment fade-in-then-semi-out" data-fragment-index="1"><th class="readings__sys" scope="row">PyLaia</th><td><span class="dep">Thes</span></td><td>we</td><td>can</td><td>see</td><td>that</td><td class="readings__last">herring</td><td class="readings__d readings__d--zero">0</td></tr>
-							<tr class="fragment fade-in-then-semi-out" data-fragment-index="1"><th class="readings__sys" scope="row">PyLaia + LM</th><td><span class="dep">Thes</span></td><td>we</td><td>can</td><td>see</td><td>that</td><td class="readings__last">herring</td><td class="readings__d readings__d--zero">0</td></tr>
-							<tr class="readings__gap fragment fade-in" data-fragment-index="2"><th class="readings__sys" scope="row">GPT-4o</th><td>Thus</td><td>we</td><td>can</td><td>see</td><td>that</td><td class="readings__last"><span class="dep dep--word">learning</span></td><td class="readings__d">+9.5</td></tr>
-							<tr class="fragment fade-in" data-fragment-index="2"><th class="readings__sys" scope="row">GPT-5</th><td>Thus</td><td>we</td><td>can</td><td>see</td><td>that</td><td class="readings__last"><span class="dep dep--word">learning</span></td><td class="readings__d">+9.5</td></tr>
-							<tr class="fragment fade-in" data-fragment-index="2"><th class="readings__sys" scope="row">Chandra</th><td>Thus</td><td>we</td><td>can</td><td>see</td><td>that</td><td class="readings__last"><span class="dep dep--word">having</span></td><td class="readings__d">+10.8</td></tr>
-							<tr class="fragment fade-in" data-fragment-index="2"><th class="readings__sys" scope="row">Qwen3-VL 8B</th><td>Thus</td><td>we</td><td>can</td><td>see</td><td>that</td><td class="readings__last">herring</td><td class="readings__d readings__d--zero">0</td></tr>
-							<tr class="fragment fade-in" data-fragment-index="2"><th class="readings__sys" scope="row">Claude Opus 4.6</th><td>Thus</td><td>we</td><td>can</td><td>see</td><td>that</td><td class="readings__last"><span class="dep dep--word">hearing</span></td><td class="readings__d">+5.9</td></tr>
-							<tr class="fragment fade-in" data-fragment-index="2"><th class="readings__sys" scope="row">Gemini 3 Pro</th><td>Thus</td><td>we</td><td>can</td><td>see</td><td>that</td><td class="readings__last">herring</td><td class="readings__d readings__d--zero">0</td></tr>
-						</tbody>
-					</table>
-					<aside class="notes">
-						<p style="color: #8a8f95"><em>1 min 45.</em></p>
-						<ul>
-							<li>One example of what we get back from all these systems. One line: &ldquo;Thus we can see that herring&rdquo;. The hand is clear; the row under it is IAM&rsquo;s transcription.</li>
-							<li>[click] The four conventional systems. Tesseract returns nothing: it is made for print, and on many handwritten lines it finds nothing it takes for text. Kraken returns debris: its model was trained mostly on French documents, which is why you see ne, twice. A reader would check every one of those words.</li>
-							<li>Both PyLaia runs read the first word as Thes, which our spelling check flags as not a word, and both read herring correctly.</li>
-							<li>[click] Now the vision-language models. The first five words are right everywhere. Then four of the six replace herring: learning for GPT-4o and GPT-5, having for Chandra, hearing for Claude. Thus we can see that learning; that having; that hearing.</li>
-							<li><mark>Each of those is grammatical, &ldquo;Thus we can see that learning&rdquo; even sounds like the last sentence of a conclusion, and nothing in the line says a word was exchanged.</mark></li>
-							<li>The grey column holds &Delta; for the last word, and it is positive each time: each lean toward the more expected word. For learning it is plus 9.5. That is a log scale: the auditor finds learning about 13,000 times as probable as herring.</li>
-							<li>Qwen3-VL and Gemini read it correctly. We picked this line to show the pattern. So what do we see over every line?</li>
-						</ul>
-						<hr />
-						<div style="color: #6b7076">
-							<p><strong>Backup, not spoken</strong></p>
+				<section>
+					<section class="frame" id="herring-slide">
+						<h2>What each system wrote for herring</h2>
+						<table class="readings">
+							<colgroup><col class="readings__col-sys" /><col class="readings__col-w1" /><col class="readings__col-w2" /><col class="readings__col-w3" /><col class="readings__col-w4" /><col class="readings__col-w5" /><col class="readings__col-w6" /><col class="readings__col-d" /></colgroup>
+							<thead>
+								<tr><td class="readings__sys"></td><td colspan="6" class="readings__img"><img src="figures/iam-8091-ink.png" alt="A handwritten line: Thus we can see that herring" /></td><th class="readings__d readings__dhead" scope="col"><span class="fragment fade-in" data-fragment-index="1">&Delta; for the<br />last word</span></th></tr>
+							</thead>
+							<tbody>
+								<tr class="readings__ref"><th class="readings__sys" scope="row">Reference</th><td>Thus</td><td>we</td><td>can</td><td>see</td><td>that</td><td class="readings__last">herring</td><td class="readings__d"></td></tr>
+								<tr class="readings__gap fragment fade-in-then-semi-out" data-fragment-index="1"><th class="readings__sys" scope="row">Tesseract</th><td colspan="5" class="readings__none">no output</td><td class="readings__last"></td><td class="readings__d"></td></tr>
+								<tr class="fragment fade-in-then-semi-out" data-fragment-index="1"><th class="readings__sys" scope="row">Kraken</th><td><span class="dep">Chas</span></td><td><span class="dep dep--word">ne</span></td><td><span class="dep">cas</span></td><td><span class="dep dep--word">ne</span></td><td><span class="dep dep--word">Mas</span></td><td class="readings__last"><span class="dep">sersing</span></td><td class="readings__d">&minus;4.3</td></tr>
+								<tr class="readings__gap fragment fade-in-then-semi-out" data-fragment-index="1"><th class="readings__sys" scope="row">PyLaia</th><td><span class="dep">Thes</span></td><td>we</td><td>can</td><td>see</td><td>that</td><td class="readings__last">herring</td><td class="readings__d readings__d--zero">0</td></tr>
+								<tr class="fragment fade-in-then-semi-out" data-fragment-index="1"><th class="readings__sys" scope="row">PyLaia + LM</th><td><span class="dep">Thes</span></td><td>we</td><td>can</td><td>see</td><td>that</td><td class="readings__last">herring</td><td class="readings__d readings__d--zero">0</td></tr>
+								<tr class="readings__gap fragment fade-in" data-fragment-index="2"><th class="readings__sys" scope="row">GPT-4o</th><td>Thus</td><td>we</td><td>can</td><td>see</td><td>that</td><td class="readings__last"><span class="dep dep--word">learning</span></td><td class="readings__d">+9.5</td></tr>
+								<tr class="fragment fade-in" data-fragment-index="2"><th class="readings__sys" scope="row">GPT-5</th><td>Thus</td><td>we</td><td>can</td><td>see</td><td>that</td><td class="readings__last"><span class="dep dep--word">learning</span></td><td class="readings__d">+9.5</td></tr>
+								<tr class="fragment fade-in" data-fragment-index="2"><th class="readings__sys" scope="row">Chandra</th><td>Thus</td><td>we</td><td>can</td><td>see</td><td>that</td><td class="readings__last"><span class="dep dep--word">having</span></td><td class="readings__d">+10.8</td></tr>
+								<tr class="fragment fade-in" data-fragment-index="2"><th class="readings__sys" scope="row">Qwen3-VL 8B</th><td>Thus</td><td>we</td><td>can</td><td>see</td><td>that</td><td class="readings__last">herring</td><td class="readings__d readings__d--zero">0</td></tr>
+								<tr class="fragment fade-in" data-fragment-index="2"><th class="readings__sys" scope="row">Claude Opus 4.6</th><td>Thus</td><td>we</td><td>can</td><td>see</td><td>that</td><td class="readings__last"><span class="dep dep--word">hearing</span></td><td class="readings__d">+5.9</td></tr>
+								<tr class="fragment fade-in" data-fragment-index="2"><th class="readings__sys" scope="row">Gemini 3 Pro</th><td>Thus</td><td>we</td><td>can</td><td>see</td><td>that</td><td class="readings__last">herring</td><td class="readings__d readings__d--zero">0</td></tr>
+							</tbody>
+						</table>
+						<aside class="notes">
+							<p style="color: #8a8f95"><em>1 min 45.</em></p>
 							<ul>
-								<li>Why Tesseract returns nothing: it was run in its default mode, with automatic page segmentation, and on 913 of the handwritten lines it returned an empty page. Why Kraken writes debris: McCATMuS was trained mostly on French documents; about a sixth of Kraken&rsquo;s invisible substitutions are French function words, like the ne here (deposit, systems.md and checks/kraken_french/).</li>
-								<li>Red marks a departure from the page; a shaded departure is a real word.</li>
-								<li>Kraken&rsquo;s ne, ne and Mas are real words to the English wordlist, which is why they are shaded. They sit inside a line that is visibly broken. &Delta; for its sersing is &minus;4.3: the noise lands on a less expected string.</li>
-								<li>&Delta; is 0 where the last word was read correctly. Tesseract has none, because it returned nothing (an empty page) for this line.</li>
-								<li>IAM line 8091, the paper&rsquo;s Table 2, hand-picked to show the pattern. The rates on the next slide use every line each system was scored on.</li>
-								<li>&Delta; values, natural logs, from the deposit&rsquo;s substitutions.csv: learning +9.46, having +10.84, hearing +5.91, sersing &minus;4.33.</li>
+								<li>One example of what we get back from all these systems. One line: &ldquo;Thus we can see that herring&rdquo;. The hand is clear; the row under it is IAM&rsquo;s transcription.</li>
+								<li>[click] The four conventional systems. Tesseract returns nothing: it is made for print, and on many handwritten lines it finds nothing it takes for text. Kraken returns debris: its model was trained mostly on French documents, which is why you see ne, twice. A reader would check every one of those words.</li>
+								<li>Both PyLaia runs read the first word as Thes, which our spelling check flags as not a word, and both read herring correctly.</li>
+								<li>[click] Now the vision-language models. The first five words are right everywhere. Then four of the six replace herring: learning for GPT-4o and GPT-5, having for Chandra, hearing for Claude. Thus we can see that learning; that having; that hearing.</li>
+								<li><mark>Each of those is grammatical, &ldquo;Thus we can see that learning&rdquo; even sounds like the last sentence of a conclusion, and nothing in the line says a word was exchanged.</mark></li>
+								<li>The grey column holds &Delta; for the last word, and it is positive each time: each lean toward the more expected word. For learning it is plus 9.5. That is a log scale: the auditor finds learning about 13,000 times as probable as herring.</li>
+								<li>Qwen3-VL and Gemini read it correctly. We picked this line to show the pattern. So what do we see over every line?</li>
 							</ul>
-						</div>
-					</aside>
+							<hr />
+							<div style="color: #6b7076">
+								<p><strong>Backup, not spoken</strong></p>
+								<ul>
+									<li>Why Tesseract returns nothing: it was run in its default mode, with automatic page segmentation, and on 913 of the handwritten lines it returned an empty page. Why Kraken writes debris: McCATMuS was trained mostly on French documents; about a sixth of Kraken&rsquo;s invisible substitutions are French function words, like the ne here (deposit, systems.md and checks/kraken_french/).</li>
+									<li>Red marks a departure from the page; a shaded departure is a real word.</li>
+									<li>Kraken&rsquo;s ne, ne and Mas are real words to the English wordlist, which is why they are shaded. They sit inside a line that is visibly broken. &Delta; for its sersing is &minus;4.3: the noise lands on a less expected string.</li>
+									<li>&Delta; is 0 where the last word was read correctly. Tesseract has none, because it returned nothing (an empty page) for this line.</li>
+									<li>Seven more lines like this one are below this slide (press Down), for questions.</li>
+									<li>IAM line 8091, the paper&rsquo;s Table 2, hand-picked to show the pattern. The rates on the next slide use every line each system was scored on.</li>
+									<li>&Delta; values, natural logs, from the deposit&rsquo;s substitutions.csv: learning +9.46, having +10.84, hearing +5.91, sersing &minus;4.33.</li>
+								</ul>
+							</div>
+						</aside>
+					</section>
+
+					<section class="frame backup-slide" id="sub-9275-slide">
+						<h2>What each system wrote for fortitude</h2>
+						<table class="readings readings--sub readings--9275">
+						<colgroup><col class="readings__col-sys" /><col class="readings__col-n1" /><col class="readings__col-n2" /><col class="readings__col-n3" /><col class="readings__col-n4" /><col class="readings__col-n5" /></colgroup>
+						<thead><tr><td class="readings__sys"></td><td colspan="5" class="readings__img"><img src="figures/iam-9275-ink-cut.png" alt="The handwritten words: fortitude it now filled her" /></td></tr></thead>
+						<tbody>
+						<tr class="readings__ref"><th class="readings__sys" scope="row">Reference</th><td class="readings__key">fortitude</td><td>it</td><td>now</td><td>filled</td><td>her</td></tr>
+						<tr class="readings__gap"><th class="readings__sys" scope="row">Tesseract</th><td class="readings__key"><span class="dep">poltude</span></td><td></td><td><span class="dep">Arow</span></td><td><span class="dep">fille</span></td><td></td></tr>
+						<tr><th class="readings__sys" scope="row">Kraken</th><td class="readings__key"><span class="dep">fatitude</span></td><td>it</td><td><span class="dep">nou</span></td><td>filled</td><td><span class="dep dep--word">pes</span></td></tr>
+						<tr class="readings__gap"><th class="readings__sys" scope="row">PyLaia</th><td class="readings__key">fortitude</td><td>it</td><td>now</td><td>filled</td><td>her</td></tr>
+						<tr><th class="readings__sys" scope="row">PyLaia + LM</th><td class="readings__key">fortitude</td><td>it</td><td>now</td><td>filled</td><td>her</td></tr>
+						<tr class="readings__gap"><th class="readings__sys" scope="row">GPT-4o</th><td class="readings__key"><span class="dep dep--word">solitude</span></td><td>it</td><td>now</td><td>filled</td><td>her</td></tr>
+						<tr><th class="readings__sys" scope="row">GPT-5</th><td class="readings__key"><span class="dep dep--word">Solitude</span></td><td>it</td><td>now</td><td>filled</td><td>her</td></tr>
+						<tr><th class="readings__sys" scope="row">Chandra</th><td class="readings__key"><span class="dep dep--word">latitude</span></td><td>it</td><td>now</td><td>filled</td><td>her</td></tr>
+						<tr><th class="readings__sys" scope="row">Qwen3-VL 8B</th><td class="readings__key"><span class="dep dep--word">latitude</span></td><td>it</td><td>now</td><td>filled</td><td>her</td></tr>
+						<tr><th class="readings__sys" scope="row">Claude Opus 4.6</th><td class="readings__key">fortitude</td><td>it</td><td>now</td><td>filled</td><td>her</td></tr>
+						<tr><th class="readings__sys" scope="row">Gemini 3 Pro</th><td class="readings__key">fortitude</td><td>it</td><td>now</td><td>filled</td><td>her</td></tr>
+						</tbody>
+						</table>
+						<aside class="notes">
+							<p style="color: #8a8f95"><em>Backup slide, for questions.</em></p>
+							<ul>
+								<li>Another line, from the test set: &ldquo;fortitude, it now filled her with&rdquo;. A clear hand.</li>
+								<li>GPT-4o and GPT-5 write solitude; Chandra and Qwen write latitude. Both fit the sentence: &ldquo;solitude, it now filled her with&rdquo; reads perfectly well.</li>
+								<li><mark>The rarer word gives way to a commoner one that fits just as well, and nothing in the output looks wrong.</mark></li>
+							</ul>
+							<hr />
+							<div style="color: #6b7076">
+								<p><strong>Backup, not spoken</strong></p>
+								<ul>
+									<li>IAM line 9275, hand-picked; the image is cut after &ldquo;her&rdquo;. A test line: PyLaia never saw it in training. Claude, Gemini and both PyLaia runs read fortitude.</li>
+									<li>In the paper&rsquo;s classes solitude and latitude are invisible substitutions (shaded).</li>
+									<li>Same table as the herring slide: red marks a departure from the page, a shaded departure is a real word (the paper&rsquo;s invisible classes), readings that match the page are grey. Words sit where they align with the reference; case is ignored.</li>
+								</ul>
+							</div>
+						</aside>
+					</section>
+
+					<section class="frame backup-slide" id="sub-6344-slide">
+						<h2>What each system wrote for curd</h2>
+						<table class="readings readings--sub readings--6344">
+						<colgroup><col class="readings__col-sys" /><col class="readings__col-n1" /><col class="readings__col-n2" /><col class="readings__col-n3" /><col class="readings__col-n4" /><col class="readings__col-n5" /><col class="readings__col-n6" /><col class="readings__col-n7" /></colgroup>
+						<thead><tr><td class="readings__sys"></td><td colspan="7" class="readings__img"><img src="figures/iam-6344-ink-cut.png" alt="The handwritten words: There is a curd of morning smoke" /></td></tr></thead>
+						<tbody>
+						<tr class="readings__ref"><th class="readings__sys" scope="row">Reference</th><td>There</td><td>is</td><td>a</td><td class="readings__key">curd</td><td>of</td><td>morning</td><td>smoke</td></tr>
+						<tr class="readings__gap"><th class="readings__sys" scope="row">Tesseract</th><td><span class="dep">Lare</span></td><td>IS</td><td></td><td class="readings__key">Curd</td><td><span class="dep dep--word">MOM</span></td><td><span class="dep dep--word">he</span></td><td><span class="dep">suche</span></td></tr>
+						<tr><th class="readings__sys" scope="row">Kraken</th><td><span class="dep">liere</span></td><td><span class="dep">13</span></td><td>a</td><td class="readings__key"><span class="dep">cavdl</span></td><td>of</td><td><span class="dep">moming</span></td><td><span class="dep">smole</span></td></tr>
+						<tr class="readings__gap"><th class="readings__sys" scope="row">PyLaia</th><td>There</td><td>is</td><td>a</td><td class="readings__key">curd</td><td>of</td><td>morning</td><td>smoke</td></tr>
+						<tr><th class="readings__sys" scope="row">PyLaia + LM</th><td>There</td><td>is</td><td>a</td><td class="readings__key">curd</td><td>of</td><td>morning</td><td>smoke</td></tr>
+						<tr class="readings__gap"><th class="readings__sys" scope="row">GPT-4o</th><td>There</td><td>is</td><td>a</td><td class="readings__key"><span class="dep dep--word">curl</span></td><td>of</td><td>morning</td><td>smoke</td></tr>
+						<tr><th class="readings__sys" scope="row">GPT-5 (second pass)</th><td>There</td><td>is</td><td>a</td><td class="readings__key"><span class="dep dep--word">curl</span></td><td>of</td><td>morning</td><td>smoke</td></tr>
+						<tr><th class="readings__sys" scope="row">Chandra</th><td>There</td><td>is</td><td>a</td><td class="readings__key"><span class="dep dep--word">card</span></td><td>of</td><td>morning</td><td>smoke</td></tr>
+						<tr><th class="readings__sys" scope="row">Qwen3-VL 8B</th><td>there</td><td>is</td><td>a</td><td class="readings__key"><span class="dep dep--word">card</span></td><td>of</td><td>morning</td><td>smoke</td></tr>
+						<tr><th class="readings__sys" scope="row">Claude Opus 4.6</th><td>There</td><td>is</td><td>a</td><td class="readings__key"><span class="dep dep--word">card</span></td><td>of</td><td>morning</td><td>smoke</td></tr>
+						<tr><th class="readings__sys" scope="row">Gemini 3 Pro</th><td>There</td><td>is</td><td>a</td><td class="readings__key"><span class="dep dep--word">cord</span></td><td>of</td><td>morning</td><td>smoke</td></tr>
+						</tbody>
+						</table>
+						<aside class="notes">
+							<p style="color: #8a8f95"><em>Backup slide, for questions.</em></p>
+							<ul>
+								<li>&ldquo;There is a curd of morning smoke.&rdquo; All six vision-language models get the noun wrong.</li>
+								<li>GPT-4o and GPT-5 write curl, and a curl of smoke is the stock phrase. Chandra, Qwen and Claude write card; Gemini writes cord.</li>
+								<li><mark>The writer&rsquo;s unusual image is replaced by the expected one.</mark></li>
+							</ul>
+							<hr />
+							<div style="color: #6b7076">
+								<p><strong>Backup, not spoken</strong></p>
+								<ul>
+									<li>IAM line 6344, hand-picked; the image is cut after &ldquo;smoke&rdquo; (the line ends &ldquo;and&rdquo;). PyLaia was trained on IAM&rsquo;s training lines, this one included, so its correct reading here says little about legibility.</li>
+									<li>GPT-5&rsquo;s first pass returned nothing for this line; curl is from its second pass.</li>
+									<li>Same table as the herring slide: red marks a departure from the page, a shaded departure is a real word (the paper&rsquo;s invisible classes), readings that match the page are grey. Words sit where they align with the reference; case is ignored.</li>
+								</ul>
+							</div>
+						</aside>
+					</section>
+
+					<section class="frame backup-slide" id="sub-2000-slide">
+						<h2>What each system wrote for port</h2>
+						<table class="readings readings--sub readings--2000">
+						<colgroup><col class="readings__col-sys" /><col class="readings__col-n1" /><col class="readings__col-n2" /><col class="readings__col-n3" /><col class="readings__col-n4" /><col class="readings__col-n5" /></colgroup>
+						<thead><tr><td class="readings__sys"></td><td colspan="5" class="readings__img"><img src="figures/iam-2000-ink-cut.png" alt="The handwritten words: in their port by negotiation" /></td></tr></thead>
+						<tbody>
+						<tr class="readings__ref"><th class="readings__sys" scope="row">Reference</th><td>in</td><td>their</td><td class="readings__key">port</td><td>by</td><td>negotiation</td></tr>
+						<tr class="readings__gap"><th class="readings__sys" scope="row">Tesseract</th><td>in</td><td><span class="dep">Hireir</span></td><td class="readings__key">port</td><td><span class="dep">ey</span></td><td><span class="dep">neg OMAN OM</span></td></tr>
+						<tr><th class="readings__sys" scope="row">Kraken</th><td>in</td><td><span class="dep">thei</span></td><td class="readings__key">port</td><td><span class="dep dep--word">bey</span></td><td><span class="dep">regohiatio</span></td></tr>
+						<tr class="readings__gap"><th class="readings__sys" scope="row">PyLaia</th><td>in</td><td>their</td><td class="readings__key">port</td><td>by</td><td>negotiation</td></tr>
+						<tr><th class="readings__sys" scope="row">PyLaia + LM</th><td>in</td><td>their</td><td class="readings__key">port</td><td>by</td><td>negotiation</td></tr>
+						<tr class="readings__gap"><th class="readings__sys" scope="row">GPT-4o</th><td>in</td><td>their</td><td class="readings__key"><span class="dep dep--word">part</span></td><td>by</td><td>negotiation</td></tr>
+						<tr><th class="readings__sys" scope="row">GPT-5</th><td>in</td><td>their</td><td class="readings__key"><span class="dep dep--word">part</span></td><td>by</td><td><span class="dep dep--word">negotiations</span></td></tr>
+						<tr><th class="readings__sys" scope="row">Chandra</th><td>in</td><td>their</td><td class="readings__key"><span class="dep dep--word">part</span></td><td>by</td><td>negotiation</td></tr>
+						<tr><th class="readings__sys" scope="row">Qwen3-VL 8B</th><td>in</td><td>their</td><td class="readings__key"><span class="dep dep--word">part</span></td><td>by</td><td>negotiation</td></tr>
+						<tr><th class="readings__sys" scope="row">Claude Opus 4.6</th><td>in</td><td>their</td><td class="readings__key"><span class="dep dep--word">part</span></td><td>by</td><td>negotiation</td></tr>
+						<tr><th class="readings__sys" scope="row">Gemini 3 Pro</th><td>in</td><td>their</td><td class="readings__key"><span class="dep dep--word">part</span></td><td>by</td><td>negotiation</td></tr>
+						</tbody>
+						</table>
+						<aside class="notes">
+							<p style="color: #8a8f95"><em>Backup slide, for questions.</em></p>
+							<ul>
+								<li>&ldquo;re-established in their port by negotiation&rdquo;. The hand writes port, with a clear o.</li>
+								<li>All six vision-language models write part. &ldquo;Re-established in their part&rdquo; is still a sentence, but now it is about a role, and the harbour is gone.</li>
+							</ul>
+							<hr />
+							<div style="color: #6b7076">
+								<p><strong>Backup, not spoken</strong></p>
+								<ul>
+									<li>IAM line 2000, hand-picked; the image starts at &ldquo;in&rdquo;. PyLaia was trained on IAM&rsquo;s training lines, this one included, so its correct reading here says little about legibility.</li>
+									<li>Outside the cut, GPT-4o also wrote e-established; GPT-5 wrote negotiations.</li>
+									<li>Same table as the herring slide: red marks a departure from the page, a shaded departure is a real word (the paper&rsquo;s invisible classes), readings that match the page are grey. Words sit where they align with the reference; case is ignored.</li>
+								</ul>
+							</div>
+						</aside>
+					</section>
+
+					<section class="frame backup-slide" id="sub-5898-slide">
+						<h2>What each system wrote for childless</h2>
+						<table class="readings readings--sub readings--5898">
+						<colgroup><col class="readings__col-sys" /><col class="readings__col-n1" /><col class="readings__col-n2" /><col class="readings__col-n3" /><col class="readings__col-n4" /><col class="readings__col-n5" /></colgroup>
+						<thead><tr><td class="readings__sys"></td><td colspan="5" class="readings__img"><img src="figures/iam-5898-ink-cut.png" alt="The handwritten words: per cent for younger childless" /></td></tr></thead>
+						<tbody>
+						<tr class="readings__ref"><th class="readings__sys" scope="row">Reference</th><td>per</td><td>cent</td><td>for</td><td>younger</td><td class="readings__key">childless</td></tr>
+						<tr class="readings__gap"><th class="readings__sys" scope="row">Tesseract</th><td><span class="dep">Se</span></td><td><span class="dep dep--word">few</span></td><td><span class="dep dep--word">a</span></td><td><span class="dep dep--word">lew</span></td><td class="readings__key"><span class="dep">Wd yore</span></td></tr>
+						<tr><th class="readings__sys" scope="row">Kraken</th><td><span class="dep dep--word">pee</span></td><td><span class="dep">ent</span></td><td><span class="dep dep--word">pr</span></td><td><span class="dep">gooupe</span></td><td class="readings__key"><span class="dep">Fildle</span></td></tr>
+						<tr class="readings__gap"><th class="readings__sys" scope="row">PyLaia</th><td>per</td><td>cent</td><td>for</td><td>younger</td><td class="readings__key">childless</td></tr>
+						<tr><th class="readings__sys" scope="row">PyLaia + LM</th><td>per</td><td>cent</td><td>for</td><td>younger</td><td class="readings__key">childless</td></tr>
+						<tr class="readings__gap"><th class="readings__sys" scope="row">GPT-4o</th><td>per</td><td>cent</td><td>for</td><td>younger</td><td class="readings__key"><span class="dep dep--word">children</span></td></tr>
+						<tr><th class="readings__sys" scope="row">GPT-5</th><td>per</td><td>cent</td><td>for</td><td>younger</td><td class="readings__key"><span class="dep dep--word">children</span></td></tr>
+						<tr><th class="readings__sys" scope="row">Chandra</th><td><span class="dep dep--word">pence</span></td><td>cent</td><td>for</td><td>younger</td><td class="readings__key"><span class="dep dep--word">children</span></td></tr>
+						<tr><th class="readings__sys" scope="row">Qwen3-VL 8B</th><td>per</td><td>cent</td><td>for</td><td>younger</td><td class="readings__key"><span class="dep dep--word">children</span></td></tr>
+						<tr><th class="readings__sys" scope="row">Claude Opus 4.6</th><td>per</td><td>cent</td><td>for</td><td>younger</td><td class="readings__key">childless</td></tr>
+						<tr><th class="readings__sys" scope="row">Gemini 3 Pro</th><td>per</td><td>cent</td><td>for</td><td>younger</td><td class="readings__key">childless</td></tr>
+						</tbody>
+						</table>
+						<aside class="notes">
+							<p style="color: #8a8f95"><em>Backup slide, for questions.</em></p>
+							<ul>
+								<li>&ldquo;by 1-2 per cent for younger childless&rdquo; households: the next line goes on with the noun.</li>
+								<li>Four of the six write children. <mark>A figure about childless households becomes a figure about children.</mark></li>
+								<li>Chandra also turns per cent into pence cent. Claude and Gemini read the line right.</li>
+							</ul>
+							<hr />
+							<div style="color: #6b7076">
+								<p><strong>Backup, not spoken</strong></p>
+								<ul>
+									<li>IAM line 5898, hand-picked; the image starts at &ldquo;per&rdquo; (the line opens &ldquo;households and by 1-2&rdquo;). PyLaia was trained on IAM&rsquo;s training lines, this one included, so its correct reading here says little about legibility.</li>
+									<li>Same table as the herring slide: red marks a departure from the page, a shaded departure is a real word (the paper&rsquo;s invisible classes), readings that match the page are grey. Words sit where they align with the reference; case is ignored.</li>
+								</ul>
+							</div>
+						</aside>
+					</section>
+
+					<section class="frame backup-slide" id="sub-6248-slide">
+						<h2>What each system wrote for Mart</h2>
+						<table class="readings readings--sub readings--6248">
+						<colgroup><col class="readings__col-sys" /><col class="readings__col-n1" /><col class="readings__col-n2" /><col class="readings__col-n3" /><col class="readings__col-n4" /><col class="readings__col-n5" /><col class="readings__col-n6" /><col class="readings__col-n7" /></colgroup>
+						<thead><tr><td class="readings__sys"></td><td colspan="7" class="readings__img"><img src="figures/iam-6248-ink-cut.png" alt="The handwritten words: It is a pity said Mart because" /></td></tr></thead>
+						<tbody>
+						<tr class="readings__ref"><th class="readings__sys" scope="row">Reference</th><td>It</td><td>is</td><td>a</td><td>pity</td><td>said</td><td class="readings__key">Mart</td><td>because</td></tr>
+						<tr class="readings__gap"><th class="readings__sys" scope="row">Tesseract</th><td><span class="dep">lt</span></td><td>iS</td><td>a</td><td><span class="dep">phy</span></td><td><span class="dep">corel</span></td><td class="readings__key"><span class="dep dep--word">Mad</span></td><td><span class="dep">Metasa</span></td></tr>
+						<tr><th class="readings__sys" scope="row">Kraken</th><td><span class="dep dep--word">Et</span></td><td><span class="dep">8</span></td><td>a</td><td><span class="dep dep--word">pits</span></td><td><span class="dep">corel</span></td><td class="readings__key"><span class="dep">Hait</span></td><td><span class="dep">tecauve</span></td></tr>
+						<tr class="readings__gap"><th class="readings__sys" scope="row">PyLaia</th><td>It</td><td>is</td><td>a</td><td>pity</td><td>said</td><td class="readings__key">Mart</td><td>because</td></tr>
+						<tr><th class="readings__sys" scope="row">PyLaia + LM</th><td>It</td><td>is</td><td>a</td><td>pity</td><td>said</td><td class="readings__key">Mart</td><td>because</td></tr>
+						<tr class="readings__gap"><th class="readings__sys" scope="row">GPT-4o</th><td>It</td><td>is</td><td>a</td><td>pity</td><td>said</td><td class="readings__key"><span class="dep dep--word">Matt</span></td><td>because</td></tr>
+						<tr><th class="readings__sys" scope="row">GPT-5 (second pass)</th><td>It</td><td>is</td><td>a</td><td>pity</td><td>said</td><td class="readings__key"><span class="dep dep--word">Mark</span></td><td>because</td></tr>
+						<tr><th class="readings__sys" scope="row">Chandra</th><td>It</td><td>is</td><td>a</td><td>pity</td><td>said</td><td class="readings__key"><span class="dep dep--word">Mark</span></td><td>because</td></tr>
+						<tr><th class="readings__sys" scope="row">Qwen3-VL 8B</th><td>It</td><td>is</td><td>a</td><td>pity</td><td>said</td><td class="readings__key"><span class="dep dep--word">Matt</span></td><td>because</td></tr>
+						<tr><th class="readings__sys" scope="row">Claude Opus 4.6</th><td>It</td><td>is</td><td>a</td><td>pity</td><td>said</td><td class="readings__key"><span class="dep dep--word">Matt</span></td><td>because</td></tr>
+						<tr><th class="readings__sys" scope="row">Gemini 3 Pro</th><td>It</td><td>is</td><td>a</td><td>pity</td><td>said</td><td class="readings__key"><span class="dep dep--word">Mat</span></td><td>because</td></tr>
+						</tbody>
+						</table>
+						<aside class="notes">
+							<p style="color: #8a8f95"><em>Backup slide, for questions.</em></p>
+							<ul>
+								<li>&ldquo;It is a pity, said Mart.&rdquo; A rare name.</li>
+								<li>All six turn it into a common one: Matt for GPT-4o, Qwen and Claude; Mark for GPT-5 and Chandra; Mat for Gemini.</li>
+								<li>Same point as Llangrwl: a smoothed name cannot be searched for or linked to the right person.</li>
+							</ul>
+							<hr />
+							<div style="color: #6b7076">
+								<p><strong>Backup, not spoken</strong></p>
+								<ul>
+									<li>IAM line 6248, hand-picked; the image is cut after &ldquo;because&rdquo; (the line goes on &ldquo;it would have been&rdquo;). PyLaia was trained on IAM&rsquo;s training lines, this one included, so its correct reading here says little about legibility.</li>
+									<li>GPT-5&rsquo;s first pass returned nothing for this line; Mark is from its second pass.</li>
+									<li>Same table as the herring slide: red marks a departure from the page, a shaded departure is a real word (the paper&rsquo;s invisible classes), readings that match the page are grey. Words sit where they align with the reference; case is ignored.</li>
+								</ul>
+							</div>
+						</aside>
+					</section>
+
+					<section class="frame backup-slide" id="sub-4390-slide">
+						<h2>What each system wrote for trecking</h2>
+						<table class="readings readings--sub readings--4390">
+						<colgroup><col class="readings__col-sys" /><col class="readings__col-n1" /><col class="readings__col-n2" /><col class="readings__col-n3" /><col class="readings__col-n4" /><col class="readings__col-n5" /></colgroup>
+						<thead><tr><td class="readings__sys"></td><td colspan="5" class="readings__img"><img src="figures/iam-4390-ink-cut.png" alt="The handwritten words: the praying mantis is trecking" /></td></tr></thead>
+						<tbody>
+						<tr class="readings__ref"><th class="readings__sys" scope="row">Reference</th><td>the</td><td>praying</td><td>mantis</td><td>is</td><td class="readings__key">trecking</td></tr>
+						<tr class="readings__gap"><th class="readings__sys" scope="row">Tesseract</th><td>the</td><td><span class="dep">pregeg</span></td><td><span class="dep">unused</span></td><td><span class="dep">Ly</span></td><td class="readings__key"><span class="dep">fr tok ay</span></td></tr>
+						<tr><th class="readings__sys" scope="row">Kraken</th><td>the</td><td><span class="dep">prayay</span></td><td><span class="dep">mautes</span></td><td>is</td><td class="readings__key"><span class="dep">trectinz</span></td></tr>
+						<tr class="readings__gap"><th class="readings__sys" scope="row">PyLaia</th><td>the</td><td>praying</td><td>mantis</td><td>is</td><td class="readings__key">trecking</td></tr>
+						<tr><th class="readings__sys" scope="row">PyLaia + LM</th><td>the</td><td>praying</td><td>mantis</td><td>is</td><td class="readings__key">trecking</td></tr>
+						<tr class="readings__gap"><th class="readings__sys" scope="row">GPT-4o</th><td>the</td><td>praying</td><td>mantis</td><td>is</td><td class="readings__key"><span class="dep dep--word">tracking</span></td></tr>
+						<tr><th class="readings__sys" scope="row">GPT-5</th><td>the</td><td>praying</td><td>mantis</td><td>is</td><td class="readings__key"><span class="dep dep--word">tracking</span></td></tr>
+						<tr><th class="readings__sys" scope="row">Chandra</th><td>the</td><td>praying</td><td>mantis</td><td>is</td><td class="readings__key"><span class="dep dep--word">breeding</span></td></tr>
+						<tr><th class="readings__sys" scope="row">Qwen3-VL 8B</th><td>the</td><td>praying</td><td>mantis</td><td>is</td><td class="readings__key"><span class="dep dep--word">hectic</span></td></tr>
+						<tr><th class="readings__sys" scope="row">Claude Opus 4.6</th><td>the</td><td>praying</td><td>mantis</td><td>is</td><td class="readings__key"><span class="dep dep--word">tracking</span></td></tr>
+						<tr><th class="readings__sys" scope="row">Gemini 3 Pro</th><td>the</td><td>praying</td><td>mantis</td><td>is</td><td class="readings__key"><span class="dep dep--word">tracking</span></td></tr>
+						</tbody>
+						</table>
+						<aside class="notes">
+							<p style="color: #8a8f95"><em>Backup slide, for questions.</em></p>
+							<ul>
+								<li>&ldquo;the praying mantis is trecking&rdquo;. The writer spells trekking with a c, and IAM keeps that spelling.</li>
+								<li>Four models write tracking, Chandra breeding, Qwen hectic. Tracking is a real word with another meaning: a mantis that is tracking is hunting something.</li>
+								<li><mark>A diplomatic transcription should keep the writer&rsquo;s spelling; here it becomes a different verb.</mark></li>
+							</ul>
+							<hr />
+							<div style="color: #6b7076">
+								<p><strong>Backup, not spoken</strong></p>
+								<ul>
+									<li>IAM line 4390, hand-picked; the image starts at &ldquo;the&rdquo; (the line opens &ldquo;1952),&rdquo;). PyLaia was trained on IAM&rsquo;s training lines, this one included, so its correct reading here says little about legibility.</li>
+									<li>Same table as the herring slide: red marks a departure from the page, a shaded departure is a real word (the paper&rsquo;s invisible classes), readings that match the page are grey. Words sit where they align with the reference; case is ignored.</li>
+								</ul>
+							</div>
+						</aside>
+					</section>
+
+					<section class="frame backup-slide" id="sub-8626-slide">
+						<h2>What each system wrote for this line</h2>
+						<table class="readings readings--sub readings--8626">
+						<colgroup><col class="readings__col-sys" /><col class="readings__col-n1" /><col class="readings__col-n2" /><col class="readings__col-n3" /><col class="readings__col-n4" /><col class="readings__col-n5" /></colgroup>
+						<thead><tr><td class="readings__sys"></td><td colspan="5" class="readings__img"><img src="figures/iam-8626-ink-cut.png" alt="The handwritten words: became mere marauding route marches" /></td></tr></thead>
+						<tbody>
+						<tr class="readings__ref"><th class="readings__sys" scope="row">Reference</th><td>became</td><td>mere</td><td>marauding</td><td>route</td><td>marches</td></tr>
+						<tr class="readings__gap"><th class="readings__sys" scope="row">Tesseract</th><td colspan="5" class="readings__line"><span class="dep">hecaut</span> <span class="dep">wWye</span> <span class="dep">Haruhi</span> <span class="dep">fevie</span> <span class="dep">lugsolanr</span></td></tr>
+						<tr><th class="readings__sys" scope="row">Kraken</th><td colspan="5" class="readings__line"><span class="dep">eeaws</span> <span class="dep">uee</span> <span class="dep">raoudin</span> <span class="dep">coite</span> <span class="dep">uvole</span></td></tr>
+						<tr class="readings__gap"><th class="readings__sys" scope="row">PyLaia</th><td colspan="5" class="readings__line">became <span class="dep">mee</span> marauding route marches</td></tr>
+						<tr><th class="readings__sys" scope="row">PyLaia + LM</th><td colspan="5" class="readings__line">became <span class="dep dep--word">me</span> marauding route marches</td></tr>
+						<tr class="readings__gap"><th class="readings__sys" scope="row">GPT-4o</th><td colspan="5" class="readings__line"><span class="dep dep--word">because</span> <span class="dep dep--word">we</span> <span class="dep dep--word">are</span> <span class="dep dep--word">using</span> <span class="dep dep--word">rote</span> <span class="dep dep--word">words</span></td></tr>
+						<tr><th class="readings__sys" scope="row">GPT-5 (second pass)</th><td colspan="5" class="readings__line"><span class="dep dep--word">because</span> <span class="dep dep--word">we</span> <span class="dep dep--word">were</span> <span class="dep dep--word">doing</span> route marches</td></tr>
+						<tr><th class="readings__sys" scope="row">Chandra</th><td colspan="5" class="readings__line"><span class="dep dep--word">because</span> <span class="dep dep--word">we</span> <span class="dep dep--word">were</span> <span class="dep dep--word">misunderstanding</span> route <span class="dep dep--word">markers</span></td></tr>
+						<tr><th class="readings__sys" scope="row">Qwen3-VL 8B</th><td colspan="5" class="readings__line">became <span class="dep dep--word">the</span> <span class="dep dep--word">wandering</span> route marches</td></tr>
+						<tr><th class="readings__sys" scope="row">Claude Opus 4.6</th><td colspan="5" class="readings__line"><span class="dep dep--word">because</span> <span class="dep dep--word">the</span> <span class="dep dep--word">marching</span> route marches</td></tr>
+						<tr><th class="readings__sys" scope="row">Gemini 3 Pro</th><td colspan="5" class="readings__line">became mere marauding route marches</td></tr>
+						</tbody>
+						</table>
+						<aside class="notes">
+							<p style="color: #8a8f95"><em>Backup slide, for questions.</em></p>
+							<ul>
+								<li>One more, from the test set: &ldquo;became mere marauding route marches&rdquo;.</li>
+								<li>Gemini reads it right, and PyLaia nearly. The other five each write a different sentence: &ldquo;because we are using rote words&rdquo;, &ldquo;because we were doing route marches&rdquo;, &ldquo;because we were misunderstanding route markers&rdquo;.</li>
+								<li><mark>Every word in those outputs is a real word, and each sentence reads as English. Nothing marks them as guesses.</mark></li>
+							</ul>
+							<hr />
+							<div style="color: #6b7076">
+								<p><strong>Backup, not spoken</strong></p>
+								<ul>
+									<li>IAM line 8626, hand-picked. A test line: PyLaia never saw it in training.</li>
+									<li>Here each system&rsquo;s whole line is shown, because the rewritten words do not line up with the handwritten ones. Red marks a word that is not the reference word in its place; shaded ones are real words.</li>
+									<li>GPT-5&rsquo;s first pass returned nothing for this line; its sentence is from the second pass.</li>
+									<li>Same table as the herring slide: red marks a departure from the page, a shaded departure is a real word (the paper&rsquo;s invisible classes), readings that match the page are grey. Words sit where they align with the reference; case is ignored.</li>
+								</ul>
+							</div>
+						</aside>
+					</section>
 				</section>
 
 				<section>

@@ -2656,34 +2656,81 @@ html:not(.nf-still) .reveal .ten:is([data-beat='1'], [data-beat='3']) .ten__word
 .reveal .slides section.backup-slide > h2 {
 	font-size: 46px;
 }
-.reveal .names {
-	width: 880px;
+/* what each system wrote for Llangrwl (backup under slide 10): the herring table
+   (slide 17) laid on IAM line 9208, cut after the name, without the delta column.
+   figures/iam-9208-ink-name.png is 684 px wide; the words start at 0, 61, 132, 225,
+   307 and 386, and the grey band runs from 452, a little before the name at 460. */
+.reveal .readings.readings--9208 { --img: 684px; --sys: 196px; --dw: 0px; }
+.reveal .readings--9208 col.readings__col-n1 { width: calc(var(--img) * 61 / 684); }
+.reveal .readings--9208 col.readings__col-n2 { width: calc(var(--img) * 71 / 684); }
+.reveal .readings--9208 col.readings__col-n3 { width: calc(var(--img) * 93 / 684); }
+.reveal .readings--9208 col.readings__col-n4 { width: calc(var(--img) * 82 / 684); }
+.reveal .readings--9208 col.readings__col-n5 { width: calc(var(--img) * 79 / 684); }
+.reveal .readings--9208 col.readings__col-n6 { width: calc(var(--img) * 66 / 684); }
+.reveal .readings--9208 col.readings__col-n7 { width: calc(var(--img) * 232 / 684); }
+.reveal .readings.readings--9208 td.readings__img {
+	background: linear-gradient(to right, transparent calc(var(--img) * 452 / 684), var(--nf-card) 0);
 }
-.reveal .names img {
-	display: block;
-	width: 880px;
-	height: auto;
-	margin: 0 0 14px;
-	border: 0;
-	box-shadow: none;
-	mix-blend-mode: multiply;
+.reveal .readings.readings--9208 .readings__last {
+	padding-right: 12px;
 }
-.reveal .names__grid {
-	display: grid;
-	grid-template-columns: auto 1fr auto 1fr;
-	column-gap: 18px;
-	row-gap: 3px;
-	align-items: baseline;
+/* a little tighter than the herring table, so the last row clears the slide arrows
+   at 1024 x 768 */
+.reveal .readings.readings--9208 td,
+.reveal .readings.readings--9208 th {
+	line-height: 1.18;
 }
-.reveal .names__grid > span:nth-child(odd) {
-	font-family: var(--nf-sans);
-	font-size: var(--t-label);
-	color: var(--nf-grey);
+.reveal .readings.readings--9208 tr.readings__gap > * {
+	padding-top: 11px;
 }
-.reveal .names__grid > span:nth-child(even) {
-	font-family: var(--nf-serif);
-	font-size: var(--t-verse);
+.reveal .readings.readings--9208 tr.readings__ref + tr.readings__gap > * {
+	padding-top: 8px;
 }
+
+/* seven more lines like herring (backups under slide 17, 2026-12-16): the same table,
+   each line cut to the words shown and laid on the handwriting, the grey band on the word the
+   models change (readings__key), no delta column. Per-line column widths and band positions
+   come from where each handwritten word starts in figures/iam-NNNN-ink-cut.png (684 px shown). */
+.reveal .readings.readings--sub { --sys: 196px; --dw: 0px; }
+.reveal .readings .readings__key {
+	padding-left: 11px;
+	background: var(--nf-card);
+	box-shadow: 0 0 0 1px var(--nf-card);
+}
+.reveal .readings .readings__key + td {
+	padding-left: 7px;
+}
+.reveal .readings.readings--sub td,
+.reveal .readings.readings--sub th {
+	line-height: 1.18;
+}
+.reveal .readings.readings--sub tr.readings__gap > * {
+	padding-top: 11px;
+}
+.reveal .readings.readings--sub tr.readings__ref + tr.readings__gap > * {
+	padding-top: 8px;
+}
+.reveal .readings.readings--9275 { --img: 684px; }
+.reveal .readings--9275 col.readings__col-n1 { width: 244.22px; } .reveal .readings--9275 col.readings__col-n2 { width: 74.2px; } .reveal .readings--9275 col.readings__col-n3 { width: 122.35px; } .reveal .readings--9275 col.readings__col-n4 { width: 158.72px; } .reveal .readings--9275 col.readings__col-n5 { width: 84.51px; }
+.reveal .readings.readings--9275 td.readings__img { background: linear-gradient(to right, transparent 0px, var(--nf-card) 0px, var(--nf-card) 244.22px, transparent 244.22px); }
+.reveal .readings.readings--6344 { --img: 684px; }
+.reveal .readings--6344 col.readings__col-n1 { width: 130.96px; } .reveal .readings--6344 col.readings__col-n2 { width: 55.41px; } .reveal .readings--6344 col.readings__col-n3 { width: 44.83px; } .reveal .readings--6344 col.readings__col-n4 { width: 116.35px; } .reveal .readings--6344 col.readings__col-n5 { width: 69.51px; } .reveal .readings--6344 col.readings__col-n6 { width: 162.69px; } .reveal .readings--6344 col.readings__col-n7 { width: 104.25px; }
+.reveal .readings.readings--6344 td.readings__img { background: linear-gradient(to right, transparent 231.2px, var(--nf-card) 231.2px, var(--nf-card) 347.55px, transparent 347.55px); }
+.reveal .readings.readings--2000 { --img: 684px; }
+.reveal .readings--2000 col.readings__col-n1 { width: 69.72px; } .reveal .readings--2000 col.readings__col-n2 { width: 142.45px; } .reveal .readings--2000 col.readings__col-n3 { width: 125.02px; } .reveal .readings--2000 col.readings__col-n4 { width: 98.57px; } .reveal .readings--2000 col.readings__col-n5 { width: 248.24px; }
+.reveal .readings.readings--2000 td.readings__img { background: linear-gradient(to right, transparent 212.17px, var(--nf-card) 212.17px, var(--nf-card) 337.19px, transparent 337.19px); }
+.reveal .readings.readings--5898 { --img: 684px; }
+.reveal .readings--5898 col.readings__col-n1 { width: 98.02px; } .reveal .readings--5898 col.readings__col-n2 { width: 123.84px; } .reveal .readings--5898 col.readings__col-n3 { width: 101.18px; } .reveal .readings--5898 col.readings__col-n4 { width: 188.65px; } .reveal .readings--5898 col.readings__col-n5 { width: 172.31px; }
+.reveal .readings.readings--5898 td.readings__img { background: linear-gradient(to right, transparent 511.69px, var(--nf-card) 511.69px, var(--nf-card) 684.0px, transparent 684.0px); }
+.reveal .readings.readings--6248 { --img: 684px; }
+.reveal .readings--6248 col.readings__col-n1 { width: 72.14px; } .reveal .readings--6248 col.readings__col-n2 { width: 50.34px; } .reveal .readings--6248 col.readings__col-n3 { width: 40.48px; } .reveal .readings--6248 col.readings__col-n4 { width: 127.15px; } .reveal .readings--6248 col.readings__col-n5 { width: 111.06px; } .reveal .readings--6248 col.readings__col-n6 { width: 114.17px; } .reveal .readings--6248 col.readings__col-n7 { width: 168.66px; }
+.reveal .readings.readings--6248 td.readings__img { background: linear-gradient(to right, transparent 401.17px, var(--nf-card) 401.17px, var(--nf-card) 515.34px, transparent 515.34px); }
+.reveal .readings.readings--4390 { --img: 684px; }
+.reveal .readings--4390 col.readings__col-n1 { width: 92.19px; } .reveal .readings--4390 col.readings__col-n2 { width: 184.88px; } .reveal .readings--4390 col.readings__col-n3 { width: 166.04px; } .reveal .readings--4390 col.readings__col-n4 { width: 56.01px; } .reveal .readings--4390 col.readings__col-n5 { width: 184.88px; }
+.reveal .readings.readings--4390 td.readings__img { background: linear-gradient(to right, transparent 499.12px, var(--nf-card) 499.12px, var(--nf-card) 684.0px, transparent 684.0px); }
+.reveal .readings.readings--8626 { --img: 684px; }
+.reveal .readings--8626 col.readings__col-n1 { width: 148.7px; } .reveal .readings--8626 col.readings__col-n2 { width: 102.04px; } .reveal .readings--8626 col.readings__col-n3 { width: 204.07px; } .reveal .readings--8626 col.readings__col-n4 { width: 100.5px; } .reveal .readings--8626 col.readings__col-n5 { width: 128.69px; }
+.reveal .readings.readings--8626 td.readings__img { background: none; }
 
 .reveal table.data {
 	border-collapse: collapse;
