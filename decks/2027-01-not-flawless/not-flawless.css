@@ -2715,19 +2715,29 @@ html:not(.nf-still) .reveal .ten:is([data-beat='1'], [data-beat='3']) .ten__word
 	padding-top: 10px;
 }
 
+/* references (option A of DOCS/mockups/references, 2026-12-16): two alphabetical columns
+   at label size, a hanging indent, author and year in ink semibold, the rest in grey */
 .reveal .slides section.frame ul.refs {
 	margin: 0;
 	padding: 0;
 	list-style: none;
+	width: 900px;
 	max-width: 900px;
-	font-size: var(--t-note);
-	line-height: 1.4;
+	font-size: var(--t-label);
+	line-height: 1.36;
+	color: var(--nf-grey);
 	columns: 2;
-	column-gap: 34px;
+	column-gap: 40px;
 }
 .reveal .slides section.frame ul.refs li {
-	margin: 0 0 7px;
+	margin: 0 0 11px;
+	padding-left: 18px;
+	text-indent: -18px;
 	break-inside: avoid;
+}
+.reveal .slides section.frame ul.refs b {
+	font-weight: 600;
+	color: var(--nf-ink);
 }
 
 /* ---------- section and question slides ---------- */
