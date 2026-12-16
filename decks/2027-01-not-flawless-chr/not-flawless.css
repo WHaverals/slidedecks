@@ -1,0 +1,3050 @@
+/* Not flawless, but good enough: deck components.
+ *
+ * Loaded before overrides.css, which carries the type scale (px tokens), the
+ * frame layout and the text styles (lead, body, note, foot). Sizes here use the
+ * same tokens: title 54, display-m 38, display-s 30, lead 29, verse 24, body 23,
+ * exhibit 20, label 18, note 15 (nothing smaller).
+ *
+ * Colour has one meaning. The accent (carmine, a clear red) marks a departure
+ * from the page: the machine's word where the page has another. It is shaded
+ * when the departure is a real word, as in the paper's figures. Nothing else on
+ * a slide is red: bold text, list numbers and links stay in ink. (December 2026:
+ * the first accent, a muted kermes crimson, read as Claude's own palette; a blue
+ * was tried and dropped.)
+ *
+ * Type roles. Words someone wrote and that we show (the page, a transcription,
+ * a reference line, a quotation, a question to the room) are set in Alegreya.
+ * Words we say about them (labels, explanations, chart text) are Source
+ * Sans 3.
+ */
+
+/* ---------- palette ----------
+   This deck leaves the shared warm base (cream paper, brown section slides,
+   stone greys), which read as Claude's palette: content slides are white, the
+   greys are cool, and the section slides are Aston green (#3f6e5c, set in
+   index.html as data-background-color). Deck-local only; theme/wouter.css is
+   unchanged. */
+
+/* Carmine: the clear, cool red of cochineal lake, a corrector's red rather
+   than the muted brick of the Claude palette. Deck-local; promote it to
+   theme/source/wouter.scss if another deck wants it. */
+body[data-palette='carmine'] {
+	--w-accent: #c8102e;
+	--w-accent-light: #f19aa7;
+}
+
+:root {
+	--nf-dep: #c8102e;
+	--nf-dep-soft: #fdf3c4; /* a pale highlighter yellow; the first pink wash read as Claude's */
+	--nf-dep-faint: rgba(200, 16, 46, 0.05);
+	--nf-ink: #1c1917;
+	--r-background-color: #ffffff;
+	--nf-grey: #55595e;
+	--nf-faint: #8a8f95;
+	--nf-hair: rgba(20, 22, 26, 0.15);
+	--nf-card: #f1f3f4;
+	--nf-card-edge: rgba(20, 22, 26, 0.1);
+	--nf-fault: #d2d6da;
+	--nf-bar: #c5cad0;
+	--nf-section: #3f6e5c;
+	--nf-serif: 'Alegreya', Georgia, serif;
+	--nf-sans: 'Source Sans 3', 'Source Sans Pro', sans-serif;
+}
+
+/* the accent means a departure, so nothing else borrows it */
+.reveal strong {
+	color: inherit;
+	font-weight: 600;
+}
+.reveal ol li::marker,
+.reveal ul li::marker {
+	color: var(--nf-faint);
+}
+.reveal .slides section a {
+	color: inherit;
+	text-decoration-color: var(--nf-faint);
+}
+.reveal .slides section.has-dark-background a {
+	color: inherit;
+}
+
+/* ---------- departures ---------- */
+
+.reveal .dep {
+	color: var(--nf-dep);
+}
+.reveal .dep--word {
+	background: var(--nf-dep-soft);
+	border-radius: 2px;
+	box-shadow: 0 0 0 0.08em var(--nf-dep-soft);
+}
+/* text left out: an empty box, as in the paper's Figure 1 */
+.reveal .dep--gap {
+	display: inline-block;
+	width: 2.4em;
+	height: 0.95em;
+	vertical-align: -0.12em;
+	border: 1.5px solid var(--nf-dep);
+	border-radius: 2px;
+	background: var(--nf-dep-faint);
+}
+
+.reveal .tx {
+	font-family: var(--nf-serif);
+}
+
+/* a label in the sans, used above a quoted text or a reading */
+.reveal .slides section .lbl {
+	margin: 0 0 6px;
+	font-family: var(--nf-sans);
+	font-size: var(--t-label);
+	font-weight: 600;
+	color: var(--nf-grey);
+}
+
+/* ---------- beat lines: one plain sentence per click ---------- */
+
+.reveal .beat-lines {
+	display: grid;
+	margin: 0 0 18px;
+}
+.reveal .slides section .beat-lines .beat-line {
+	grid-area: 1 / 1;
+	margin: 0;
+	opacity: 0;
+	transition: opacity 0.35s ease;
+}
+.reveal .beat-lines[data-beat='0'] .beat-line[data-for='0'],
+.reveal .beat-lines[data-beat='1'] .beat-line[data-for='1'],
+.reveal .beat-lines[data-beat='2'] .beat-line[data-for='2'],
+.reveal .beat-lines[data-beat='3'] .beat-line[data-for='3'],
+.reveal .beat-lines[data-beat='4'] .beat-line[data-for='4'],
+.reveal .beat-lines[data-beat='5'] .beat-line[data-for='5'],
+.reveal .beat-lines[data-beat='6'] .beat-line[data-for='6'] {
+	opacity: 1;
+}
+.reveal .slides section .beat-lines--small .beat-line {
+	font-size: var(--t-verse);
+	line-height: 1.38;
+}
+
+/* ---------- image slides: a primary source, shown large ---------- */
+
+.reveal .slides section.photo-slide {
+	box-sizing: border-box;
+	height: 100%;
+	display: flex !important;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	padding: 22px 0 18px;
+}
+.reveal .slides section.photo-slide figure {
+	width: fit-content;
+	max-width: 100%;
+	margin: 0;
+}
+.reveal .photo-slide__frame {
+	position: relative;
+	overflow: hidden;
+	line-height: 0;
+}
+.reveal .photo-slide__frame img {
+	display: block;
+	margin: 0;
+	max-width: none;
+	max-height: none;
+	border: 0;
+	box-shadow: none;
+}
+.reveal .slides section.photo-slide figcaption {
+	/* as wide as the image, never wider */
+	width: 0;
+	min-width: 100%;
+	margin: 12px 0 0;
+	font-family: var(--nf-sans);
+	font-size: var(--t-note);
+	line-height: 1.45;
+	color: var(--nf-grey);
+	text-wrap: pretty;
+}
+
+/* the page photograph, with the heading brought forward on a click */
+.reveal .page-photo img {
+	height: 584px;
+	width: auto;
+}
+.reveal .page-photo__spot {
+	position: absolute;
+	left: 26.2%;
+	top: 8.7%;
+	width: 41.6%;
+	height: 9.3%;
+	border-radius: 3px;
+	box-shadow: 0 0 0 2000px rgba(255, 255, 255, 0.62);
+	opacity: 0;
+	transition: opacity 0.8s ease;
+}
+.reveal .page-photo__spot.visible {
+	opacity: 1;
+}
+
+/* the verse slide: the page from the heading down to Luke 20:2, the verse brought forward */
+.reveal .verse-photo img {
+	width: 900px;
+	height: auto;
+}
+.reveal .verse-photo__spot {
+	position: absolute;
+	left: 13.2%;
+	top: 78.6%;
+	width: 86.4%;
+	height: 20.4%;
+	border-radius: 3px;
+	box-shadow: 0 0 0 2000px rgba(255, 255, 255, 0.55);
+}
+
+/* ---------- the request: prompt and answer ---------- */
+
+.reveal .request {
+	display: flex;
+	flex-direction: column;
+	gap: 26px;
+	max-width: 880px;
+}
+/* the prompt: our instruction, on the grey-blue of the instruction pieces on
+   slide 6 (.tok--ins), with their hairline; square, no quote marks */
+.reveal .slides section .request__prompt {
+	margin: 0;
+	padding: 14px 22px 15px;
+	background: #dfe3e7;
+	border: 1px solid rgba(20, 22, 26, 0.14);
+	font-family: var(--nf-serif);
+	font-size: var(--t-verse);
+	line-height: 1.4;
+	max-width: 880px;
+	color: var(--nf-ink);
+}
+.reveal .slides section .request__answer {
+	margin: 0;
+	font-family: var(--nf-serif);
+	font-size: var(--t-display-m);
+	line-height: 1.2;
+}
+
+/* ---------- vinegar to vineyard, in the photograph ----------
+   A stack of layers over the 1717 heading (figures/vineyard/): the page with
+   the g and the period lifted off, the g and the period as exact copies of the
+   photograph, and ink layers (y, d, the moved period) multiplied onto the paper.
+   Beat 0 is the untouched photograph; beat 1 changes two letters in place. */
+
+.reveal .vy {
+	position: relative;
+	width: 880px;
+	isolation: isolate;
+	overflow: hidden;
+	border-radius: 3px;
+}
+.reveal .slides section .vy img {
+	position: absolute;
+	inset: 0;
+	display: block;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	max-height: none;
+	margin: 0;
+	border: 0;
+	box-shadow: none;
+	background: none;
+	transition:
+		opacity 0.4s ease,
+		filter 0.4s ease,
+		transform 0.4s ease;
+}
+.reveal .slides section .vy img.vy__base {
+	position: relative;
+	height: auto;
+}
+.reveal .slides section .vy .vy__ink {
+	mix-blend-mode: multiply;
+	opacity: 0;
+}
+.reveal .slides section .vy .vy__y,
+.reveal .slides section .vy .vy__d {
+	filter: blur(3px);
+	transform: translateY(-3%);
+}
+.reveal .slides section .vy .vy__dot {
+	transition:
+		transform 0.4s ease,
+		opacity 0s linear 0.4s;
+}
+.reveal .slides section .vy .vy__dot-photo {
+	transition: opacity 0s linear 0.4s;
+}
+.reveal .vy__wash {
+	position: absolute;
+	left: 64.84%;
+	top: 34.71%;
+	width: 28.65%;
+	height: 38.02%;
+	border-radius: 4px;
+	/* on the grey photograph a multiplied pale yellow turns khaki; a colour blend
+	   tints the paper yellow at its own lightness, like a marker on the page */
+	background: #f2d96f;
+	mix-blend-mode: color;
+	opacity: 0;
+	transition: opacity 0.3s ease;
+}
+.reveal .request .request__after {
+	opacity: 0;
+	transition: opacity 0.3s ease;
+}
+
+/* beat 1: the g lifts, a y settles, the period makes room, a d settles */
+.reveal .slides section .request[data-beat='1'] .vy .vy__g {
+	opacity: 0;
+	filter: blur(2px);
+	transform: translateY(-3%);
+	transition:
+		opacity 0.9s ease,
+		filter 0.9s ease,
+		transform 0.9s ease;
+}
+.reveal .slides section .request[data-beat='1'] .vy .vy__y {
+	opacity: 1;
+	filter: blur(0);
+	transform: none;
+	transition:
+		opacity 1s ease 0.45s,
+		filter 1s ease 0.45s,
+		transform 1s ease-out 0.45s;
+}
+.reveal .slides section .request[data-beat='1'] .vy .vy__dot-photo {
+	opacity: 0;
+	transition: opacity 0s linear 1s;
+}
+.reveal .slides section .request[data-beat='1'] .vy .vy__dot {
+	opacity: 1;
+	transform: translateX(4.1613%);
+	transition:
+		opacity 0s linear 1s,
+		transform 0.9s cubic-bezier(0.45, 0, 0.25, 1) 1s;
+}
+.reveal .slides section .request[data-beat='1'] .vy .vy__d {
+	opacity: 1;
+	filter: blur(0);
+	transform: none;
+	transition:
+		opacity 1s ease 1.35s,
+		filter 1s ease 1.35s,
+		transform 1s ease-out 1.35s;
+}
+.reveal .request[data-beat='1'] .vy__wash {
+	opacity: 1;
+	transition: opacity 0.7s ease 2.6s;
+}
+.reveal .request[data-beat='1'] .request__after {
+	opacity: 1;
+	transition: opacity 0.6s ease 2.8s;
+}
+
+/* ---------- fifteen requests ---------- */
+
+.reveal .fifteen {
+	display: grid;
+	grid-template-columns: 58px repeat(9, 1fr);
+	column-gap: 4px;
+	align-items: center;
+	width: 900px;
+	margin: 0 auto;
+}
+.reveal .fifteen__head {
+	align-self: end;
+	padding: 0 0 6px;
+	font-family: var(--nf-sans);
+	font-size: var(--t-label);
+	font-weight: 600;
+	line-height: 1.15;
+	text-align: center;
+	color: var(--nf-grey);
+}
+.reveal .fifteen__time {
+	font-family: var(--nf-sans);
+	font-size: var(--t-note);
+	color: var(--nf-faint);
+	font-variant-numeric: tabular-nums;
+	text-align: right;
+	padding-right: 8px;
+}
+.reveal .fifteen__cell {
+	font-family: var(--nf-serif);
+	font-size: 18px;
+	line-height: 25px;
+	text-align: center;
+	color: var(--nf-faint);
+}
+.reveal .fifteen__cell .dep {
+	color: var(--nf-dep);
+}
+.reveal .fifteen__cell .dep--word {
+	padding: 0 3px;
+}
+.reveal .fifteen__cell .dep--gap {
+	width: 3.2em;
+}
+.reveal .fifteen__tally {
+	padding-top: 8px;
+	border-top: 1px solid var(--nf-hair);
+	font-family: var(--nf-sans);
+	font-size: var(--t-label);
+	text-align: center;
+	color: var(--nf-grey);
+	font-variant-numeric: tabular-nums;
+}
+.reveal .fifteen__tally--hit {
+	color: var(--nf-ink); /* a count of departures, not a departure: ink */
+	font-weight: 600;
+}
+.reveal .fifteen__tally-head {
+	padding-top: 8px;
+	border-top: 1px solid var(--nf-hair);
+	font-family: var(--nf-sans);
+	font-size: var(--t-note);
+	color: var(--nf-faint);
+	text-align: right;
+	padding-right: 8px;
+}
+.reveal .fifteen [data-row] {
+	opacity: 0;
+	transition: opacity 0.45s ease;
+}
+.reveal .fifteen [data-row].is-in {
+	opacity: 1;
+}
+.reveal .fifteen .fifteen__tally,
+.reveal .fifteen .fifteen__tally-head {
+	opacity: 0;
+	transition: opacity 0.5s ease;
+}
+.reveal .fifteen.is-tallied .fifteen__tally,
+.reveal .fifteen.is-tallied .fifteen__tally-head {
+	opacity: 1;
+}
+
+/* ---------- from the image to the text ----------
+   One photograph, read two ways, each reading in its own band: the
+   recognizer above on a warm grey, the model below on a pale green, with a
+   white gutter between the bands at the photograph's midline, so the
+   photograph sits across both. Each band's name stands in a margin column on
+   the left, in the sans at lead size and in a darker tone of its band; the
+   drawings run over the photograph to its right (the "best of both" mockup
+   in DOCS/mockups/reading-v7, chosen 2026-12-15, after a Nano Banana sketch
+   round). Beat 1, the recognizer: two passes over the whole line, one each
+   way; then a letter or nothing for each narrow slice; then the slices merge
+   into letters at their places. Beat 2, the model's input: the photograph in
+   13 x 2 squares, a vector for each square (two under each column), and the
+   vectors carried into the row the language model reads, after our
+   instruction. Beat 3: the model writes into that row piece by piece, each
+   piece from the whole row so far (bracket and turn). Each band, with its
+   half beside the photograph, appears on its own beat. Lines and vectors
+   are drawn in exhibits.js. */
+
+.reveal .tw {
+	--m: 200px; /* the names' column */
+	--mr: 16px; /* the band's margin right of the photograph */
+	--gut: 12px; /* the white gutter between the bands */
+	display: flex;
+	flex-direction: column;
+	width: 920px; /* 20 px past the frame's measure on each side, inside the canvas */
+	margin: 0 auto;
+}
+.reveal .tw__lane {
+	position: relative;
+	transition: opacity 0.4s ease;
+}
+.reveal .tw__lane--rec {
+	padding: 18px var(--mr) 0 var(--m);
+	background: #ece9e4;
+	color: #5d5347;
+}
+.reveal .tw__lane--vlm {
+	padding: 0 0 22px;
+	background: #e4ebe7;
+	color: var(--nf-section);
+}
+/* the band's name, in its own tone (set on the band), in the margin column */
+.reveal .slides section p.tw__name {
+	position: absolute;
+	left: 0;
+	max-width: none;
+	margin: 0;
+	padding: 0 0 0 20px;
+	font-family: var(--nf-sans);
+	font-size: var(--t-lead);
+	font-weight: 400;
+	line-height: 1.12;
+	color: inherit;
+	white-space: nowrap;
+}
+/* centred on the whole warm area: the band and the upper half of the photograph */
+.reveal .tw__lane--rec p.tw__name {
+	top: calc(50% + 24px);
+	transform: translateY(-50%);
+}
+/* in the green above the row, beside the vectors */
+.reveal .tw__lane--vlm p.tw__name {
+	top: -14px;
+}
+
+/* the recognizer's letters, each over the slices it was read from */
+.reveal .tw__gloss {
+	position: relative;
+	height: 46px;
+}
+.reveal .tw__gloss span {
+	position: absolute;
+	bottom: 3px;
+	left: calc(var(--x) * 1%);
+	transform: translateX(-50%);
+	font-family: var(--nf-serif);
+	font-size: var(--t-display-s);
+	line-height: 1;
+	color: var(--nf-ink);
+}
+.reveal .tw__gloss span.dep {
+	color: var(--nf-dep);
+}
+/* under the letters: the slice outputs, the two passes, the slices themselves */
+.reveal .tw__ctc {
+	display: block;
+	overflow: visible;
+}
+.reveal .tw__ctc text {
+	font-family: var(--nf-serif);
+	font-size: var(--t-label);
+	fill: var(--nf-grey);
+	text-anchor: middle;
+}
+.reveal .tw__ctc text.dep {
+	fill: var(--nf-dep);
+}
+.reveal .tw__blank,
+.reveal .tw__merge {
+	stroke: var(--nf-faint);
+	stroke-width: 1;
+	fill: none;
+}
+.reveal .tw__pass {
+	stroke: var(--nf-grey);
+	stroke-width: 1.2;
+	fill: none;
+}
+.reveal .tw__pass-head {
+	fill: var(--nf-grey);
+}
+.reveal .tw__slice {
+	stroke: var(--nf-faint);
+	stroke-width: 1;
+}
+
+.reveal .tw__page {
+	position: relative;
+	z-index: 0;
+	padding: 0 var(--mr) 0 var(--m);
+}
+/* each band's half beside the photograph, behind it, with the gutter between
+   them; each a pixel into its band, so no seam shows at any scale */
+.reveal .tw__page::before,
+.reveal .tw__page::after {
+	content: '';
+	position: absolute;
+	left: 0;
+	right: 0;
+	z-index: -1;
+	transition: opacity 0.4s ease;
+}
+.reveal .tw__page::before {
+	top: -1px;
+	bottom: calc(50% + var(--gut) / 2);
+	background: #ece9e4;
+}
+.reveal .tw__page::after {
+	top: calc(50% + var(--gut) / 2);
+	bottom: -1px;
+	background: #e4ebe7;
+}
+.reveal .slides section .tw__page img {
+	display: block;
+	width: 100%;
+	max-width: none;
+	max-height: none;
+	height: auto;
+	margin: 0;
+	border: 0;
+	box-shadow: none;
+	border-radius: 0;
+}
+/* the squares a vision-language model takes in, on slide 6 and its backup:
+   13 columns and 2 rows, square at any width (the heading is 6.4 times as
+   wide as it is high), a vector for each square in exhibits.js. The cuts are
+   white gutters, wide enough to read as cuts from the back of a room, and
+   only between squares: the box sits half a gutter inside the photograph,
+   each tile a thirteenth (a half) of the photograph, its line at the tile's
+   start, shifted back by a gutter so every line straddles a boundary and
+   the lines on the outer edges fall outside the box. */
+.reveal .tw__grid {
+	--g: 4px;
+	position: absolute;
+	inset: calc(var(--g) / 2);
+	/* white at 80%: the cut reads as a gap, and the letters still show faintly
+	   through it (solid white made the heading hard to read across the midline) */
+	background-image: linear-gradient(to right, rgba(255, 255, 255, 0.8) var(--g), transparent var(--g)),
+		linear-gradient(to bottom, rgba(255, 255, 255, 0.8) var(--g), transparent var(--g));
+	background-size: calc((100% + var(--g)) / 13) 100%, 100% calc((100% + var(--g)) / 2);
+	background-position: calc(-1 * var(--g)) 0, 0 calc(-1 * var(--g));
+	opacity: 0;
+	transition: opacity 0.5s ease;
+	pointer-events: none;
+}
+/* slide 6: over the photograph only, right of the names */
+.reveal .tw .tw__grid {
+	left: calc(var(--m) + var(--g) / 2);
+	right: calc(var(--mr) + var(--g) / 2);
+}
+/* slide 6, click 1: the recognizer's thin slices cut into the photograph, 64 of them,
+   at the tick marks above it (SLICES in exhibits.js); white gutters of 2 px at 80%,
+   only between slices, drawn as the squares are. They go on click 2, as the squares
+   come in */
+.reveal .tw .tw__cuts {
+	--g: 2px;
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: calc(var(--m) + var(--g) / 2);
+	right: calc(var(--mr) + var(--g) / 2);
+	background-image: linear-gradient(to right, rgba(255, 255, 255, 0.8) var(--g), transparent var(--g));
+	background-size: calc((100% + var(--g)) / 64) 100%;
+	background-position: calc(-1 * var(--g)) 0;
+	opacity: 0;
+	transition: opacity 0.5s ease;
+	pointer-events: none;
+}
+.reveal .tw[data-beat='1'] .tw__cuts {
+	opacity: 1;
+}
+
+/* the model's lane: vectors under the squares, carried into one row of pieces */
+.reveal .tw__write {
+	position: relative;
+	height: 176px;
+}
+.reveal .tw__links {
+	position: absolute;
+	left: 0;
+	top: 0;
+	overflow: visible;
+}
+.reveal .tw__drop {
+	stroke: var(--nf-faint);
+	stroke-width: 1;
+}
+/* a vector: five cells in one thin frame, so it reads as one object */
+.reveal .tw__vec-frame {
+	fill: none;
+	stroke: rgba(20, 22, 26, 0.45);
+	stroke-width: 1;
+}
+.reveal .tw__proj path {
+	fill: none;
+	stroke: var(--nf-faint);
+	stroke-width: 1;
+	stroke-opacity: 0.55;
+}
+.reveal .tw__funnel {
+	fill: rgba(20, 22, 26, 0.04);
+}
+.reveal .tw__brace {
+	fill: none;
+	stroke: var(--nf-grey);
+	stroke-width: 1.3;
+}
+.reveal .tw__head-mark {
+	fill: var(--nf-grey);
+}
+/* the row runs from the names' left edge to the photograph's right edge, its
+   three parts (instruction, image, writing) spread across it */
+.reveal .slides section p.tw__row {
+	position: absolute;
+	top: 112px;
+	left: 20px;
+	right: var(--mr);
+	max-width: none;
+	margin: 0;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 18px;
+	font-family: var(--nf-serif);
+	font-size: var(--t-verse);
+	line-height: 1.15;
+	color: var(--nf-ink);
+}
+.reveal .tw__sec,
+.reveal .tw__wd {
+	display: inline-flex;
+	align-items: center;
+}
+.reveal .tw__sec {
+	gap: 6px;
+}
+/* a piece is a box; the pieces of one word touch */
+.reveal .tok {
+	display: inline-block;
+	box-sizing: border-box;
+	height: 30px;
+	padding: 4px 5px 0;
+	background: #ffffff;
+	border: 1px solid rgba(20, 22, 26, 0.2);
+	white-space: nowrap;
+}
+/* slide 6 sets its pieces a size larger than the backup's */
+.reveal .tw .tok {
+	height: 35px;
+	padding: 5px 6px 0;
+}
+.reveal .tok + .tok {
+	margin-left: -1px;
+}
+/* our instruction, the prompt: pieces like the others, set back in a darker grey */
+.reveal .tok--ins {
+	color: var(--nf-grey);
+	background: #dfe3e7;
+	border-color: rgba(20, 22, 26, 0.14);
+}
+.reveal .tok--dep {
+	color: var(--nf-dep);
+	background: var(--nf-dep-soft);
+}
+/* an image piece: a vector, drawn as five cells (greys set in exhibits.js) */
+.reveal .tok--img {
+	display: inline-flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 0;
+	width: 16px;
+	padding: 0 4px;
+}
+.reveal .tok--img i {
+	display: block;
+	height: 4px;
+	background: var(--nf-bar);
+}
+.reveal .tw .tok--img {
+	width: 20px;
+	padding: 0 5px;
+}
+.reveal .tw .tok--img i {
+	height: 5px;
+}
+.reveal .tw__more {
+	color: var(--nf-faint);
+}
+
+/* the build: the page alone; the recognizer's lane; the model's input; its writing */
+.reveal .tw[data-beat='0'] .tw__lane,
+.reveal .tw[data-beat='1'] .tw__lane--vlm,
+.reveal .tw[data-beat='0'] .tw__page::before,
+.reveal .tw[data-beat='0'] .tw__page::after,
+.reveal .tw[data-beat='1'] .tw__page::after {
+	opacity: 0;
+}
+.reveal .tw[data-beat='2'] .tw__grid,
+.reveal .tw[data-beat='3'] .tw__grid {
+	opacity: 1;
+}
+.reveal .tw:not([data-beat='3']) .tok--out,
+.reveal .tw:not([data-beat='3']) .tw__step {
+	opacity: 0;
+}
+/* still and print: only the last step's bracket (into yard) */
+.reveal .tw__step:not(.tw__step--last) {
+	opacity: 0;
+}
+
+/* motion. Beat 1: the passes draw across the line, one each way, then the
+   slice outputs, then the letters. Beat 2: the vectors, the lines into the
+   row, the image pieces. Beat 3: one piece every 0.55 s, each with its
+   bracket. Entering past beat 0 (.is-read) shows the end states at once. */
+@keyframes tw-in {
+	from { opacity: 0; }
+	to { opacity: 1; }
+}
+@keyframes tw-flash {
+	0% { opacity: 0; }
+	20% { opacity: 1; }
+	75% { opacity: 1; }
+	100% { opacity: 0; }
+}
+@keyframes tw-draw {
+	from { stroke-dashoffset: var(--len); }
+	to { stroke-dashoffset: 0; }
+}
+html:not(.nf-still) .reveal .tw__gloss span,
+html:not(.nf-still) .reveal .tw__ctc .tw__outs,
+html:not(.nf-still) .reveal .tw__ctc .tw__merges,
+html:not(.nf-still) .reveal .tw__pass-head,
+html:not(.nf-still) .reveal .tw__links .tw__vecs,
+html:not(.nf-still) .reveal .tw__links .tw__proj,
+html:not(.nf-still) .reveal .tw__links .tw__funnel,
+html:not(.nf-still) .reveal .tw .tw__sec--img,
+html:not(.nf-still) .reveal .tw__step--last {
+	opacity: 0;
+}
+html:not(.nf-still) .reveal .tw__pass {
+	stroke-dasharray: var(--len);
+	stroke-dashoffset: var(--len);
+}
+html:not(.nf-still) .reveal .tw:not([data-beat='0']) .tw__pass {
+	animation: tw-draw 1.1s ease-in-out forwards;
+	animation-delay: var(--d);
+}
+html:not(.nf-still) .reveal .tw:not([data-beat='0']) .tw__pass-head {
+	animation: tw-in 0.2s ease forwards;
+	animation-delay: var(--d);
+}
+html:not(.nf-still) .reveal .tw:not([data-beat='0']) .tw__ctc .tw__outs {
+	animation: tw-in 0.4s ease forwards 2.8s;
+}
+html:not(.nf-still) .reveal .tw:not([data-beat='0']) .tw__ctc .tw__merges,
+html:not(.nf-still) .reveal .tw:not([data-beat='0']) .tw__gloss span {
+	animation: tw-in 0.4s ease forwards 3.5s;
+}
+html:not(.nf-still) .reveal .tw[data-beat='2'] .tw__links .tw__vecs,
+html:not(.nf-still) .reveal .tw[data-beat='3'] .tw__links .tw__vecs {
+	animation: tw-in 0.4s ease forwards 0.7s;
+}
+html:not(.nf-still) .reveal .tw[data-beat='2'] .tw__links .tw__proj,
+html:not(.nf-still) .reveal .tw[data-beat='3'] .tw__links .tw__proj,
+html:not(.nf-still) .reveal .tw[data-beat='2'] .tw__links .tw__funnel,
+html:not(.nf-still) .reveal .tw[data-beat='3'] .tw__links .tw__funnel {
+	animation: tw-in 0.6s ease forwards 1.4s;
+}
+html:not(.nf-still) .reveal .tw[data-beat='2'] .tw__sec--img,
+html:not(.nf-still) .reveal .tw[data-beat='3'] .tw__sec--img {
+	animation: tw-in 0.4s ease forwards 2.1s;
+}
+html:not(.nf-still) .reveal .tw[data-beat='3'] .tok--out {
+	opacity: 0;
+	animation: tw-in 0.3s ease forwards;
+	animation-delay: calc(0.5s + var(--i) * 0.55s);
+}
+html:not(.nf-still) .reveal .tw[data-beat='3'] .tw__step {
+	opacity: 0;
+	animation: tw-flash 0.55s ease forwards;
+	animation-delay: calc(0.3s + var(--i) * 0.55s);
+}
+html:not(.nf-still) .reveal .tw[data-beat='3'] .tw__step--last {
+	animation: tw-in 0.4s ease forwards;
+	animation-delay: calc(0.3s + var(--i) * 0.55s);
+}
+html:not(.nf-still) .reveal .tw.is-read .tw__pass {
+	animation: none;
+	stroke-dashoffset: 0;
+}
+html:not(.nf-still) .reveal .tw.is-read .tw__gloss span,
+html:not(.nf-still) .reveal .tw.is-read .tw__ctc .tw__outs,
+html:not(.nf-still) .reveal .tw.is-read .tw__ctc .tw__merges,
+html:not(.nf-still) .reveal .tw.is-read .tw__pass-head,
+html:not(.nf-still) .reveal .tw.is-read .tw__links .tw__vecs,
+html:not(.nf-still) .reveal .tw.is-read .tw__links .tw__proj,
+html:not(.nf-still) .reveal .tw.is-read .tw__links .tw__funnel,
+html:not(.nf-still) .reveal .tw.is-read .tw__sec--img {
+	animation: none;
+	opacity: 1;
+}
+html:not(.nf-still) .reveal .tw.is-read[data-beat='3'] .tok--out,
+html:not(.nf-still) .reveal .tw.is-read[data-beat='3'] .tw__step--last {
+	animation: none;
+	opacity: 1;
+}
+html:not(.nf-still) .reveal .tw.is-read .tw__step:not(.tw__step--last) {
+	animation: none;
+	opacity: 0;
+}
+
+/* ---------- the two readings, step by step (backups under slide 6) ----------
+   The main figure's card, one lane each, with a column of plain labels on the
+   left and the drawing on the right; drawn in exhibits.js. */
+
+.reveal .twb {
+	display: grid;
+	grid-template-columns: 206px 620px;
+	column-gap: 26px;
+	row-gap: 8px;
+	box-sizing: border-box;
+	width: 880px;
+	margin: 0 auto;
+	padding: 16px 14px 16px 14px;
+	background: var(--nf-card);
+	box-shadow: inset 0 0 0 1px var(--nf-card-edge);
+}
+.reveal .twb--rec {
+	grid-template-rows: 98px 46px 69px 46px 66px;
+}
+.reveal .twb--vlm {
+	grid-template-rows: 98px 70px 92px 92px;
+}
+.reveal .slides section p.twb__lbl {
+	grid-column: 1;
+	align-self: center;
+	max-width: none;
+	margin: 0;
+	font-family: var(--nf-sans);
+	font-size: var(--t-label);
+	line-height: 1.28;
+	color: var(--nf-grey);
+}
+.reveal .twb__photo {
+	grid-column: 2;
+	position: relative;
+	align-self: center;
+}
+.reveal .slides section .twb__photo img {
+	display: block;
+	width: 620px;
+	height: auto;
+	max-width: none;
+	max-height: none;
+	margin: 0;
+	border: 0;
+	box-shadow: none;
+}
+/* the recognizer's input as it sees it: 36 pixels high, enlarged without smoothing */
+.reveal .slides section .twb__photo img.twb__px {
+	height: 97.5px;
+	image-rendering: pixelated;
+}
+.reveal .twb__photo .tw__grid {
+	opacity: 1;
+}
+.reveal .twb__cuts {
+	position: absolute;
+	inset: 0;
+	overflow: visible;
+}
+.reveal .twb__cut {
+	stroke: rgba(255, 255, 255, 0.7);
+	stroke-width: 1;
+}
+.reveal .twb__art {
+	grid-column: 2;
+	display: block;
+	width: 620px;
+	height: 100%;
+	overflow: visible;
+}
+.reveal .twb__flow {
+	grid-column: 2;
+	position: relative;
+}
+.reveal .twb__flow .twb__art {
+	position: absolute;
+	inset: 0;
+}
+.reveal .twb__pass {
+	fill: none;
+	stroke: var(--nf-grey);
+	stroke-width: 1.2;
+}
+.reveal .twb__pass-head {
+	fill: var(--nf-grey);
+}
+.reveal .twb__art text {
+	font-family: var(--nf-serif);
+	text-anchor: middle;
+	fill: var(--nf-grey);
+}
+.reveal .twb__outs text {
+	font-size: var(--t-note);
+}
+.reveal .twb__letters text {
+	font-size: var(--t-display-s);
+	fill: var(--nf-ink);
+}
+.reveal .twb__art text.dep {
+	fill: var(--nf-dep);
+}
+.reveal .twb__cell {
+	fill: none;
+	stroke: var(--nf-faint);
+	stroke-width: 1;
+}
+.reveal .twb__band {
+	fill: rgba(20, 22, 26, 0.05);
+}
+/* the model's row, and what came next */
+.reveal .slides section p.twb__row,
+.reveal .twb__alt {
+	position: absolute;
+	max-width: none;
+	margin: 0;
+	display: flex;
+	align-items: center;
+	font-family: var(--nf-serif);
+	font-size: var(--t-label);
+	line-height: 1.15;
+	color: var(--nf-ink);
+	white-space: nowrap;
+}
+.reveal .slides section p.twb__row {
+	left: 0;
+	gap: 12px;
+}
+.reveal .twb .tw__sec {
+	gap: 5px;
+}
+.reveal .twb .tok {
+	height: 27px;
+	padding: 3px 4px 0;
+}
+.reveal .twb .tok--img {
+	width: 14px;
+	padding: 0 3px;
+}
+.reveal .twb .tok--img i {
+	height: 3.6px;
+}
+.reveal .twb__alt {
+	gap: 30px;
+}
+.reveal .twb__n {
+	font-family: var(--nf-sans);
+	font-size: var(--t-label);
+	color: var(--nf-grey);
+}
+
+/* ---------- captions on main slides ----------
+   The definition of a measure, the n and the intervals are read during the
+   talk, so a main slide's caption sits at label size; backups keep the note
+   size. */
+.reveal .slides section.frame:not(.backup-slide) .foot {
+	font-size: var(--t-label);
+}
+
+/* ---------- error rates count edits ----------
+   Two bands. The character error rate counts edits to letters, the word error
+   rate edits to words (a spoken sentence, as in speech recognition). In each
+   pair the page, or what was said, sits on a grey strip with the transcription
+   on white beneath it, in shared cells, so each edit lines up with what it
+   changes; the numbers count the edits. A real word in place of the page's is
+   shaded, as elsewhere in the deck. The letters and words are set above the
+   type scale because they are the exhibit. */
+
+.reveal .edits {
+	--rh: 60px; /* a page, spoken or transcribed row */
+	--nh: 30px; /* the numbers under the edits */
+	display: flex;
+	flex-direction: column;
+	gap: 34px;
+}
+.reveal .slides section p.edits__head {
+	margin: 0 0 10px;
+	font-family: var(--nf-sans);
+	font-size: var(--t-exhibit);
+	font-weight: 600;
+	line-height: 1.3;
+	color: var(--nf-ink);
+}
+.reveal .slides section p.edits__head span {
+	margin-left: 6px;
+	font-weight: 400;
+	color: var(--nf-grey);
+}
+/* the row labels, then two pairs; the second pairs of both bands start at the same place */
+.reveal .edits__row {
+	display: grid;
+	grid-template-columns: 128px 410px auto;
+	align-items: start;
+	justify-items: start;
+}
+.reveal .edits__labels {
+	display: grid;
+	grid-template-rows: var(--rh) var(--rh);
+	align-items: center;
+	font-family: var(--nf-sans);
+	font-size: var(--t-label);
+	font-weight: 600;
+	color: var(--nf-ink);
+}
+.reveal .edits__pair {
+	display: grid;
+	grid-template-rows: var(--rh) var(--rh) var(--nh);
+	margin-left: -12px;
+	padding: 0 12px;
+	border-radius: 3px;
+	background: linear-gradient(var(--nf-card), var(--nf-card)) 0 0 / 100% var(--rh) no-repeat;
+	font-family: var(--nf-serif);
+	font-weight: 500;
+	color: var(--nf-ink);
+}
+.reveal .edits__pair--real {
+	background:
+		linear-gradient(var(--nf-card), var(--nf-card)) 0 0 / 100% var(--rh) no-repeat,
+		linear-gradient(var(--nf-dep-soft), var(--nf-dep-soft)) 0 var(--rh) / 100% var(--rh) no-repeat;
+}
+.reveal .edits__pair--l {
+	grid-template-columns: repeat(var(--n), 38px);
+	font-size: 48px;
+}
+.reveal .edits__pair--w {
+	grid-template-columns: repeat(var(--n), auto);
+	column-gap: 16px;
+	font-size: 32px;
+}
+.reveal .edits__pair > span {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	line-height: 1;
+}
+/* a letter or word dropped: an empty box, as for text left out elsewhere in the deck */
+.reveal .edits__drop {
+	display: block;
+	box-sizing: border-box;
+	width: 24px;
+	height: 36px;
+	border: 2px solid var(--nf-dep);
+	border-radius: 2px;
+	background: var(--nf-dep-faint);
+}
+.reveal .edits__drop--w {
+	width: 100%;
+	min-width: 34px;
+	height: 30px;
+}
+.reveal .edits__pair > span.edits__n {
+	align-items: flex-start;
+	padding-top: 4px;
+	font-family: var(--nf-sans);
+	font-size: var(--t-label);
+	font-weight: 600;
+	color: var(--nf-ink);
+}
+
+/* ---------- the kinds of error ----------
+   Six grey cards, each headed by the name of its kind on a darker strip (option C of
+   DOCS/mockups/kinds-headers, chosen 2026-12-15; the descriptions under the names were
+   taken out). Under the strip: the page as printed or written, with what a system read
+   set under it, so the two compare letter by letter; the system under its reading. All
+   six names are there on arrival, faint; each click fills one card and steps back the
+   examples of the cards already seen, while their names stay dark. The last click
+   outlines the counted kind as the Misnomer slide outlines its last bin (also in print).
+   Print and ?nomotion show every card at full strength. */
+
+.reveal .kinds {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 22px 24px;
+	width: 960px;
+}
+.reveal .kind {
+	display: grid;
+	grid-template-rows: 50px 84px auto auto;
+	justify-items: center;
+	align-items: start;
+	box-sizing: border-box;
+	height: 252px;
+	padding: 0 12px 14px;
+	background: var(--nf-card);
+	text-align: center;
+}
+.reveal .slides section .kind p {
+	margin: 0;
+}
+/* the header strip: the kind's name, one line, at body size in a dark grey */
+.reveal .slides section p.kind__name {
+	justify-self: stretch;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	height: 50px;
+	margin: 0 -12px;
+	background: #e2e5e8;
+	font-family: var(--nf-sans);
+	line-height: 1.2;
+	white-space: nowrap;
+}
+.reveal .kind__name strong {
+	font-size: var(--t-body);
+	font-weight: 600;
+	color: #3d4146;
+}
+.reveal .slides section img.kind__img {
+	align-self: center;
+	display: block;
+	height: 52px;
+	width: auto;
+	max-width: 100%;
+	margin: 0;
+	border: 0;
+	box-shadow: none;
+	mix-blend-mode: multiply;
+}
+/* the two-line reading: a shorter row for the thin crop keeps the system level with
+   its neighbours */
+.reveal .kind--long {
+	grid-template-rows: 50px 72px auto auto;
+}
+.reveal .slides section .kind--long img.kind__img {
+	height: auto;
+	width: 92%;
+}
+.reveal .slides section p.kind__read {
+	margin-top: 4px;
+	font-family: var(--nf-serif);
+	font-size: 30px;
+	line-height: 1.2;
+	color: var(--nf-ink);
+}
+.reveal .slides section .kind--long p.kind__read {
+	font-size: var(--t-exhibit);
+	line-height: 1.25;
+}
+.reveal .slides section p.kind__sys {
+	margin-top: 8px;
+	font-family: var(--nf-sans);
+	font-size: var(--t-label);
+	color: var(--nf-grey);
+}
+
+/* the build: cards not yet reached show only their name, faint */
+.reveal .kind,
+.reveal .kind > * {
+	transition: opacity 0.45s ease;
+}
+.reveal .kinds[data-beat='0'] .kind:nth-child(n + 2) > :not(.kind__name),
+.reveal .kinds[data-beat='1'] .kind:nth-child(n + 3) > :not(.kind__name),
+.reveal .kinds[data-beat='2'] .kind:nth-child(n + 4) > :not(.kind__name),
+.reveal .kinds[data-beat='3'] .kind:nth-child(n + 5) > :not(.kind__name),
+.reveal .kinds[data-beat='4'] .kind:nth-child(n + 6) > :not(.kind__name) {
+	opacity: 0;
+}
+.reveal .kinds[data-beat='0'] .kind:nth-child(n + 2) .kind__name strong,
+.reveal .kinds[data-beat='1'] .kind:nth-child(n + 3) .kind__name strong,
+.reveal .kinds[data-beat='2'] .kind:nth-child(n + 4) .kind__name strong,
+.reveal .kinds[data-beat='3'] .kind:nth-child(n + 5) .kind__name strong,
+.reveal .kinds[data-beat='4'] .kind:nth-child(n + 6) .kind__name strong {
+	color: var(--nf-faint);
+}
+/* cards already seen: their examples step back, their names stay */
+html:not(.nf-still) .reveal .kinds[data-beat='1'] .kind:nth-child(-n + 1) > :not(.kind__name),
+html:not(.nf-still) .reveal .kinds[data-beat='2'] .kind:nth-child(-n + 2) > :not(.kind__name),
+html:not(.nf-still) .reveal .kinds[data-beat='3'] .kind:nth-child(-n + 3) > :not(.kind__name),
+html:not(.nf-still) .reveal .kinds[data-beat='4'] .kind:nth-child(-n + 4) > :not(.kind__name),
+html:not(.nf-still) .reveal .kinds[data-beat='5'] .kind:nth-child(-n + 5) > :not(.kind__name),
+html:not(.nf-still) .reveal .kinds[data-beat='6'] .kind:nth-child(-n + 5) > :not(.kind__name) {
+	opacity: 0.4;
+}
+/* the last click: the counted kind, outlined, strip included */
+.reveal .kinds[data-beat='6'] .kind:nth-child(6) {
+	background: #ffffff;
+	box-shadow: inset 0 0 0 1.5px var(--nf-ink);
+}
+.reveal .kinds[data-beat='6'] .kind:nth-child(6) .kind__name {
+	box-shadow: inset 0 1.5px 0 var(--nf-ink), inset 1.5px 0 0 var(--nf-ink), inset -1.5px 0 0 var(--nf-ink);
+}
+
+/* ---------- the four checks: a track down the left with an exit at each check ----------
+   One row per check: its name, the word on the page (grey strip), what the machine
+   read, the systems. The first check has two examples, a split and a join.
+   Columns line up with the two heads (row left 76 + 240 = 316; + 250 = 566). */
+
+.reveal .cascade {
+	position: relative;
+	width: 920px;
+	height: 536px;
+	margin: 0;
+}
+.reveal .cascade__lines {
+	position: absolute;
+	left: 0;
+	top: 0;
+	overflow: visible;
+}
+.reveal .cascade__path {
+	fill: none;
+	stroke: var(--nf-faint);
+	stroke-width: 2;
+}
+/* the route of the pair on show: only on its own beat */
+.reveal .cascade__route {
+	fill: none;
+	stroke: var(--nf-ink);
+	stroke-width: 3;
+	opacity: 0;
+	transition: opacity 0.45s ease;
+}
+.reveal .cascade__route.is-on {
+	opacity: 1;
+}
+.reveal .slides section .cascade p {
+	margin: 0;
+}
+/* a junction fills once a later route has gone past it */
+.reveal .cascade__node {
+	fill: #ffffff;
+	stroke: var(--nf-faint);
+	stroke-width: 2;
+	transition: fill 0.45s ease, stroke 0.45s ease;
+}
+.reveal .cascade__node.is-passed {
+	fill: var(--nf-ink);
+	stroke: var(--nf-ink);
+}
+.reveal .slides section .cascade .cascade__start {
+	position: absolute;
+	left: 34px;
+	top: 0;
+	font-family: var(--nf-sans);
+	font-size: var(--t-exhibit);
+	line-height: 1.2;
+	color: var(--nf-grey);
+}
+.reveal .slides section .cascade .cascade__head {
+	position: absolute;
+	top: 0;
+	font-family: var(--nf-sans);
+	font-size: var(--t-label);
+	font-weight: 600;
+	line-height: 1.3;
+	color: var(--nf-grey);
+}
+.reveal .slides section .cascade .cascade__head--page {
+	left: 316px;
+}
+.reveal .slides section .cascade .cascade__head--read {
+	left: 566px;
+}
+.reveal .cascade__row {
+	position: absolute;
+	left: 76px;
+	width: 844px;
+	height: 76px;
+	display: grid;
+	grid-template-columns: 240px 250px 190px 164px;
+	align-items: center;
+}
+.reveal .cascade__row[data-k='1'] {
+	top: 44px;
+	height: 148px;
+}
+.reveal .cascade__row[data-k='2'] {
+	top: 200px;
+}
+.reveal .cascade__row[data-k='3'] {
+	top: 284px;
+}
+.reveal .cascade__row[data-k='4'] {
+	top: 368px;
+}
+.reveal .cascade__row[data-k='5'] {
+	top: 452px;
+}
+.reveal .cascade__row--two {
+	grid-template-rows: 70px 70px;
+	row-gap: 8px;
+}
+.reveal .slides section .cascade .cascade__name {
+	font-family: var(--nf-sans);
+	font-size: var(--t-body);
+	font-weight: 600;
+	line-height: 1.2;
+	color: var(--nf-ink);
+}
+.reveal .slides section .cascade .cascade__row--two .cascade__name {
+	grid-row: 1 / span 2;
+}
+.reveal .cascade__name span {
+	display: block;
+	font-size: var(--t-exhibit);
+	font-weight: 400;
+	line-height: 1.25;
+	color: var(--nf-ink);
+}
+/* a row's example arrives on its beat and stays */
+.reveal .cascade .cascade__fill {
+	opacity: 0;
+	transition: opacity 0.45s ease;
+}
+.reveal .cascade .is-on .cascade__fill {
+	opacity: 1;
+}
+.reveal .cascade__page {
+	height: 66px;
+	margin-right: 20px;
+	padding: 0 12px;
+	box-sizing: border-box;
+	display: flex;
+	align-items: center;
+	background: var(--nf-card);
+}
+.reveal .slides section .cascade .cascade__page img {
+	display: block;
+	width: auto;
+	max-width: 100%;
+	height: 46px;
+	margin: 0;
+	border: 0;
+	box-shadow: none;
+	mix-blend-mode: multiply;
+}
+/* hands with long ascenders and descenders, scaled so their letters match the rest */
+.reveal .slides section .cascade .cascade__page img.cascade__img--tall {
+	height: 60px;
+}
+.reveal .slides section .cascade .cascade__page img.cascade__img--mid {
+	height: 54px;
+}
+.reveal .slides section .cascade .cascade__read {
+	font-family: var(--nf-serif);
+	font-size: var(--t-display-s);
+	line-height: 1.2;
+	color: var(--nf-ink);
+}
+.reveal .slides section .cascade .cascade__sys {
+	font-family: var(--nf-sans);
+	font-size: var(--t-label);
+	line-height: 1.25;
+	color: var(--nf-grey);
+}
+
+/* ---------- the direction score ----------
+   Two slides with one layout (2026-12-15, DOCS/mockups/dir-layout, "formula, diagram,
+   line"): every part at the same height on both, so clicking from one to the other
+   only changes what the parts say. #direction-slide: the formula, the two words put to
+   the auditor after the same preceding words (rows), the gap and its sign on an axis
+   (static svg). #delta-slide: the same formula with the vinegar words in it (its value
+   on the second click), the same rows filled in, the axis drawn by exhibits.js.
+   The box is the height of the frame's body (118 to 660) and its parts are placed in
+   it: formula at 138, rows 206 to 344, the axis line at 548 on both (150 px into the
+   direction svg, 172 px into the vinegar axis). Beats: data-beat on .dir and .delta
+   (exhibits.js). */
+
+.reveal .slides section .dir,
+.reveal .slides section .delta {
+	position: relative;
+	box-sizing: border-box;
+	width: 880px;
+	height: 542px;
+	padding: 0;
+}
+.reveal .slides section .dir > *,
+.reveal .slides section .delta > * {
+	position: absolute;
+	left: 0;
+	margin: 0;
+}
+.reveal .slides section .dir > .dir__formula,
+.reveal .slides section .delta > .delta__formula {
+	top: 20px;
+}
+.reveal .slides section .dir > .dir-rows,
+.reveal .slides section .delta > .dir-rows {
+	top: 88px;
+}
+.reveal .slides section .dir > .dir__axis {
+	top: 280px;
+}
+.reveal .slides section .delta > .delta__axis {
+	top: 258px;
+}
+.reveal .slides section .dir__formula,
+.reveal .slides section .delta__formula {
+	margin: 0;
+	font-family: var(--nf-serif);
+	font-size: var(--t-verse);
+	line-height: 1.3;
+	color: var(--nf-ink);
+	white-space: nowrap;
+}
+.reveal .dir__formula i,
+.reveal .delta__formula i {
+	font-style: italic;
+}
+/* the slots of the formula, tinted as the boxes of the diagram under it: the preceding
+   words and the reference word on the card grey, the transcribed word in carmine on
+   the pale yellow. On #delta-slide the same slots hold the vinegar words, so the
+   formula shows what was put into it */
+.reveal .fx {
+	padding: 0 4px;
+	background: var(--nf-card);
+}
+.reveal .fx--dep {
+	color: var(--nf-dep);
+	background: var(--nf-dep-soft);
+}
+
+/* rows: each word after the same preceding words, into the auditor. The same height
+   and columns on both slides, so the word boxes, the auditor and the probabilities
+   line up; on #direction-slide the preceding words also take the name column */
+.reveal .dir-rows {
+	--rh: 62px;
+	display: grid;
+	grid-template-rows: var(--rh) var(--rh);
+	grid-template-columns: 84px 250px 184px 36px 112px 36px 1fr;
+	row-gap: 14px;
+	align-items: stretch;
+	width: 880px;
+}
+.reveal .dir-rows--general .dir-rows__ctx {
+	grid-column: 1 / 3;
+}
+.reveal .dir-rows__head {
+	display: flex;
+	align-items: center;
+	font-family: var(--nf-sans);
+	font-size: var(--t-label);
+	font-weight: 600;
+	color: var(--nf-ink);
+}
+.reveal .dir-rows__ctx,
+.reveal .dir-rows__word {
+	display: flex;
+	align-items: center;
+	box-sizing: border-box;
+	padding: 0 16px;
+	font-family: var(--nf-sans);
+	font-size: var(--t-exhibit);
+	color: var(--nf-ink);
+	background: var(--nf-card);
+	white-space: nowrap;
+}
+.reveal .dir-rows__word {
+	margin-left: 6px;
+	padding: 0 14px;
+}
+.reveal .dir-rows__ctx--words,
+.reveal .dir-rows__word--words {
+	font-family: var(--nf-serif);
+	font-size: var(--t-display-s);
+}
+.reveal .dir-rows__word--dep {
+	color: var(--nf-dep);
+	background: var(--nf-dep-soft);
+}
+.reveal .dir-rows__arrow {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.reveal .dir-rows__arrow svg {
+	width: 30px;
+	height: 14px;
+	overflow: visible;
+}
+.reveal .dir-rows__arrow line,
+.reveal .dir-rows__arrow path {
+	fill: none;
+	stroke: var(--nf-grey);
+	stroke-width: 1.5;
+}
+.reveal .dir-rows__aud {
+	grid-row: 1 / 3;
+	grid-column: 5;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 2px;
+	box-sizing: border-box;
+	border: 1.5px solid var(--nf-ink);
+	background: #ffffff;
+	font-family: var(--nf-sans);
+	color: var(--nf-ink);
+}
+.reveal .dir-rows__aud b {
+	font-size: var(--t-exhibit);
+	font-weight: 600;
+}
+.reveal .dir-rows__aud span {
+	font-size: var(--t-label);
+	color: var(--nf-grey);
+}
+.reveal .dir-rows__out {
+	display: flex;
+	align-items: center;
+	padding-left: 8px;
+	font-family: var(--nf-sans);
+	font-size: var(--t-exhibit);
+	color: var(--nf-ink);
+	white-space: nowrap;
+}
+
+/* the axis on #direction-slide: the reference word, and where the transcribed word may land */
+.reveal .dir__axis {
+	display: block;
+	overflow: visible;
+}
+.reveal .dir__line {
+	fill: none;
+	stroke: var(--nf-grey);
+	stroke-width: 1.4;
+}
+.reveal .dir__stem {
+	stroke: var(--nf-ink);
+	stroke-width: 1.6;
+}
+.reveal .dir__stem--dep {
+	stroke: var(--nf-dep);
+}
+.reveal .dir__stem--alt {
+	stroke-width: 1.4;
+	stroke-dasharray: 4 4;
+}
+.reveal .dir__dot {
+	fill: var(--nf-ink);
+}
+.reveal .dir__dot--dep {
+	fill: var(--nf-dep);
+}
+.reveal .dir__ring {
+	fill: #ffffff;
+	stroke: var(--nf-dep);
+	stroke-width: 1.6;
+}
+.reveal .dir__hl {
+	fill: var(--nf-dep-soft);
+}
+.reveal .dir__lab {
+	font-family: var(--nf-sans);
+	font-size: var(--t-exhibit);
+	fill: var(--nf-ink);
+}
+.reveal .dir__lab--dep {
+	fill: var(--nf-dep);
+}
+.reveal .dir__bracket {
+	fill: none;
+	stroke: var(--nf-ink);
+	stroke-width: 1.6;
+}
+.reveal .dir__bracket--alt {
+	stroke-dasharray: 5 4;
+}
+.reveal .dir__gap {
+	font-family: var(--nf-sans);
+	font-size: var(--t-exhibit);
+	font-weight: 600;
+	fill: var(--nf-ink);
+}
+.reveal .dir__sign {
+	font-family: var(--nf-sans);
+	font-size: var(--t-exhibit);
+	fill: var(--nf-ink);
+}
+
+/* the axis on #delta-slide (drawn in exhibits.js) */
+.reveal .delta__axis {
+	width: 880px;
+	height: 222px;
+}
+
+/* beats */
+.reveal .dir__b1,
+.reveal .dir__b2,
+.reveal .dir__b3,
+.reveal .delta__b1,
+.reveal .delta__b2 {
+	opacity: 0;
+	transition: opacity 0.4s ease;
+}
+.reveal .dir[data-beat='1'] .dir__b1,
+.reveal .dir[data-beat='2'] .dir__b1,
+.reveal .dir[data-beat='2'] .dir__b2,
+.reveal .dir[data-beat='3'] .dir__b1,
+.reveal .dir[data-beat='3'] .dir__b2,
+.reveal .dir[data-beat='3'] .dir__b3,
+.reveal .delta[data-beat='1'] .delta__b1,
+.reveal .delta[data-beat='2'] .delta__b1,
+.reveal .delta[data-beat='2'] .delta__b2 {
+	opacity: 1;
+}
+html.nf-still .reveal .dir *,
+html.nf-still .reveal .delta * {
+	transition: none !important;
+}
+
+/* ---------- systems ---------- */
+
+.reveal .systems {
+	display: grid;
+	grid-template-columns: 380px 1fr;
+	column-gap: 46px;
+	align-items: start;
+	width: 900px;
+}
+.reveal .ladder {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+.reveal .ladder__rung {
+	padding: 12px 16px 13px;
+	border-radius: 8px;
+	background: var(--nf-card);
+	border: 1px solid var(--nf-card-edge);
+}
+.reveal .slides section .ladder__rung h3 {
+	margin: 0 0 4px;
+	font-family: var(--nf-sans);
+	font-size: var(--t-label);
+	font-weight: 600;
+	color: var(--nf-grey);
+	text-transform: none;
+	letter-spacing: 0;
+	line-height: 1.3;
+}
+.reveal .slides section .ladder__rung p {
+	margin: 0;
+	font-family: var(--nf-sans);
+	font-size: var(--t-exhibit);
+	line-height: 1.4;
+}
+
+/* ---------- ten systems on IAM handwriting (slide 16) ----------
+   The line at the full canvas width, with one sentence on IAM under it, sits alone in
+   the middle of the body; on the click it moves up and a table fades in under it: what
+   turns the image into text in each group, the systems, and the lines each was given.
+   A model is an outlined box, as the auditor on the probability slide; a language model
+   is the same box filled grey, the one dark shape on the slide; the vision-language box
+   is exactly as wide as recognizer plus language model; plain PyLaia has an empty dashed
+   slot where its language model would go. A thin rule runs down each group's count.
+   --drop is half the table's height plus the figure's bottom margin, so the line sits
+   in the middle while the table is hidden: measure it again if the table changes. */
+.reveal .slides section#systems-slide figure.iamsys__fig {
+	--drop: 156px; /* (286 px table + 26 px margin) / 2 */
+	margin: 0 0 26px;
+	transform: translateY(var(--drop));
+	transition: transform 0.8s ease;
+}
+.reveal .slides section#systems-slide:has(table.iamsys.visible) figure.iamsys__fig {
+	transform: none;
+}
+html.nf-still .reveal .slides section#systems-slide figure.iamsys__fig {
+	transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+	.reveal .slides section#systems-slide figure.iamsys__fig {
+		transition: none;
+	}
+}
+.reveal .slides section#systems-slide img.iamsys__line {
+	display: block;
+	width: 960px;
+	max-width: none;
+	max-height: none;
+	height: auto;
+	margin: 0;
+	border: 0;
+	box-shadow: none;
+	mix-blend-mode: multiply;
+}
+/* one line under the handwriting, centred on it */
+.reveal .slides section#systems-slide figcaption.iamsys__iam {
+	max-width: none;
+	margin: 16px auto 0;
+	font-family: var(--nf-sans);
+	font-size: var(--t-exhibit);
+	line-height: 1.4;
+	color: var(--nf-ink);
+	text-align: center;
+	white-space: nowrap;
+}
+.reveal .slides section#systems-slide table.iamsys {
+	--rec: 150px;
+	--lm: 180px;
+	margin: 0;
+	border-collapse: collapse;
+	font-family: var(--nf-sans);
+}
+.reveal .slides section#systems-slide table.iamsys th,
+.reveal .slides section#systems-slide table.iamsys td {
+	padding: 6px 28px 6px 0;
+	border: 0;
+	vertical-align: middle;
+	text-align: left;
+	font-size: var(--t-exhibit);
+	line-height: 1.3;
+	color: var(--nf-ink);
+}
+.reveal .slides section#systems-slide table.iamsys thead th {
+	border-bottom: 1px solid var(--nf-hair);
+	font-size: var(--t-label);
+	font-weight: 600;
+	color: var(--nf-grey);
+}
+.reveal .slides section#systems-slide table.iamsys tr.iamsys__space td {
+	height: 12px;
+	padding: 0;
+	box-shadow: none;
+}
+.reveal .slides section#systems-slide td.iamsys__how {
+	white-space: nowrap;
+}
+.reveal .slides section#systems-slide table.iamsys td.iamsys__n {
+	padding-left: 14px;
+	box-shadow: inset 1.5px 0 0 var(--nf-bar);
+	white-space: nowrap;
+}
+.reveal .slides section#systems-slide .iamsys__box {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: var(--rec);
+	height: 38px;
+	padding: 0 12px;
+	border: 1.5px solid var(--nf-ink);
+	background: #ffffff;
+	font-family: var(--nf-sans);
+	font-size: var(--t-exhibit);
+	font-weight: 600;
+	line-height: 1;
+	color: var(--nf-ink);
+	white-space: nowrap;
+	vertical-align: middle;
+}
+.reveal .slides section#systems-slide .iamsys__box + .iamsys__box {
+	margin-left: -1.5px; /* the two boxes share an edge: they decode together */
+}
+.reveal .slides section#systems-slide .iamsys__box--lm {
+	width: var(--lm);
+	border-color: var(--nf-grey);
+	background: var(--nf-grey);
+	color: #ffffff;
+}
+.reveal .slides section#systems-slide .iamsys__box--off {
+	width: var(--lm);
+	border: 1.5px dashed var(--nf-faint);
+	background: transparent;
+}
+.reveal .slides section#systems-slide .iamsys__box--vlm {
+	width: calc(var(--rec) + var(--lm) - 1.5px);
+}
+
+/* ---------- one line, ten readings (slide 17) ----------
+   The table is laid out on the handwriting: the six word columns take their
+   widths from where each word starts in figures/iam-8091-ink.png (1053 px wide;
+   the words start at 0, 174, 304, 482, 615 and 811), so every typed word sits
+   under the word it reads. A grey band runs down the last word, from the
+   handwritten herring through every reading of it, with its delta inside. The
+   band is drawn with cell backgrounds (column backgrounds do not paint under
+   Reveal's fragment rows or the spanning image cell); a 1px shadow in the same
+   grey closes the seams scaling leaves between cells. It starts a little before
+   the handwritten word, at 803, and the typed words keep an inset from its edge. */
+
+.reveal .readings {
+	--img: 700px; /* the image, and the six word columns under it */
+	--sys: 160px;
+	--dw: 94px;
+	table-layout: fixed;
+	width: calc(var(--sys) + var(--img) + var(--dw));
+	border-collapse: collapse;
+	margin: 0 auto;
+}
+.reveal .readings col.readings__col-sys { width: var(--sys); }
+.reveal .readings col.readings__col-w1 { width: calc(var(--img) * 174 / 1053); }
+.reveal .readings col.readings__col-w2 { width: calc(var(--img) * 130 / 1053); }
+.reveal .readings col.readings__col-w3 { width: calc(var(--img) * 178 / 1053); }
+.reveal .readings col.readings__col-w4 { width: calc(var(--img) * 133 / 1053); }
+.reveal .readings col.readings__col-w5 { width: calc(var(--img) * 188 / 1053); }
+.reveal .readings col.readings__col-w6 { width: calc(var(--img) * 250 / 1053); }
+.reveal .readings col.readings__col-d { width: var(--dw); }
+
+.reveal .readings td,
+.reveal .readings th {
+	padding: 2px 0;
+	border: 0;
+	vertical-align: baseline;
+	text-align: left;
+	font-family: var(--nf-serif);
+	font-size: var(--t-verse);
+	font-weight: 400;
+	line-height: 1.24;
+	color: var(--nf-ink);
+	white-space: nowrap;
+}
+.reveal .readings .readings__sys {
+	padding-right: 18px;
+	font-family: var(--nf-sans);
+	font-size: var(--t-exhibit);
+	color: var(--nf-ink);
+}
+.reveal .readings .readings__d {
+	padding-right: 12px;
+	text-align: right;
+	font-family: var(--nf-sans);
+	font-size: var(--t-exhibit);
+	font-variant-numeric: tabular-nums;
+	color: var(--nf-ink);
+}
+.reveal .readings .readings__d--zero {
+	color: var(--nf-faint);
+}
+.reveal .readings .readings__last {
+	padding-left: 11px;
+}
+.reveal .readings .readings__last,
+.reveal .readings .readings__d {
+	background: var(--nf-card);
+	box-shadow: 0 0 0 1px var(--nf-card);
+}
+
+/* the image row: the handwriting over the word columns, the delta head at the right */
+.reveal .readings td.readings__img {
+	padding: 0 0 10px;
+	vertical-align: bottom;
+	background: linear-gradient(to right, transparent calc(var(--img) * 803 / 1053), var(--nf-card) 0);
+}
+.reveal .readings__img img {
+	display: block;
+	width: var(--img);
+	height: auto;
+	margin: 0;
+	border: 0;
+	box-shadow: none;
+	mix-blend-mode: multiply;
+}
+.reveal .readings th.readings__dhead {
+	box-shadow: -1px 0 0 var(--nf-card), 0 1px 0 var(--nf-card); /* no spread above the table */
+	padding: 0 12px 10px 0;
+	vertical-align: bottom;
+	font-size: var(--t-label);
+	font-weight: 600;
+	line-height: 1.2;
+	color: var(--nf-grey);
+}
+
+/* the reference: ink, a hairline under it */
+.reveal .readings tr.readings__ref > * {
+	padding-bottom: 7px;
+	border-bottom: 1px solid var(--nf-hair);
+}
+.reveal .readings tr.readings__ref th.readings__sys {
+	font-weight: 600;
+	color: var(--nf-ink);
+}
+
+/* a little space before each kind of system, as in the paper's Table 2 */
+.reveal .readings tr.readings__gap > * {
+	padding-top: 15px;
+}
+.reveal .readings tr.readings__ref + tr.readings__gap > * {
+	padding-top: 9px;
+}
+
+.reveal .readings td.readings__none {
+	font-family: var(--nf-sans);
+	font-size: var(--t-exhibit);
+	font-style: italic;
+	color: var(--nf-faint);
+}
+
+/* a reading that matches the page recedes, so only the departures stand out */
+.reveal .readings tbody tr:not(.readings__ref) td:not(.readings__d) {
+	color: var(--nf-faint);
+}
+
+/* when the vision-language models come in, the four conventional rows dim to
+   grey (grayscale, so dimmed red does not read as pink). Their band cells get a
+   darker grey that comes out as --nf-card at 40% over white, so the band stays
+   one even grey from top to bottom. */
+.reveal .readings tr.fade-in-then-semi-out.visible:not(.current-fragment) {
+	opacity: 0.4;
+	filter: grayscale(1);
+}
+.reveal .readings tr.fade-in-then-semi-out.visible:not(.current-fragment) > .readings__last,
+.reveal .readings tr.fade-in-then-semi-out.visible:not(.current-fragment) > .readings__d {
+	background: rgb(220, 225, 228);
+	box-shadow: 0 0 0 1px rgb(220, 225, 228);
+}
+
+/* ---------- charts ---------- */
+
+.reveal .chart-box {
+	position: relative;
+	width: 900px;
+}
+/* where the substitutions lean (#lean-slide): mirrored bars drawn by buildLean. Names,
+   heads (regular weight) and the shares at the exhibit size; the error rates and ticks
+   use .chart-value--dim and .chart-tick at the label size */
+.reveal #lean-slide .lean-chart {
+	width: 960px;
+	height: 538px;
+}
+.reveal #lean-slide .lean__head {
+	font-family: var(--nf-sans);
+	font-size: var(--t-exhibit);
+	font-weight: 400;
+	fill: var(--nf-ink);
+}
+.reveal #lean-slide .lean__sys {
+	font-family: var(--nf-sans);
+	font-size: var(--t-exhibit);
+	fill: var(--nf-ink);
+}
+.reveal #lean-slide .lean__val {
+	font-family: var(--nf-sans);
+	font-size: var(--t-exhibit);
+	font-weight: 600;
+	fill: var(--nf-ink);
+	font-variant-numeric: tabular-nums;
+}
+.reveal .chart-tick {
+	font-family: var(--nf-sans);
+	font-size: var(--t-label);
+	fill: var(--nf-grey);
+}
+.reveal .chart-tick--sys {
+	fill: var(--nf-ink);
+}
+.reveal .chart-head {
+	font-family: var(--nf-sans);
+	font-size: var(--t-label);
+	font-weight: 600;
+	fill: var(--nf-grey);
+}
+.reveal .chart-value {
+	font-family: var(--nf-sans);
+	font-size: var(--t-label);
+	fill: var(--nf-ink);
+	font-variant-numeric: tabular-nums;
+}
+.reveal .chart-value--dim {
+	fill: var(--nf-grey);
+}
+.reveal .chart-hint {
+	font-family: var(--nf-sans);
+	font-size: var(--t-note);
+	fill: var(--nf-faint);
+}
+
+/* clean-looking lines: per system a row of a hundred squares, one square for each line
+   in a hundred; grey a visible fault, outlined looks clean, carmine looks clean and holds
+   an invisible substitution. Each row reads name, share, squares, so the share sits beside
+   its carmine run. Beats: 0 the four systems before the VLMs (the six VLM rows wait faint
+   and unsplit), 1 the six VLMs, 2 the carmine squares and the shares. */
+.reveal .clean {
+	--clean-edge: rgba(28, 25, 23, 0.55); /* the outline of a square that looks clean */
+	--clean-fault: #aab0b7; /* a visible fault: darker than --nf-bar, to carry on a projector */
+	width: 916px;
+	font-family: var(--nf-sans);
+	color: var(--nf-ink);
+}
+.reveal .clean__key {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 30px;
+	margin: 0 0 22px 214px; /* aligned with the squares */
+	width: 698px;
+	font-size: var(--t-exhibit);
+	line-height: 1.2;
+}
+.reveal .clean__key span {
+	display: inline-flex;
+	align-items: center;
+	gap: 9px;
+	white-space: nowrap;
+}
+.reveal .clean__key i {
+	display: inline-block;
+	width: 16px;
+	height: 16px;
+	border-radius: 2px;
+}
+.reveal .clean__key .k-ok i,
+.reveal .clean__grid i {
+	background: #fff;
+	box-shadow: inset 0 0 0 1.5px var(--clean-edge);
+}
+.reveal .clean__key .k-fault i {
+	background: var(--clean-fault);
+}
+.reveal .clean__key .k-wrong i {
+	background: var(--nf-dep);
+}
+.reveal .clean__key .k-wrong {
+	opacity: 0;
+	transition: opacity 0.5s ease;
+}
+.reveal .clean[data-beat='2'] .clean__key .k-wrong {
+	opacity: 1;
+}
+.reveal .clean__row {
+	display: grid;
+	grid-template-columns: 136px 58px 698px;
+	column-gap: 10px;
+	align-items: center;
+	margin: 0 0 12px;
+}
+.reveal .clean__row--gap {
+	margin-top: 24px;
+}
+.reveal .clean__name {
+	font-size: var(--t-exhibit);
+	line-height: 1;
+	text-align: right;
+	white-space: nowrap;
+	transition: color 0.5s ease;
+}
+.reveal .clean__grid {
+	display: grid;
+	grid-auto-flow: column;
+	grid-template-rows: repeat(2, 12px);
+	grid-auto-columns: 12px;
+	gap: 2px;
+	transition: opacity 0.6s ease;
+}
+.reveal .clean__grid i {
+	display: block;
+	border-radius: 1.5px;
+	transition: background 0.5s ease, box-shadow 0.5s ease;
+	transition-delay: calc(var(--c, 0) * 40ms); /* the carmine fills from the left, column by column */
+}
+.reveal .clean__grid i.is-fault {
+	background: var(--clean-fault);
+	box-shadow: none;
+}
+/* on entry the six VLM rows wait, faint and unsplit: every square outlined */
+.reveal .clean[data-beat='0'] .clean__row.is-vlm .clean__name {
+	color: var(--nf-faint);
+}
+.reveal .clean[data-beat='0'] .clean__row.is-vlm .clean__grid {
+	opacity: 0.18;
+}
+.reveal .clean[data-beat='0'] .clean__row.is-vlm .clean__grid i.is-fault {
+	background: #fff;
+	box-shadow: inset 0 0 0 1.5px var(--clean-edge);
+}
+.reveal .clean[data-beat='2'] .clean__grid i.is-wrong {
+	background: var(--nf-dep);
+	box-shadow: none;
+}
+.reveal .clean__val {
+	font-size: var(--t-exhibit);
+	font-weight: 400;
+	line-height: 1;
+	font-variant-numeric: tabular-nums;
+	text-align: right;
+	white-space: nowrap;
+	color: var(--nf-ink); /* a share of lines, not a departure: ink */
+	opacity: 0;
+	transition: opacity 0.5s ease 0.5s;
+}
+.reveal .clean[data-beat='2'] .clean__val {
+	opacity: 1;
+}
+.reveal .clean__axis {
+	margin-left: 214px;
+	width: 698px;
+}
+.reveal .clean__ticks {
+	position: relative;
+	height: 26px;
+	margin-top: 4px;
+}
+.reveal .clean__ticks span {
+	position: absolute;
+	top: 2px;
+	transform: translateX(-50%);
+	font-size: var(--t-label);
+	line-height: 1.2;
+	color: var(--nf-grey);
+	font-variant-numeric: tabular-nums;
+}
+.reveal .clean__axtitle {
+	margin-top: 4px;
+	font-size: var(--t-label);
+	line-height: 1.2;
+	color: var(--nf-grey);
+	text-align: center;
+}
+html.nf-still .reveal .clean * {
+	transition: none !important;
+}
+
+/* ---------- switching on a language model ----------
+   Two slopes, PyLaia alone to PyLaia + LM, one panel per measure, each with its
+   scale written out from zero: words misread (0 to 30) and invisible substitutions
+   per 1,000 words (0 to 60), the second in carmine as slide 22 colours them.
+   One result per beat: beat 1 draws words misread, beat 2 invisible substitutions,
+   beat 3 brings in the line. The readings are set word under word, each word
+   centred under its handwritten twin (centres measured from the ink columns of
+   figures/iam-8690-ink.png), with a grey band down the villeins column as slide 17
+   runs one down herring. Heads, names and values follow slides 19 and 22. The
+   chart heads and the handwriting start at x 150; the reading labels hang at the
+   title's edge. */
+
+.reveal .lm {
+	position: relative;
+	width: 960px;
+	align-self: center;
+}
+.reveal .lm__charts {
+	display: block;
+	overflow: visible;
+}
+.reveal .lm text {
+	font-family: var(--nf-sans);
+}
+.reveal .lm__head {
+	font-size: var(--t-exhibit);
+	font-weight: 600;
+	fill: var(--nf-ink);
+}
+.reveal .lm__tick {
+	font-size: var(--t-label);
+	fill: var(--nf-grey);
+	font-variant-numeric: tabular-nums;
+}
+.reveal .lm__grid {
+	stroke: rgba(20, 22, 26, 0.12);
+	stroke-width: 1;
+}
+.reveal .lm__zero {
+	stroke: rgba(20, 22, 26, 0.45);
+	stroke-width: 1.25;
+}
+.reveal .lm__x {
+	font-size: var(--t-exhibit);
+	fill: var(--nf-ink);
+}
+.reveal .lm__val {
+	font-size: var(--t-exhibit);
+	fill: var(--nf-ink);
+	font-variant-numeric: tabular-nums;
+	paint-order: stroke;
+	stroke: #fff;
+	stroke-width: 8px;
+	stroke-linejoin: round;
+}
+.reveal .lm__seg {
+	stroke: var(--nf-ink);
+	stroke-width: 3;
+	stroke-dasharray: 1;
+	stroke-dashoffset: 1;
+	transition: stroke-dashoffset 1s ease 0.2s;
+}
+.reveal .lm__dot {
+	fill: var(--nf-ink);
+}
+.reveal .lm__seg--inv {
+	stroke: var(--nf-dep);
+}
+.reveal .lm__dot--inv {
+	fill: var(--nf-dep);
+}
+.reveal .lm__end--on,
+.reveal .lm__x--on {
+	opacity: 0;
+	transition: opacity 0.5s ease;
+}
+.reveal .lm[data-beat='1'] .lm__seg--wer,
+.reveal .lm[data-beat='2'] .lm__seg--wer,
+.reveal .lm[data-beat='3'] .lm__seg--wer,
+.reveal .lm[data-beat='2'] .lm__seg--inv,
+.reveal .lm[data-beat='3'] .lm__seg--inv {
+	stroke-dashoffset: 0;
+}
+.reveal .lm[data-beat='1'] .lm__x--wer,
+.reveal .lm[data-beat='2'] .lm__x--wer,
+.reveal .lm[data-beat='3'] .lm__x--wer,
+.reveal .lm[data-beat='2'] .lm__x--inv,
+.reveal .lm[data-beat='3'] .lm__x--inv {
+	opacity: 1;
+}
+.reveal .lm[data-beat='1'] .lm__end--wer,
+.reveal .lm[data-beat='2'] .lm__end--wer,
+.reveal .lm[data-beat='3'] .lm__end--wer,
+.reveal .lm[data-beat='2'] .lm__end--inv,
+.reveal .lm[data-beat='3'] .lm__end--inv {
+	opacity: 1;
+	transition-delay: 1.1s;
+}
+
+/* the line, on beat 3 */
+.reveal .lm__line {
+	position: relative;
+	width: 790px;
+	margin: 50px 0 0 150px;
+	opacity: 0;
+	transition: opacity 0.5s ease;
+}
+.reveal .lm[data-beat='3'] .lm__line {
+	opacity: 1;
+}
+.reveal .lm__band {
+	position: absolute;
+	left: 74.6%;
+	width: 17.2%;
+	top: -12px;
+	bottom: -2px;
+	background: var(--nf-card);
+}
+/* the ink alone (paper cut out in figures/iam-8690-ink.png), so it sits on the band */
+.reveal .slides section .lm__line img {
+	position: relative;
+	display: block;
+	width: 100%;
+	height: auto;
+	max-width: none;
+	max-height: none;
+	margin: 0 0 12px;
+	padding: 0;
+	border: 0;
+	box-shadow: none;
+	background: none;
+}
+.reveal .lm__row {
+	position: relative;
+	height: 46px;
+}
+.reveal .lm__w {
+	position: absolute;
+	top: 0;
+	transform: translateX(-50%);
+	font-family: var(--nf-serif);
+	font-size: var(--t-lead);
+	line-height: 46px;
+	color: var(--nf-ink);
+	white-space: nowrap;
+}
+.reveal .lm__sys {
+	position: absolute;
+	left: -150px;
+	top: 3px;
+	font-family: var(--nf-sans);
+	font-size: var(--t-exhibit);
+	line-height: 46px;
+	color: var(--nf-ink);
+	white-space: nowrap;
+}
+
+/* ---------- plain lines: two backups ----------
+   One column of ordinary sentences, no headings, no boxes. */
+
+.reveal .lines {
+	display: flex;
+	flex-direction: column;
+	gap: 18px;
+	max-width: 860px;
+}
+.reveal .slides section .lines p {
+	margin: 0;
+	font-size: var(--t-body);
+	line-height: 1.42;
+}
+.reveal .slides section .lines--small p {
+	font-size: var(--t-exhibit);
+}
+
+/* ---------- the limits slide: what the data can and cannot show ----------
+   A backup slide under "Lines that look clean and are wrong" since 2026-12-15: a table
+   that pairs each result (grey, left) with the limit beside it (ink, right), all shown
+   at once. */
+
+.reveal .slides section table.limits {
+	width: 860px;
+	margin: 0;
+	border-collapse: collapse;
+	table-layout: fixed;
+	font-family: var(--nf-sans);
+	font-size: var(--t-lead);
+	line-height: 1.25;
+	color: var(--nf-ink);
+}
+.reveal .slides section table.limits th,
+.reveal .slides section table.limits td {
+	width: 50%;
+	padding: 16px 0;
+	border: 0;
+	text-align: left;
+	vertical-align: top;
+	text-wrap: balance;
+}
+.reveal .slides section table.limits th:first-child,
+.reveal .slides section table.limits td:first-child {
+	padding-right: 24px;
+}
+.reveal .slides section table.limits th:last-child,
+.reveal .slides section table.limits td:last-child {
+	padding-left: 24px;
+}
+.reveal .slides section table.limits th {
+	padding-top: 0;
+	padding-bottom: 10px;
+	border-bottom: 1px solid var(--nf-ink);
+	font-size: var(--t-exhibit);
+	font-weight: 600;
+}
+.reveal .slides section table.limits td {
+	border-bottom: 1px solid var(--nf-hair);
+}
+.reveal .slides section table.limits tbody tr:last-child td {
+	border-bottom: 0;
+}
+.reveal .slides section table.limits td:first-child {
+	color: var(--nf-grey);
+}
+
+/* ---------- one page, four texts (slide 26) ----------
+   Three words of the 1717 page, then the same words in a diplomatic
+   transcription; one click each for a text for reading and searching and an
+   edition; last, what GPT-5.5 returned, in the row kept for it under the
+   diplomatic transcription it was asked for, while the reading text and the
+   edition step back to faint grey (the marker span .texts__back, shown with
+   that click), so the model's departures are the only carmine left.
+   Departures carry the usual marks, the edition's included: what differs is
+   that it says so. Chosen 2026-12-13 from DOCS/mockups/slide26/round3/ (A2).
+
+   The page: tiles of the scan with its own paper (figures/texts-*.jpg, cut by
+   DOCS/mockups/slide26/round3/cut.py), each a band of 156 scan px around the
+   word's baseline (114 above, 42 below, 18 px of paper either side). The
+   printed x-height is 61 scan px and Alegreya's 0.456 em, so at word size S:
+     tile height    = 156 / 61 * 0.456 * S = 1.1662 S  (printed x = typed x)
+     below the line = 42 / 156 * height    = 0.3140 S  (printed baseline on the row's)
+     paper at left  = 18 / 156 * height    = 0.1346 S  (printed ink on the column's edge)
+   Laid out like the herring table (2026-12-14): flush left with the title and
+   the frame's full width, row labels at lead size in ink on the left (the two
+   long ones on two lines, on the words' baseline), the words at title size
+   (--tw) in three columns sized to the widest word in each plus an equal
+   gutter of 88 px, so that ask ends on the frame's right edge, and a hairline under the diplomatic
+   transcription, the reference row, as under the herring slide's Reference.
+   The edition is the last row, so its apparatus entry hangs at the foot. */
+
+.reveal .slides section .texts {
+	display: grid;
+	--tw: var(--t-title);
+	grid-template-columns: 272px 295px 238px 75px;
+	width: 880px;
+	align-items: baseline;
+	font-family: var(--nf-serif);
+	font-size: var(--tw);
+	line-height: 1.15;
+	color: var(--nf-ink);
+}
+.reveal .slides section .texts__row {
+	display: grid;
+	grid-column: 1 / -1;
+	grid-template-columns: subgrid;
+	align-items: baseline;
+	padding: 16px 0;
+}
+.reveal .slides section .texts__row--page {
+	padding-top: 0;
+	padding-bottom: 12px;
+}
+.reveal .slides section .texts__row--ref {
+	padding-bottom: 18px;
+	border-bottom: 1px solid var(--nf-hair);
+}
+.reveal .slides section .texts__row--ref + .texts__row {
+	padding-top: 22px;
+}
+.reveal .slides section .texts__lab {
+	font-family: var(--nf-sans);
+	font-size: var(--t-lead);
+	font-weight: 400;
+	line-height: 1.15;
+	color: var(--nf-ink);
+}
+/* every cell aligns by its last line, so the two-line labels sit on the
+   words' baseline (first- and last-baseline items would form separate groups) */
+.reveal .slides section .texts__row > * {
+	align-self: last baseline;
+}
+.reveal .slides section .texts__row--ref .texts__lab {
+	font-weight: 600;
+}
+.reveal .slides section .texts__w {
+	white-space: nowrap;
+}
+/* the edition's apparatus entry: the bracket and the page's reading, hung
+   under the word so that the row keeps one baseline for its label */
+.reveal .slides section .texts__w:has(.texts__app) {
+	position: relative;
+}
+.reveal .slides section .texts__row:has(.texts__app) {
+	padding-bottom: 46px;
+}
+.reveal .slides section .texts__app {
+	position: absolute;
+	left: 0;
+	top: 100%;
+	display: block;
+	margin-top: 0;
+	font-size: var(--t-lead);
+	line-height: 1.2;
+	color: var(--nf-grey);
+}
+.reveal .slides section .texts__tile img {
+	display: inline-block;
+	height: calc(var(--tw) * 1.1662);
+	width: auto;
+	max-width: none;
+	max-height: none;
+	margin: 0 0 0 calc(var(--tw) * -0.1346);
+	vertical-align: calc(var(--tw) * -0.314);
+	border: 0;
+	box-shadow: none;
+	background: none;
+}
+/* the last click: the reading text and the edition step back */
+.reveal .slides section .texts__row--other :is(.texts__lab, .texts__w, .texts__app, .dep) {
+	transition: color 0.4s ease, background-color 0.4s ease, box-shadow 0.4s ease;
+}
+.reveal .slides section#texts-slide:has(.texts__back.visible) .texts__row--other :is(.texts__lab, .texts__w, .texts__app) {
+	color: var(--nf-faint);
+}
+.reveal .slides section#texts-slide:has(.texts__back.visible) .texts__row--other .dep {
+	color: var(--nf-faint);
+	background: transparent;
+	box-shadow: none;
+}
+
+/* ---------- ten commandments ---------- */
+
+/* The ten in the paper's order and numbering, in four stages of a project
+   (the grouping is ours): a label column on the left, each label on the
+   baseline of its stage's first commandment. One commandment to a line.
+   The labels match the row labels of the slide before (One page, four
+   texts): body size, in ink. Lines close up inside a stage and the gap
+   between stages is wide, so the list reads as four groups. */
+.reveal .slides section .ten {
+	display: grid;
+	grid-template-columns: 262px 1fr;
+	align-items: baseline;
+	row-gap: 50px;
+}
+.reveal .slides section .ten__stage {
+	margin: 0;
+	max-width: none;
+	font-family: var(--nf-sans);
+	font-size: var(--t-body);
+	line-height: 1.2;
+	color: var(--nf-ink);
+}
+.reveal .slides section .ten ol.ten__list {
+	display: block;
+	margin: 0;
+	padding: 0 0 0 44px;
+	max-width: none;
+	list-style: decimal outside;
+	font-family: var(--nf-sans);
+	font-size: var(--t-lead);
+	line-height: 1.2;
+	color: var(--nf-ink);
+}
+.reveal .slides section .ten li {
+	margin: 0;
+	padding-left: 10px;
+	white-space: nowrap;
+	transition: color 0.4s ease;
+}
+.reveal .slides section .ten li + li {
+	margin-top: 4px;
+}
+
+/* the printed vinegar from the 1717 page in commandment 4
+   (figures/word-vinegar.jpg, 395 x 165). The box crops it at x 375, before
+   the full stop. Its baseline sits at y 118 of 165, so 0.285 of the height
+   hangs below the line; --h is the image height on the canvas. */
+.reveal .slides section .ten__word {
+	--h: 46px;
+	display: inline-block;
+	width: calc(var(--h) * 375 / 165);
+	height: var(--h);
+	overflow: hidden;
+	vertical-align: calc(var(--h) * -0.285);
+	margin: -5px 0 -3px;
+}
+.reveal .slides section .ten__word img {
+	display: block;
+	height: 100%;
+	width: auto;
+	max-width: none;
+	max-height: none;
+	margin: 0;
+	border: 0;
+	box-shadow: none;
+	background: none;
+	mix-blend-mode: multiply;
+	transition: opacity 0.4s ease;
+}
+.reveal .slides section .ten li::marker {
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	color: var(--nf-faint);
+}
+
+/* the three the talk dwells on (2, 4, 9, marked data-pick 1 to 3), one per
+   click: on clicks 1 to 3 only that commandment and its stage label are in
+   ink, and the rest step back to the deck's faint grey (3.3:1, still legible
+   on a projector). Click 4 brings all ten back in ink, the state people
+   photograph. Print and ?nomotion keep all ten in ink. */
+.reveal .slides section .ten__stage {
+	transition: color 0.4s ease;
+}
+html:not(.nf-still) .reveal .ten:is([data-beat='1'], [data-beat='2'], [data-beat='3']) :is(li, .ten__stage),
+html:not(.nf-still) .reveal .ten:is([data-beat='1'], [data-beat='2'], [data-beat='3']) li::marker {
+	color: var(--nf-faint);
+}
+html:not(.nf-still) .reveal .ten[data-beat='1'] :is(li, .ten__stage)[data-pick='1'],
+html:not(.nf-still) .reveal .ten[data-beat='2'] :is(li, .ten__stage)[data-pick='2'],
+html:not(.nf-still) .reveal .ten[data-beat='3'] :is(li, .ten__stage)[data-pick='3'],
+html:not(.nf-still) .reveal .ten[data-beat='1'] li[data-pick='1']::marker,
+html:not(.nf-still) .reveal .ten[data-beat='2'] li[data-pick='2']::marker,
+html:not(.nf-still) .reveal .ten[data-beat='3'] li[data-pick='3']::marker {
+	color: var(--nf-ink);
+}
+html:not(.nf-still) .reveal .ten:is([data-beat='1'], [data-beat='3']) .ten__word img {
+	opacity: 0.5;
+}
+
+/* ---------- questions for the room ---------- */
+
+/* the questions for discussion (option A of DOCS/mockups/discussion, 2026-12-16): each
+   with an en dash on the title's left edge and the text indented past it (a dash hung in
+   the margin falls off the canvas at 1024 x 768), the question in grey serif and its point in
+   ink semibold, one question per click */
+.reveal .slides section ul.asks {
+	display: flex;
+	flex-direction: column;
+	gap: 34px;
+	width: 874px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.reveal .slides section ul.asks > li {
+	position: relative;
+	margin: 0;
+	padding: 0 0 0 34px;
+	font-family: var(--nf-serif);
+	font-size: var(--t-display-s);
+	line-height: 1.28;
+	color: var(--nf-grey);
+	text-wrap: pretty;
+}
+.reveal .slides section ul.asks > li::before {
+	content: '\2013';
+	position: absolute;
+	left: 0;
+	top: 0;
+	color: var(--nf-faint);
+}
+.reveal .slides section ul.asks b {
+	font-weight: 600;
+	color: var(--nf-ink);
+}
+
+/* ---------- backups ---------- */
+
+.reveal .slides section.backup-slide > h2 {
+	font-size: 46px;
+}
+/* what each system wrote for Llangrwl (backup under slide 10): the herring table
+   (slide 17) laid on IAM line 9208, cut after the name, without the delta column.
+   figures/iam-9208-ink-name.png is 684 px wide; the words start at 0, 61, 132, 225,
+   307 and 386, and the grey band runs from 452, a little before the name at 460. */
+.reveal .readings.readings--9208 { --img: 684px; --sys: 196px; --dw: 0px; }
+.reveal .readings--9208 col.readings__col-n1 { width: calc(var(--img) * 61 / 684); }
+.reveal .readings--9208 col.readings__col-n2 { width: calc(var(--img) * 71 / 684); }
+.reveal .readings--9208 col.readings__col-n3 { width: calc(var(--img) * 93 / 684); }
+.reveal .readings--9208 col.readings__col-n4 { width: calc(var(--img) * 82 / 684); }
+.reveal .readings--9208 col.readings__col-n5 { width: calc(var(--img) * 79 / 684); }
+.reveal .readings--9208 col.readings__col-n6 { width: calc(var(--img) * 66 / 684); }
+.reveal .readings--9208 col.readings__col-n7 { width: calc(var(--img) * 232 / 684); }
+.reveal .readings.readings--9208 td.readings__img {
+	background: linear-gradient(to right, transparent calc(var(--img) * 452 / 684), var(--nf-card) 0);
+}
+.reveal .readings.readings--9208 .readings__last {
+	padding-right: 12px;
+}
+/* a little tighter than the herring table, so the last row clears the slide arrows
+   at 1024 x 768 */
+.reveal .readings.readings--9208 td,
+.reveal .readings.readings--9208 th {
+	line-height: 1.18;
+}
+.reveal .readings.readings--9208 tr.readings__gap > * {
+	padding-top: 11px;
+}
+.reveal .readings.readings--9208 tr.readings__ref + tr.readings__gap > * {
+	padding-top: 8px;
+}
+
+/* seven more lines like herring (backups under slide 17, 2026-12-16): the same table,
+   each line cut to the words shown and laid on the handwriting, the grey band on the word the
+   models change (readings__key), no delta column. Per-line column widths and band positions
+   come from where each handwritten word starts in figures/iam-NNNN-ink-cut.png (684 px shown). */
+.reveal .readings.readings--sub { --sys: 196px; --dw: 0px; }
+.reveal .readings .readings__key {
+	padding-left: 11px;
+	background: var(--nf-card);
+	box-shadow: 0 0 0 1px var(--nf-card);
+}
+.reveal .readings .readings__key + td {
+	padding-left: 7px;
+}
+.reveal .readings.readings--sub td,
+.reveal .readings.readings--sub th {
+	line-height: 1.18;
+}
+.reveal .readings.readings--sub tr.readings__gap > * {
+	padding-top: 11px;
+}
+.reveal .readings.readings--sub tr.readings__ref + tr.readings__gap > * {
+	padding-top: 8px;
+}
+.reveal .readings.readings--9275 { --img: 684px; }
+.reveal .readings--9275 col.readings__col-n1 { width: 244.22px; } .reveal .readings--9275 col.readings__col-n2 { width: 74.2px; } .reveal .readings--9275 col.readings__col-n3 { width: 122.35px; } .reveal .readings--9275 col.readings__col-n4 { width: 158.72px; } .reveal .readings--9275 col.readings__col-n5 { width: 84.51px; }
+.reveal .readings.readings--9275 td.readings__img { background: linear-gradient(to right, transparent 0px, var(--nf-card) 0px, var(--nf-card) 244.22px, transparent 244.22px); }
+.reveal .readings.readings--6344 { --img: 684px; }
+.reveal .readings--6344 col.readings__col-n1 { width: 130.96px; } .reveal .readings--6344 col.readings__col-n2 { width: 55.41px; } .reveal .readings--6344 col.readings__col-n3 { width: 44.83px; } .reveal .readings--6344 col.readings__col-n4 { width: 116.35px; } .reveal .readings--6344 col.readings__col-n5 { width: 69.51px; } .reveal .readings--6344 col.readings__col-n6 { width: 162.69px; } .reveal .readings--6344 col.readings__col-n7 { width: 104.25px; }
+.reveal .readings.readings--6344 td.readings__img { background: linear-gradient(to right, transparent 231.2px, var(--nf-card) 231.2px, var(--nf-card) 347.55px, transparent 347.55px); }
+.reveal .readings.readings--2000 { --img: 684px; }
+.reveal .readings--2000 col.readings__col-n1 { width: 69.72px; } .reveal .readings--2000 col.readings__col-n2 { width: 142.45px; } .reveal .readings--2000 col.readings__col-n3 { width: 125.02px; } .reveal .readings--2000 col.readings__col-n4 { width: 98.57px; } .reveal .readings--2000 col.readings__col-n5 { width: 248.24px; }
+.reveal .readings.readings--2000 td.readings__img { background: linear-gradient(to right, transparent 212.17px, var(--nf-card) 212.17px, var(--nf-card) 337.19px, transparent 337.19px); }
+.reveal .readings.readings--5898 { --img: 684px; }
+.reveal .readings--5898 col.readings__col-n1 { width: 98.02px; } .reveal .readings--5898 col.readings__col-n2 { width: 123.84px; } .reveal .readings--5898 col.readings__col-n3 { width: 101.18px; } .reveal .readings--5898 col.readings__col-n4 { width: 188.65px; } .reveal .readings--5898 col.readings__col-n5 { width: 172.31px; }
+.reveal .readings.readings--5898 td.readings__img { background: linear-gradient(to right, transparent 511.69px, var(--nf-card) 511.69px, var(--nf-card) 684.0px, transparent 684.0px); }
+.reveal .readings.readings--6248 { --img: 684px; }
+.reveal .readings--6248 col.readings__col-n1 { width: 72.14px; } .reveal .readings--6248 col.readings__col-n2 { width: 50.34px; } .reveal .readings--6248 col.readings__col-n3 { width: 40.48px; } .reveal .readings--6248 col.readings__col-n4 { width: 127.15px; } .reveal .readings--6248 col.readings__col-n5 { width: 111.06px; } .reveal .readings--6248 col.readings__col-n6 { width: 114.17px; } .reveal .readings--6248 col.readings__col-n7 { width: 168.66px; }
+.reveal .readings.readings--6248 td.readings__img { background: linear-gradient(to right, transparent 401.17px, var(--nf-card) 401.17px, var(--nf-card) 515.34px, transparent 515.34px); }
+.reveal .readings.readings--4390 { --img: 684px; }
+.reveal .readings--4390 col.readings__col-n1 { width: 92.19px; } .reveal .readings--4390 col.readings__col-n2 { width: 184.88px; } .reveal .readings--4390 col.readings__col-n3 { width: 166.04px; } .reveal .readings--4390 col.readings__col-n4 { width: 56.01px; } .reveal .readings--4390 col.readings__col-n5 { width: 184.88px; }
+.reveal .readings.readings--4390 td.readings__img { background: linear-gradient(to right, transparent 499.12px, var(--nf-card) 499.12px, var(--nf-card) 684.0px, transparent 684.0px); }
+.reveal .readings.readings--8626 { --img: 684px; }
+.reveal .readings--8626 col.readings__col-n1 { width: 148.7px; } .reveal .readings--8626 col.readings__col-n2 { width: 102.04px; } .reveal .readings--8626 col.readings__col-n3 { width: 204.07px; } .reveal .readings--8626 col.readings__col-n4 { width: 100.5px; } .reveal .readings--8626 col.readings__col-n5 { width: 128.69px; }
+.reveal .readings.readings--8626 td.readings__img { background: none; }
+
+.reveal table.data {
+	border-collapse: collapse;
+	margin: 0;
+	font-family: var(--nf-sans);
+	font-size: var(--t-label);
+	font-variant-numeric: tabular-nums;
+}
+.reveal table.data th,
+.reveal table.data td {
+	padding: 4px 14px;
+	border: 0;
+	border-bottom: 1px solid var(--nf-hair);
+	text-align: right;
+	line-height: 1.25;
+}
+.reveal table.data th {
+	font-size: var(--t-note);
+	font-weight: 600;
+	color: var(--nf-grey);
+	vertical-align: bottom;
+}
+.reveal table.data th:first-child,
+.reveal table.data td:first-child {
+	text-align: left;
+	padding-left: 0;
+}
+.reveal table.data tr.data__gap td {
+	padding-top: 10px;
+}
+
+/* references (option A of DOCS/mockups/references, 2026-12-16): two alphabetical columns
+   at label size, a hanging indent, author and year in ink semibold, the rest in grey */
+.reveal .slides section.frame ul.refs {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	width: 900px;
+	max-width: 900px;
+	font-size: var(--t-label);
+	line-height: 1.36;
+	color: var(--nf-grey);
+	columns: 2;
+	column-gap: 40px;
+}
+.reveal .slides section.frame ul.refs li {
+	margin: 0 0 11px;
+	padding-left: 18px;
+	text-indent: -18px;
+	break-inside: avoid;
+}
+.reveal .slides section.frame ul.refs b {
+	font-weight: 600;
+	color: var(--nf-ink);
+}
+
+/* ---------- section and question slides ---------- */
+
+.reveal .slides section.section-slide h2 {
+	font-style: normal;
+	color: #ffffff;
+}
+
+/* ---------- closing ---------- */
+
+.reveal .closing-links {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	margin-top: 26px;
+	font-family: var(--nf-sans);
+	font-size: var(--t-label);
+	color: var(--nf-grey);
+}
+.reveal .closing-links a {
+	color: var(--nf-ink);
+}
+/* the two addresses, then, one indent in, the data and code, the code on GitHub and
+   the Python package. Each icon hangs left of its line, so the addresses start at the
+   heading's edge and the three lines under them start one icon further in. Hairline
+   icons in the deck's grey, all in one 20 px box (envelope, document and GitHub after
+   Feather, MIT); the PyPI cubes are PyPI's logo (Wikimedia Commons, PyPI-Logo-notext.svg)
+   with its colours mapped to the deck's greys: figures/pypi-logo-grey.svg */
+.reveal .closing-links > span {
+	position: relative;
+}
+.reveal .closing-links__gap {
+	margin-top: 10px;
+}
+.reveal .closing-links__sub {
+	margin-left: 29px;
+}
+.reveal .closing-links__icon {
+	position: absolute;
+	right: calc(100% + 9px);
+	top: 50%;
+	transform: translateY(-50%);
+}
+.reveal svg.closing-links__icon {
+	width: 20px;
+	height: 20px;
+	overflow: visible;
+	fill: none;
+	stroke: var(--nf-grey);
+	stroke-width: 1.5;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+.reveal .slides section img.closing-links__icon--pypi {
+	width: auto;
+	height: 22px;
+	max-width: none;
+	max-height: none;
+	margin: 0;
+	border: 0;
+	box-shadow: none;
+}
+
+/* ---------- title slide: the title completes itself ----------
+   The slide opens on "Not flawless" and a text cursor; on the first click the rest
+   of the title, ", but good enough", fades in in pale grey, as autocomplete offers
+   the end of a sentence, and stays (a fragment; no loop since 2026-12-16). The ghost
+   words are real text in the h1, so the homepage and screen readers read the whole
+   title. The cursor blinks softly while the slide is showing. Print: all shown. */
+
+body .reveal .slides section.title-slide .title-slide__presentation {
+	max-width: none;
+	white-space: nowrap;
+}
+.reveal .title-slide .tt-caret {
+	display: inline-block;
+	width: 0.045em;
+	height: 0.74em;
+	margin-left: 0.07em;
+	vertical-align: -0.04em;
+	background: var(--nf-ink);
+	opacity: 0.8;
+}
+.reveal .title-slide .tt-ghost {
+	color: rgba(28, 25, 23, 0.3);
+}
+/* a slower fade than reveal's own for fragments */
+.reveal .slides section.title-slide .tt-ghost.fragment {
+	transition: opacity 1.6s ease-in-out;
+}
+.reveal .slides section.title-slide.present .tt-caret {
+	animation: tt-blink 1.4s ease-in-out infinite;
+}
+@keyframes tt-blink {
+	0%,
+	40% {
+		opacity: 0.8;
+	}
+	55%,
+	85% {
+		opacity: 0;
+	}
+	100% {
+		opacity: 0.8;
+	}
+}
+html.nf-still .reveal .slides section.title-slide .tt-ghost.fragment {
+	transition: none;
+}
+html.nf-still .reveal .title-slide .tt-caret {
+	animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+	.reveal .slides section.title-slide .tt-ghost.fragment {
+		transition: none;
+	}
+	.reveal .title-slide .tt-caret {
+		animation: none !important;
+	}
+}
+
+/* ---------- closing: the heading in roman, not the theme's italic ----------
+   and it completes itself as the title does: "Thank" and the cursor, then " you!"
+   fades in in pale grey once, 1.2 s after the slide arrives, and stays (no loop) */
+
+body .reveal .slides section.closing-slide .closing-slide__heading {
+	font-style: normal;
+	white-space: nowrap;
+}
+.reveal .closing-slide .tt-caret {
+	display: inline-block;
+	width: 0.045em;
+	height: 0.74em;
+	margin-left: 0.07em;
+	vertical-align: -0.04em;
+	background: var(--nf-ink);
+	opacity: 0.8;
+}
+.reveal .closing-slide .tt-ghost {
+	color: rgba(28, 25, 23, 0.3);
+	opacity: 0;
+}
+.reveal .slides section.closing-slide.present .tt-caret {
+	animation: tt-blink 1.4s ease-in-out infinite;
+}
+.reveal .slides section.closing-slide.present .tt-ghost {
+	animation: tt-ghost-once 1.8s ease-in-out 1.2s forwards;
+}
+@keyframes tt-ghost-once {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+html.nf-still .reveal .closing-slide .tt-ghost {
+	opacity: 1;
+	animation: none !important;
+}
+html.nf-still .reveal .closing-slide .tt-caret {
+	animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+	.reveal .closing-slide .tt-ghost {
+		opacity: 1;
+		animation: none !important;
+	}
+	.reveal .closing-slide .tt-caret {
+		animation: none !important;
+	}
+}
+
+/* ---------- motion off: print and ?nomotion ---------- */
+
+html.nf-still .reveal .beat-lines .beat-line,
+html.nf-still .reveal .fifteen [data-row],
+html.nf-still .reveal .fifteen .fifteen__tally,
+html.nf-still .reveal .cascade *,
+html.nf-still .reveal .clean__grid i,
+html.nf-still .reveal .page-photo__spot,
+html.nf-still .reveal .kinds .kind,
+html.nf-still .reveal .kinds .kind > *,
+html.nf-still .reveal .lm *,
+html.nf-still .reveal .ten li,
+html.nf-still .reveal .vy img,
+html.nf-still .reveal .vy__wash,
+html.nf-still .reveal .request__after {
+	transition: none !important;
+}
+
+/* ---------- PDF export ----------
+   Restore the deck-local full-height slide class, as overrides.css does for
+   frame, title, closing and section slides. */
+
+html.print-pdf .reveal .slides section.photo-slide {
+	display: flex !important;
+	flex-direction: column;
+	height: 700px !important;
+	padding: 22px 0 18px !important;
+}
+
+/* ---------- direction score: svg text ---------- */
+
+.reveal .delta-word {
+	font-family: var(--nf-serif);
+	font-size: var(--t-display-s);
+}
+.reveal .delta-gap {
+	font-size: var(--t-exhibit);
+	font-weight: 600;
+}
+.reveal .delta-hl {
+	fill: var(--nf-dep-soft);
+}
+
+/* ---------- chrome in ink, not in the accent ---------- */
+
+/* body prefix: overrides.css, loaded later, sets these in the accent */
+body .reveal .slides section.title-slide .title-slide__eyebrow,
+body .reveal .slides section.title-slide .title-slide__eyebrow *,
+body .reveal .slides section.closing-slide .closing-slide__eyebrow {
+	color: var(--nf-grey) !important;
+}
+.reveal .controls {
+	color: var(--nf-faint);
+}
+.reveal .progress {
+	color: rgba(28, 25, 23, 0.12);
+}
+.reveal .progress span {
+	background: var(--nf-faint);
+}
+body .reveal .slides section.section-slide .section-slide__number {
+	color: rgba(255, 255, 255, 0.72) !important;
+}
+
+/* ---------- the library's mark in the title and closing footers ----------
+   assets/logos/pul-mark-black.svg, one colour (#414042, the CDH logo's grey), traced
+   from the library's orange PNG on 2026-12-15. A solid square reads heavier than the
+   two open marks beside it, so it sits a little smaller. */
+.reveal .slides section.title-slide .logo-pul,
+.reveal .slides section.closing-slide .logo-pul {
+	height: 78%;
+	width: auto;
+}
+
+/* ---------- presenters in the title and closing footers ----------
+   Each of us with our own institution, side by side, one line each (option C of
+   DOCS/mockups/title-footer, chosen 2026-12-15), so the affiliations fit beside the
+   three logos without wrapping */
+.reveal .slides section.title-slide .slide-footer__presenter,
+.reveal .slides section.closing-slide .slide-footer__presenter {
+	display: flex;
+	gap: 44px;
+}
+.reveal .slides section.title-slide .slide-footer__affiliation,
+.reveal .slides section.closing-slide .slide-footer__affiliation {
+	font-size: var(--t-exhibit);
+	white-space: nowrap;
+}
+
