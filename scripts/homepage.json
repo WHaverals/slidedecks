@@ -28,6 +28,14 @@
 		"cover": { "src": "figures/gray-elegy-opening.png", "position": "50% 50%" }
 	},
 	"2027-01-not-flawless": {
+		"title": "“Not flawless, but good enough”",
+		"event": "CDH Colloquium, Princeton University",
+		"meta": "Princeton, December 16, 2026",
+		"date": "2026-12-16",
+		"cover": { "html": "scripts/covers/not-flawless.html" }
+	},
+	"2027-01-not-flawless-chr": {
+		"title": "“Not flawless, but good enough”",
 		"event": "Computational Humanities Research (CHR 2027)",
 		"meta": "Manchester, January 5–8, 2027",
 		"date": "2027-01-06",

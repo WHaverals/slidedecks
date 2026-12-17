@@ -2872,6 +2872,11 @@ body .reveal .slides section.title-slide .title-slide__presentation {
 .reveal .title-slide .tt-ghost {
 	color: rgba(28, 25, 23, 0.3);
 }
+/* the title is a quotation: the opening mark hangs in the margin, so "Not" keeps the
+   left edge shared with the event line and the subtitle (Alegreya's mark is 0.344 em) */
+.reveal .title-slide .tt-quote {
+	margin-left: -0.344em;
+}
 /* a slower fade than reveal's own for fragments */
 .reveal .slides section.title-slide .tt-ghost.fragment {
 	transition: opacity 1.6s ease-in-out;

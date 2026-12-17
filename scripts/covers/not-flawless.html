@@ -2,7 +2,8 @@
 <!--
   Homepage cover for Not flawless, but good enough (960 x 720): the title slide's still state.
   "Not flawless" in ink, a text cursor, and the rest of the title as a pale ghost completion,
-  the way autocomplete offers the end of a sentence. Set in the deck's face (Alegreya)
+  the way autocomplete offers the end of a sentence. The title is a quotation: both quotation
+  marks belong to the ghost, and the opening one hangs in the margin, as on the slide. Set in the deck's face (Alegreya)
   on the section slides' Aston green, in three lines (Not flawless, / but good / enough), the type sized to fill the card.
   No motion: the cover is the slide's final state. Rendered by scripts/build-home-covers.mjs.
 -->
@@ -40,6 +41,10 @@
     white-space: nowrap;
   }
   .ghost { color: rgba(255, 255, 255, 0.42); }
+  /* Alegreya's opening mark is 0.344 em wide: hung, so "Not" keeps the left edge of the
+     lines below; the h1 moves right by the same amount, so the mark keeps the card's margin */
+  #t { margin-left: 0.344em; }
+  .quote { margin-left: -0.344em; }
   .caret {
     display: inline-block;
     width: 0.045em;
@@ -53,7 +58,7 @@
 </head>
 <body>
 <div class="card">
-  <h1 id="t">Not flawless<span class="caret" aria-hidden="true"></span><span class="ghost">,<br>but good<br>enough</span></h1>
+  <h1 id="t"><span class="ghost quote">&ldquo;</span>Not flawless<span class="caret" aria-hidden="true"></span><span class="ghost">,<br>but good<br>enough&rdquo;</span></h1>
 </div>
 <script>
   // size the type so the widest line fills the card's measure and the block fits its height
@@ -64,7 +69,8 @@
     const room = card.clientHeight - 120;
     let size = 150;
     h1.style.fontSize = size + 'px';
-    size *= Math.min(measure / h1.offsetWidth, room / h1.offsetHeight);
+    const hang = 0.344 * size; // the hung opening mark, counted in the measure
+    size *= Math.min(measure / (h1.offsetWidth + hang), room / h1.offsetHeight);
     h1.style.fontSize = Math.floor(size) + 'px';
     document.body.dataset.ready = '1';
   });
